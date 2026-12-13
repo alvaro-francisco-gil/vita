@@ -4,7 +4,8 @@
     "professional-history": true,
     "varo-vita-history": true,
     "life-moments": true,
-    "projects": true
+    "projects": true,
+    "profiles": true
   },
   "sections": [
     "life",

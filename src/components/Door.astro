@@ -1,6 +1,6 @@
 ---
 import { formatDate, type Lang } from '../lib/timeline';
-import { DOORS, SECTION_TITLES, UI, entriesFor, projectsFor, type DoorKey } from '../lib/site';
+import { DOORS, SECTION_TITLES, UI, entriesFor, projectsFor, profiles, type DoorKey } from '../lib/site';
 interface Props { lang: Lang; door: DoorKey }
 const { lang, door } = Astro.props;
 const d = DOORS[door];
@@ -11,6 +11,11 @@ const span = (from?: string, to?: string, ongoing?: boolean) =>
 ---
 <h1>{d.title[lang]}</h1>
 <p class="lede">{d.blurb[lang]}</p>
+{profiles.some((p) => p.doors.includes(door)) && (
+  <p class="profiles">
+    {profiles.filter((p) => p.doors.includes(door)).map((p) => <a href={p.url} rel="me noopener" target="_blank">{p.network} ↗</a>)}
+  </p>
+)}
 
 {projects.length > 0 && (
   <section>
@@ -57,4 +62,7 @@ const span = (from?: string, to?: string, ongoing?: boolean) =>
   .title { font-size: 17px; }
   .project .title { font: 400 22px/1.2 Georgia, serif; }
   .what { color: var(--mute); }
+  .profiles { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0 0; }
+  .profiles a { font-size: 14px; text-decoration: none; border: 1px solid var(--rule); border-radius: 999px; padding: 3px 12px; }
+  .profiles a:hover { border-color: var(--ink); }
 </style>

@@ -97,6 +97,11 @@ section's sources are.
   sits between art, work and research (Álvaro): it shows in every door it touches and in
   Projects. Next, in order: links (YouTube, Spotify, DOIs, LinkedIn), images, then candidate
   moments from To Do.
+- 2026-12-13: **every profile linked** (Álvaro: "from YouTube to Goodreads to Strava to
+  everything"): `varo-vita/identity/profiles.md` is the registry; the site links each
+  public profile in the footer and on its door, and lists them for agents. Linking is the
+  first step; a network whose activity should show on the site (Goodreads books, Strava
+  runs) becomes a `personal-data` source and then a gathered section.
 
 ## Open questions
 

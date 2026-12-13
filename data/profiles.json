@@ -1,0 +1,34 @@
+[
+  {
+    "network": "LinkedIn",
+    "name": "Álvaro Francisco Gil",
+    "url": "https://www.linkedin.com/in/alvaro-francisco-gil",
+    "doors": [
+      "work"
+    ]
+  },
+  {
+    "network": "GitHub",
+    "name": "alvaro-francisco-gil",
+    "url": "https://github.com/alvaro-francisco-gil",
+    "doors": [
+      "work"
+    ]
+  },
+  {
+    "network": "YouTube",
+    "name": "Álvaro Francisco Gil",
+    "url": "https://www.youtube.com/channel/UCBecY2APfPVdvgX3g3Ul-nQ",
+    "doors": [
+      "work"
+    ]
+  },
+  {
+    "network": "Spotify (podcast)",
+    "name": "Álvaro Francisco Gil",
+    "url": "https://open.spotify.com/show/1hVKTeilWrmD1e2Gp7fMSn",
+    "doors": [
+      "work"
+    ]
+  }
+]

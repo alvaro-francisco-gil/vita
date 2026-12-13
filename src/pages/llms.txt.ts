@@ -1,5 +1,5 @@
 import { entries, formatDate } from '../lib/timeline';
-import { projects } from '../lib/site';
+import { projects, profiles } from '../lib/site';
 
 export function GET() {
   const lines = entries.map(
@@ -14,6 +14,10 @@ The full record as JSON, with sections, date precision, projects and Spanish tit
 
 Pages: /work/ (research, talks, roles, studies; alvaro.md lands here), /art/, /life/,
 /projects/, /timeline/. Spanish under /es/.
+
+## Profiles elsewhere
+
+${profiles.map((p) => `- ${p.network}: ${p.url}`).join('\n')}
 
 ## Projects
 

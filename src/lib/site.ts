@@ -1,8 +1,11 @@
 import projectsData from '../../data/projects.json';
+import profilesData from '../../data/profiles.json';
 import { entries, type Entry, type Lang } from './timeline';
 
 export type Project = (typeof projectsData)[number] & { from?: string; to?: string; ongoing?: boolean; uncertain?: boolean };
 export const projects = projectsData as Project[];
+
+export const profiles = profilesData as { network: string; name: string; url: string; doors: string[] }[];
 
 export type DoorKey = 'work' | 'art' | 'life' | 'projects' | 'timeline';
 
@@ -56,6 +59,7 @@ export const UI: Record<string, Record<Lang, string>> = {
   upcoming: { en: 'upcoming', es: 'próximo' },
   undated: { en: 'date to come', es: 'fecha por llegar' },
   agents: { en: 'For agents', es: 'Para agentes' },
+  elsewhere: { en: 'Elsewhere', es: 'En otros sitios' },
   intro: {
     en: 'Álvaro Francisco Gil, who makes art as Varo Vita. A life, dated, open to anyone who wants to walk through it, people and agents alike.',
     es: 'Álvaro Francisco Gil, que firma su arte como Varo Vita. Una vida, fechada, abierta a quien quiera recorrerla, personas y agentes.',

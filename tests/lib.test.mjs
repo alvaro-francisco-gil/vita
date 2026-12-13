@@ -73,3 +73,10 @@ test('projects: public rows only, several doors, undated allowed', () => {
   assert.equal(p.from, undefined);
   assert.equal(p.ongoing, true);
 });
+
+import { fromProfiles } from '../scripts/lib.mjs';
+
+test('profiles: public rows with a real URL only', () => {
+  const md = '# Profiles\n\n| Network | Name | URL | Doors | Public | Note |\n|---|---|---|---|---|---|\n| GitHub | x | https://github.com/x | work | yes | |\n| Strava | y | `[unknown: URL]` | life | yes | |\n| TikTok | z | https://tiktok.com/@z | art | ask | |\n';
+  assert.deepEqual(fromProfiles(md).map((p) => p.network), ['GitHub']);
+});

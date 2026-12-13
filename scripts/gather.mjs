@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { fromProfessionalHistory, fromVaroVitaHistory, fromLifeMoments, fromProjects, applyOverrides, applyProjectOverrides } from './lib.mjs';
+import { fromProfessionalHistory, fromVaroVitaHistory, fromLifeMoments, fromProjects, fromProfiles, applyOverrides, applyProjectOverrides } from './lib.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const githubs = resolve(root, '..');
@@ -35,4 +35,10 @@ if (publish.sources.projects) {
   const projects = applyProjectOverrides(fromProjects(readFileSync(file, 'utf8'), 'varo-vita/identity/projects.md'), overrides);
   writeFileSync(resolve(root, 'data/projects.json'), JSON.stringify(projects, null, 2) + '\n');
   console.log(`data/projects.json: ${projects.length} projects`);
+}
+
+if (publish.sources.profiles) {
+  const profiles = fromProfiles(readFileSync(resolve(githubs, 'varo-vita/identity/profiles.md'), 'utf8'));
+  writeFileSync(resolve(root, 'data/profiles.json'), JSON.stringify(profiles, null, 2) + '\n');
+  console.log(`data/profiles.json: ${profiles.length} profiles`);
 }

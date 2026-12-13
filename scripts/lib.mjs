@@ -156,3 +156,15 @@ export function applyProjectOverrides(projects, overrides) {
     })
     .sort((a, b) => (b.from ?? '0').localeCompare(a.from ?? '0'));
 }
+
+/** varo-vita/identity/profiles.md: public profiles with a real URL. */
+export function fromProfiles(md) {
+  return table(md, 'Profiles')
+    .filter((r) => /^yes$/i.test(clean(r.Public)) && /^https:\/\//.test(clean(r.URL)))
+    .map((r) => ({
+      network: clean(r.Network),
+      name: clean(r.Name),
+      url: clean(r.URL),
+      doors: clean(r.Doors).split(/,\s*/).filter(Boolean),
+    }));
+}
