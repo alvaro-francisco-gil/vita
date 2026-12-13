@@ -1363,18 +1363,6 @@
     }
   },
   {
-    "id": "events-2023-11-mit-energy-climate-hack-cambridge-ma",
-    "date": "2023-11",
-    "precision": "month",
-    "section": "events",
-    "title": {
-      "en": "MIT Energy & Climate Hack, Cambridge MA",
-      "es": "MIT Energy & Climate Hack, Cambridge (EE. UU.)"
-    },
-    "source": "professional/identity/history.md",
-    "uncertain": true
-  },
-  {
     "id": "reading-2023-11-01-free-will",
     "date": "2023-11-01",
     "precision": "day",
@@ -1411,6 +1399,17 @@
       "en": "The fellowship that took him to MIT's Center for Collective Intelligence, and the research there.",
       "es": "La beca que lo llevó al Center for Collective Intelligence del MIT, y la investigación allí."
     }
+  },
+  {
+    "id": "events-2023-11-12-mit-energy-climate-hack-cambridge-ma",
+    "date": "2023-11-12",
+    "precision": "day",
+    "section": "events",
+    "title": {
+      "en": "MIT Energy & Climate Hack, Cambridge MA",
+      "es": "MIT Energy & Climate Hack, Cambridge (EE. UU.)"
+    },
+    "source": "professional/identity/history.md"
   },
   {
     "id": "reading-2023-11-20-exhalation",
@@ -1478,18 +1477,6 @@
     }
   },
   {
-    "id": "talks-2023-12-rcc-harvard-upm-made-in-the-upm-series",
-    "date": "2023-12",
-    "precision": "month",
-    "section": "talks",
-    "title": {
-      "en": "Talk at RCC Harvard: plant electrical responses to eurythmy",
-      "es": "Charla en RCC Harvard: respuestas eléctricas de las plantas a la euritmia"
-    },
-    "source": "professional/identity/history.md",
-    "uncertain": true
-  },
-  {
     "id": "reading-2023-12-01-aprendiendo-a-aprender",
     "date": "2023-12-01",
     "precision": "day",
@@ -1547,6 +1534,17 @@
       "en": "Thanks to the podcast that pushed him toward research, with his three favourite episodes of 2023.",
       "es": "Gracias al pódcast que lo empujó hacia la investigación, con sus tres episodios favoritos de 2023."
     }
+  },
+  {
+    "id": "talks-2023-12-12-rcc-harvard-upm-made-in-the-upm-series",
+    "date": "2023-12-12",
+    "precision": "day",
+    "section": "talks",
+    "title": {
+      "en": "Talk at RCC Harvard: plant electrical responses to eurythmy",
+      "es": "Charla en RCC Harvard: respuestas eléctricas de las plantas a la euritmia"
+    },
+    "source": "professional/identity/history.md"
   },
   {
     "id": "reading-2023-12-13-thinking-in-systems-a-primer",

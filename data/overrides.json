@@ -31,10 +31,6 @@
     "en": "Deep Learning Researcher at MIT, Cambridge MA",
     "es": "Investigador en Deep Learning en el MIT, Cambridge (EE. UU.)"
   },
-  "talks-2023-12-rcc-harvard-upm-made-in-the-upm-series": {
-    "en": "Talk at RCC Harvard: plant electrical responses to eurythmy",
-    "es": "Charla en RCC Harvard: respuestas eléctricas de las plantas a la euritmia"
-  },
   "art-2023-12-20-varo-vita-set-up-on-spotify": {
     "en": "Varo Vita begins, on Spotify",
     "es": "Nace Varo Vita, en Spotify"
@@ -287,10 +283,6 @@
       "es": "La apuesta de Luxemburgo por la IA, y la IA en las operaciones espaciales."
     }
   },
-  "events-2023-11-mit-energy-climate-hack-cambridge-ma": {
-    "en": "MIT Energy & Climate Hack, Cambridge MA",
-    "es": "MIT Energy & Climate Hack, Cambridge (EE. UU.)"
-  },
   "events-2025-10-28-la-educacion-en-la-era-de-la-inteligencia-artificial-institu": {
     "en": "Conference “Education in the age of AI”, Instituto de la Ingeniería de España",
     "es": "Jornada «La educación en la era de la Inteligencia Artificial», Instituto de la Ingeniería de España"
@@ -299,7 +291,15 @@
     "en": "Indesia hackathon, ETSIT-UPM, Madrid",
     "es": "Hackathon Indesia, ETSIT-UPM, Madrid"
   },
-  "events-2026-06-nexus-2026-luxembourg": {
+  "events-2023-11-12-mit-energy-climate-hack-cambridge-ma": {
+    "en": "MIT Energy & Climate Hack, Cambridge MA",
+    "es": "MIT Energy & Climate Hack, Cambridge (EE. UU.)"
+  },
+  "talks-2023-12-12-rcc-harvard-upm-made-in-the-upm-series": {
+    "en": "Talk at RCC Harvard: plant electrical responses to eurythmy",
+    "es": "Charla en RCC Harvard: respuestas eléctricas de las plantas a la euritmia"
+  },
+  "events-2026-06-10-nexus-2026-luxembourg": {
     "hide": true
   }
 }
