@@ -1,0 +1,31 @@
+---
+// A YouTube thumbnail that becomes the player on click (nothing loads from YouTube before),
+// or a plain image.
+interface Props { image?: string; youtube?: string; alt: string; kind?: 'wide' | 'cover' }
+const { image, youtube, alt, kind = 'wide' } = Astro.props;
+---
+{youtube ? (
+  <button class="yt" data-yt={youtube} aria-label={`Play: ${alt}`}>
+    <img src={image ?? `https://i.ytimg.com/vi/${youtube}/hqdefault.jpg`} alt={alt} loading="lazy" />
+    <span class="play" aria-hidden="true"></span>
+  </button>
+) : image ? (
+  <img class={`img ${kind}`} src={image} alt={alt} loading="lazy" />
+) : null}
+<style is:global>
+  .yt { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 4px; overflow: hidden; cursor: pointer; background: #000; }
+  .yt img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .92; }
+  .yt:hover img { opacity: 1; }
+  .yt .play { position: absolute; inset: 0; margin: auto; width: 56px; height: 40px; border-radius: 10px; background: rgba(20,20,20,.75); }
+  .yt .play::after { content: ''; position: absolute; left: 22px; top: 11px; border-style: solid; border-width: 9px 0 9px 15px; border-color: transparent transparent transparent #fff; }
+  .yt iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .img.wide { width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 4px; display: block; }
+  .img.cover { width: 64px; height: 96px; object-fit: cover; border-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+</style>
+<script>
+  document.addEventListener('click', (ev) => {
+    const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('button.yt');
+    if (!b || b.querySelector('iframe')) return;
+    b.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="YouTube"></iframe>`;
+  });
+</script>

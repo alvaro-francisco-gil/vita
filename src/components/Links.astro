@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+import { LINK_LABEL } from '../lib/icons';
+interface Props { links?: { kind: string; url: string }[] }
+const { links = [] } = Astro.props;
+---
+{links.length > 0 && (
+  <span class="links">
+    {links.map((l) => (
+      <a href={l.url} target="_blank" rel="noopener" title={LINK_LABEL[l.kind] ?? l.kind}>
+        <Icon kind={l.kind} label={LINK_LABEL[l.kind] ?? l.kind} size={16} />
+      </a>
+    ))}
+  </span>
+)}
+<style>
+  .links { display: inline-flex; gap: 10px; align-items: center; }
+  .links a { color: var(--mute); display: inline-flex; }
+  .links a:hover { color: var(--ink); }
+</style>

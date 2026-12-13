@@ -51,7 +51,30 @@ export function table(markdown, heading) {
   return rows;
 }
 
-export function entry({ section, dateText, endText, title, source }) {
+const LINK_KINDS = [
+  ['youtube', /youtube\.com|youtu\.be/],
+  ['spotify', /open\.spotify\.com/],
+  ['doi', /doi\.org/],
+  ['linkedin', /linkedin\.com/],
+  ['github', /github\.com/],
+  ['appstore', /apps\.apple\.com/],
+  ['googleplay', /play\.google\.com/],
+  ['goodreads', /goodreads\.com/],
+];
+
+/** Every public http(s) URL in a piece of Markdown, classified by where it points. */
+export function extractLinks(text) {
+  const urls = [...new Set((text ?? '').match(/https?:\/\/[^\s<>()\[\]`"'|]+/g) ?? [])].map((u) => u.replace(/[.,;:]+$/, ''));
+  return urls.map((url) => ({ kind: (LINK_KINDS.find(([, re]) => re.test(url)) ?? ['web'])[0], url }));
+}
+
+/** The video id of a YouTube URL, or null. */
+export function youtubeId(url) {
+  const m = /(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([A-Za-z0-9_-]{11})/.exec(url ?? '');
+  return m ? m[1] : null;
+}
+
+export function entry({ section, dateText, endText, title, source, raw }) {
   const start = parseDate(dateText);
   if (!start || !title) return null;
   const e = {
@@ -66,8 +89,14 @@ export function entry({ section, dateText, endText, title, source }) {
   if (end) e.end = end.date;
   if (/present/i.test(endText ?? '')) e.ongoing = true;
   if (/inferred/.test(`${dateText} ${endText ?? ''}`)) e.uncertain = true;
+  const links = extractLinks(raw).filter((l) => !/linkedin\.com\/in\//.test(l.url));
+  if (links.length) e.links = links;
+  const yt = links.map((l) => youtubeId(l.url)).find(Boolean);
+  if (yt) e.youtube = yt;
   return e;
 }
+
+const rowText = (r) => Object.values(r).join(' | ');
 
 /** professional/identity/history.md: roles, education, publications, talks, awards. Never Business. */
 export function fromProfessionalHistory(md, source) {
@@ -82,15 +111,18 @@ export function fromProfessionalHistory(md, source) {
   }
   for (const r of table(md, 'Publications')) {
     out.push(entry({ section: 'research', dateText: r.Date,
-      title: clean(r.Title).split(' — ')[0], source }));
+      title: clean(r.Title).split(' — ')[0], source, raw: r.Link }));
   }
   for (const r of table(md, 'Talks')) {
-    out.push(entry({ section: 'talks', dateText: r.Date, title: clean(r.Event).split(' — ')[0], source }));
+    out.push(entry({ section: 'talks', dateText: r.Date, title: clean(r.Event).split(' — ')[0], source, raw: rowText(r) }));
   }
   for (const r of table(md, 'Awards')) {
     const [from, to] = clean(r.Year).split('..');
     out.push(entry({ section: 'research', dateText: from, endText: to,
       title: clean(r.Award).split(' — ')[0], source }));
+  }
+  for (const r of table(md, 'Events attended')) {
+    out.push(entry({ section: 'events', dateText: r.Date, title: clean(r.Event).split(/ — |, organised/)[0], source }));
   }
   return out.filter(Boolean);
 }
@@ -119,7 +151,12 @@ export function applyOverrides(entries, overrides) {
     .filter((e) => !overrides[e.id]?.hide)
     .map((e) => {
       const o = overrides[e.id] ?? {};
-      return { ...e, title: { en: o.en ?? e.title.en, es: o.es ?? o.en ?? e.title.en } };
+      const out = { ...e, title: { en: o.en ?? e.title.en, es: o.es ?? o.en ?? e.title.en } };
+      if (o.body) out.body = o.body;
+      else if (out.body) out.body = { en: out.body.en, es: out.body.es ?? out.body.en };
+      if (o.youtube) out.youtube = o.youtube;
+      if (o.links) out.links = [...(out.links ?? []), ...o.links];
+      return out;
     })
     .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
 }
@@ -142,6 +179,10 @@ export function fromProjects(md, source) {
       if (/present/i.test(r.To)) p.ongoing = true;
       else if (parseDate(r.To)) p.to = parseDate(r.To).date;
       if (/inferred/.test(r.From)) p.uncertain = true;
+      const url = /^https?:\/\//.test(clean(r.URL ?? '')) ? clean(r.URL) : null;
+      if (url) p.url = url;
+      const links = extractLinks(r.Links ?? '');
+      if (links.length) p.links = links;
       return p;
     });
 }
@@ -167,4 +208,49 @@ export function fromProfiles(md) {
       url: clean(r.URL),
       doors: clean(r.Doors).split(/,\s*/).filter(Boolean),
     }));
+}
+
+/** professional/posts/linkedin/<date>-<slug>.md: his own LinkedIn posts, as dated entries with the link. */
+export function fromLinkedInPost(md, source) {
+  const title = clean((/^# (.+)$/m.exec(md) ?? [])[1]);
+  const published = (/\*\*Published\*\* \| ([^|]+)\|/.exec(md) ?? [])[1];
+  const kind = clean((/\*\*Kind\*\* \| ([^|]+)\|/.exec(md) ?? [])[1]);
+  const url = (/\*\*URL\*\* \| <?([^|>\s]+)>? ?\|/.exec(md) ?? [])[1];
+  const about = clean((/\*\*About\*\* \| ([^|]+)\|/.exec(md) ?? [])[1]);
+  if (!/own post/i.test(kind)) return null;
+  const e = entry({ section: 'posts', dateText: published, title, source, raw: url });
+  if (e && about) e.body = { en: about };
+  return e;
+}
+
+/** Goodreads rows from personal-data's store: the books he finished, with rating and review. */
+export function fromBooks(rows, source) {
+  return rows
+    .filter((b) => b.read_day)
+    .map((b) => {
+      const e = entry({ section: 'reading', dateText: b.read_day, title: `${clean(b.title)} — ${clean(b.author)}`, source });
+      if (!e) return null;
+      e.id = `reading-${b.read_day}-${slug(b.title)}`;
+      if (b.rating) e.rating = b.rating;
+      if (b.review) e.body = { en: clean(b.review.replace(/<br\s*\/?>/gi, ' ')) };
+      if (b.isbn) e.isbn = b.isbn;
+      return e;
+    })
+    .filter(Boolean);
+}
+
+/** personal-data/life/moments-candidates.md: agent-drafted moments, one table per year, for local review only. */
+export function fromCandidates(md, source) {
+  const out = [];
+  for (const [, year] of md.matchAll(/^## (.+)$/gm)) {
+    for (const r of table(md, year.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))) {
+      const e = entry({ section: clean(r.Section) || 'life', dateText: r.Date, title: clean(r.Moment), source });
+      if (!e) continue;
+      e.id = `draft-${e.id}`;
+      e.draft = true;
+      e.body = { en: `${clean(r.Evidence)} · ${clean(r.Confidence)}` };
+      out.push(e);
+    }
+  }
+  return out;
 }

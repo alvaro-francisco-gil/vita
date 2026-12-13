@@ -1,5 +1,6 @@
 ---
 import type { Lang } from '../lib/timeline';
+import Icon from './Icon.astro';
 import { DOORS, UI, href, profiles, type DoorKey } from '../lib/site';
 interface Props { lang: Lang; door?: DoorKey; title: string; description: string }
 const { lang, door, title, description } = Astro.props;
@@ -31,8 +32,7 @@ const other: Lang = lang === 'en' ? 'es' : 'en';
     </header>
     <main><slot /></main>
     <footer class="foot">
-      <span>{UI.elsewhere[lang]}</span>
-      {profiles.map((p) => <a href={p.url} rel="me noopener" target="_blank">{p.network}</a>)}
+      {profiles.map((p) => <a href={p.url} rel="me noopener" target="_blank" title={p.network}><Icon kind={p.network} label={p.network} size={20} /></a>)}
     </footer>
   </body>
 </html>
@@ -56,7 +56,8 @@ const other: Lang = lang === 'en' ? 'es' : 'en';
   .doors a[aria-current='page'] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--ink); }
   .meta { display: flex; gap: 14px; }
   .foot { max-width: 960px; margin: 0 auto; padding: 24px 20px 48px; border-top: 1px solid var(--rule); display: flex; gap: 16px; flex-wrap: wrap; color: var(--mute); font-size: 14px; }
-  .foot a { text-decoration: none; } .foot a:hover { color: var(--ink); }
+  .foot { justify-content: center; gap: 22px; }
+  .foot a { color: var(--mute); display: inline-flex; } .foot a:hover { color: var(--ink); }
   main { max-width: 960px; margin: 0 auto; padding: 24px 20px 72px; }
   h1 { font: 400 48px/1.05 Georgia, "Iowan Old Style", serif; margin: 24px 0 12px; letter-spacing: -0.01em; }
   h2 { font: 400 26px/1.2 Georgia, serif; margin: 48px 0 16px; padding-top: 16px; border-top: 1px solid var(--rule); }

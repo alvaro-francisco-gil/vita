@@ -11,7 +11,9 @@
     ],
     "source": "varo-vita/identity/projects.md",
     "from": "2026-01",
-    "ongoing": true
+    "ongoing": true,
+    "url": "https://cultuvilla.es",
+    "image": "/media/projects/project-cultuvilla.png"
   },
   {
     "id": "project-ordago",
@@ -25,7 +27,19 @@
     ],
     "source": "varo-vita/identity/projects.md",
     "from": "2025-04",
-    "ongoing": true
+    "ongoing": true,
+    "url": "https://www.ordago.club",
+    "links": [
+      {
+        "kind": "appstore",
+        "url": "https://apps.apple.com/es/app/%C3%B3rdago/id6755916989"
+      },
+      {
+        "kind": "googleplay",
+        "url": "https://play.google.com/store/apps/details?id=com.ordago.app"
+      }
+    ],
+    "image": "/media/projects/project-ordago.jpg"
   },
   {
     "id": "project-reflexiones-entre-lineas",

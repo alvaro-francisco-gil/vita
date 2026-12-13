@@ -1,0 +1,7 @@
+---
+import { icon } from '../lib/icons';
+interface Props { kind: string; size?: number; label: string; brand?: boolean }
+const { kind, size = 18, label, brand = false } = Astro.props;
+const i = icon(kind);
+---
+<svg role="img" aria-label={label} viewBox="0 0 24 24" width={size} height={size} fill={brand ? `#${i.hex}` : 'currentColor'}><title>{label}</title><path d={i.path} /></svg>

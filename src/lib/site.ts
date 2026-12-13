@@ -2,8 +2,8 @@ import projectsData from '../../data/projects.json';
 import profilesData from '../../data/profiles.json';
 import { entries, type Entry, type Lang } from './timeline';
 
-export type Project = (typeof projectsData)[number] & { from?: string; to?: string; ongoing?: boolean; uncertain?: boolean };
-export const projects = projectsData as Project[];
+export type Project = { id: string; name: string; what: Record<Lang, string>; doors: string[]; from?: string; to?: string; ongoing?: boolean; uncertain?: boolean; url?: string; image?: string; links?: { kind: string; url: string }[] };
+export const projects = projectsData as unknown as Project[];
 
 export const profiles = profilesData as { network: string; name: string; url: string; doors: string[] }[];
 
@@ -14,7 +14,7 @@ export const DOORS: Record<DoorKey, { title: Record<Lang, string>; blurb: Record
   work: {
     title: { en: 'Work & research', es: 'Trabajo e investigación' },
     blurb: { en: 'Research, talks, ventures and studies, signed Álvaro Francisco Gil.', es: 'Investigación, charlas, proyectos y estudios, firmados Álvaro Francisco Gil.' },
-    sections: ['research', 'talks', 'work', 'study'],
+    sections: ['research', 'talks', 'videos', 'work', 'study', 'events', 'posts'],
     projectDoors: ['work', 'research'],
   },
   art: {
@@ -25,8 +25,8 @@ export const DOORS: Record<DoorKey, { title: Record<Lang, string>; blurb: Record
   },
   life: {
     title: { en: 'Life', es: 'Vida' },
-    blurb: { en: 'The moments of a life. Later: tattoos, and the days themselves.', es: 'Los momentos de una vida. Más adelante: los tatuajes, y los días mismos.' },
-    sections: ['life'],
+    blurb: { en: 'The moments of a life, and every book read. Later: tattoos, and the days themselves.', es: 'Los momentos de una vida, y cada libro leído. Más adelante: los tatuajes, y los días mismos.' },
+    sections: ['life', 'reading'],
     projectDoors: ['life'],
   },
   projects: {
@@ -48,8 +48,12 @@ export const SECTION_TITLES: Record<string, Record<Lang, string>> = {
   talks: { en: 'Talks', es: 'Charlas' },
   work: { en: 'Roles', es: 'Puestos' },
   study: { en: 'Studies', es: 'Estudios' },
+  videos: { en: 'Videos', es: 'Vídeos' },
+  events: { en: 'Events attended', es: 'Eventos' },
+  posts: { en: 'Posts', es: 'Publicaciones' },
   art: { en: 'Moments', es: 'Momentos' },
   life: { en: 'Moments', es: 'Momentos' },
+  reading: { en: 'Books read', es: 'Libros leídos' },
 };
 
 export const UI: Record<string, Record<Lang, string>> = {

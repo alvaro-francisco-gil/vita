@@ -2,7 +2,7 @@
 
 **Priority:** medium
 **Gate:** none
-**Next:** agent: draft the first batch of candidate life moments from To Do, Notion and the photo eras, year by year, for Álvaro to confirm; Álvaro: buy varovita.md
+**Next:** Álvaro: review everything on the local site (`pnpm review`), trim and confirm drafts, send the missing profile URLs, buy varovita.md
 
 ## What he wants (Álvaro, 2026-12-13)
 
@@ -102,6 +102,13 @@ section's sources are.
   public profile in the footer and on its door, and lists them for agents. Linking is the
   first step; a network whose activity should show on the site (Goodreads books, Strava
   runs) becomes a `personal-data` source and then a gathered section.
+- 2026-12-13, "add everything, then I trim": DOI links for four papers (Crossref), talk
+  recordings embedded (YouTube on click, Spotify links), the six "From Prompt to Product"
+  clips, 20 LinkedIn posts with summaries, events attended, 151 books with covers, ratings
+  and reviews, project preview images and store links, profile icons. The timeline became a
+  scrolling spine, newest first, with a sticky year and age panel where the 3D figure will
+  go, and each year's books on one shelf. 145 agent-drafted moments from his journal and
+  lists wait in `personal-data/life/moments-candidates.md`, shown locally as drafts.
 
 ## Open questions
 

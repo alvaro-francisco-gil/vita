@@ -1,11 +1,14 @@
 {
-  "_comment": "What goes public. A source or section is added the first time Álvaro approves it (docs/decisions/publish-gate.md).",
+  "_comment": "What goes public. A source or section is added the first time Álvaro approves it (docs/decisions/publish-gate.md). 2026-12-13: Álvaro asked to add everything first and trim afterwards.",
   "sources": {
     "professional-history": true,
     "varo-vita-history": true,
     "life-moments": true,
     "projects": true,
-    "profiles": true
+    "profiles": true,
+    "linkedin-posts": true,
+    "goodreads": true,
+    "youtube": true
   },
   "sections": [
     "life",
@@ -13,6 +16,13 @@
     "work",
     "research",
     "talks",
-    "art"
+    "events",
+    "posts",
+    "videos",
+    "art",
+    "reading"
+  ],
+  "youtube": [
+    "UCBecY2APfPVdvgX3g3Ul-nQ"
   ]
 }

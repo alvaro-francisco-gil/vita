@@ -1,10 +1,19 @@
 import timeline from '../../data/timeline.json';
 
+const draftFiles = import.meta.glob('../../data/drafts.json', { eager: true, import: 'default' });
+// Drafts show only in a review build (VITA_DRAFTS=1 pnpm build), never in a deployable one.
+const drafts = (process.env.VITA_DRAFTS === '1' ? Object.values(draftFiles)[0] ?? [] : []) as unknown[];
+
 export type Lang = 'en' | 'es';
-export type Entry = (typeof timeline)[number] & { end?: string; ongoing?: boolean; uncertain?: boolean };
+export type Entry = {
+  id: string; date: string; precision: string; section: string; source: string;
+  title: Record<Lang, string>; end?: string; ongoing?: boolean; uncertain?: boolean;
+  links?: { kind: string; url: string }[]; youtube?: string; image?: string;
+  body?: { en: string; es?: string }; rating?: number; draft?: boolean;
+};
 
 export const BIRTH_YEAR = 2000;
-export const entries = timeline as Entry[];
+export const entries = ([...timeline, ...drafts] as unknown as Entry[]).sort((a, b) => a.date.localeCompare(b.date));
 
 export const SECTIONS: Record<string, Record<Lang, string>> = {
   life: { en: 'Life', es: 'Vida' },
@@ -12,7 +21,11 @@ export const SECTIONS: Record<string, Record<Lang, string>> = {
   work: { en: 'Work', es: 'Trabajo' },
   research: { en: 'Research', es: 'Investigación' },
   talks: { en: 'Talks', es: 'Charlas' },
+  events: { en: 'Events', es: 'Eventos' },
+  posts: { en: 'Posts', es: 'Publicaciones' },
+  videos: { en: 'Videos', es: 'Vídeos' },
   art: { en: 'Art', es: 'Arte' },
+  reading: { en: 'Reading', es: 'Lecturas' },
 };
 
 const MONTHS: Record<Lang, string[]> = {

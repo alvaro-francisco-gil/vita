@@ -10,8 +10,12 @@ ahead: `docs/plans/ongoing/varovita-site.md`.
 
 ## Commands
 
-- `pnpm gather`: rebuild `data/timeline.json` from the sibling repos (needs `professional`,
-  `varo-vita` and `personal-data` cloned beside this one under `~/githubs`)
+- `pnpm gather`: rebuild `data/*.json` and `public/media/` from the sibling repos (needs
+  `professional`, `varo-vita` and `personal-data` cloned beside this one under `~/githubs`,
+  and the personal-data store at `PERSONAL_DATA_DIR`, default `~/data/personal-data`) and
+  from public feeds (YouTube, Open Library covers, project sites' preview images)
+- `pnpm review`: gather plus the agent-drafted moments, and a local build that shows them
+  marked "draft". Never deploy that build; `pnpm build` leaves drafts out
 - `pnpm dev`, `pnpm build`, `pnpm preview`: the Astro site
 - `pnpm test`: the gather parsers, on synthetic fixtures
 
@@ -27,7 +31,12 @@ ahead: `docs/plans/ongoing/varovita-site.md`.
 - `scripts/gather.mjs`, `scripts/lib.mjs`: the only code that reads the private repos.
 - `data/publish.json`: which sources and sections may go public.
 - `data/overrides.json`: curated English and Spanish titles per entry id, or `hide`.
-- `data/timeline.json`, `data/projects.json`: generated and committed; **committing them publishes them**.
+- `data/timeline.json`, `data/projects.json`, `data/profiles.json`, `public/media/`:
+  generated and committed; **committing them publishes them**. `data/drafts.json` is
+  git-ignored and only ever local.
+- `scripts/media.mjs`: public feeds and images, cached in `public/media/`.
+- `src/components/`: `Timeline` (the scrolling spine), `Door`, `Card`, `Media` (YouTube loads
+  only on click, from youtube-nocookie), `Icon` (Simple Icons; LinkedIn drawn locally).
 - `src/`: the Astro site. `src/lib/site.ts` defines the doors (work & research, art, life,
   projects, timeline): which sections and which projects each shows. `src/pages/[...path].astro`
   builds every door in both languages. `src/pages/llms.txt.ts` and `src/pages/timeline.json.ts` serve agents.

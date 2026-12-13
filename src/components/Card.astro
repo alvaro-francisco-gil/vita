@@ -1,0 +1,43 @@
+---
+import Media from './Media.astro';
+import Links from './Links.astro';
+import { formatDate, type Entry, type Lang } from '../lib/timeline';
+import { UI } from '../lib/site';
+interface Props { e: Entry; lang: Lang }
+const { e, lang } = Astro.props;
+const today = new Date().toISOString().slice(0, 10);
+const isBook = e.section === 'reading';
+---
+<article class={`card s-${e.section} ${isBook ? 'book' : ''} ${e.draft ? 'draft' : ''}`}>
+  {!isBook && <Media image={e.image} youtube={e.youtube} alt={e.title[lang]} />}
+  <div class="row">
+    {isBook && e.image && <Media image={e.image} alt={e.title[lang]} kind="cover" />}
+    <div class="txt">
+      <span class="when">
+        {formatDate(e.date, lang)}
+        {e.end && <> – {formatDate(e.end, lang)}</>}
+        {e.ongoing && <> – {UI.now[lang]}</>}
+        {e.uncertain && ` ${UI.approx[lang]}`}
+        {e.date > today && <em> {UI.upcoming[lang]}</em>}
+        {e.draft && <b class="draftmark">draft · {lang === 'es' ? 'por revisar' : 'to review'}</b>}
+        {e.rating && <span class="stars" aria-label={`${e.rating}/5`}>{'★'.repeat(e.rating)}{'☆'.repeat(5 - e.rating)}</span>}
+      </span>
+      <span class="title">{e.title[lang]}</span>
+      {e.body && <p class="body">{e.body[lang] ?? e.body.en}</p>}
+      <Links links={e.links} />
+    </div>
+  </div>
+</article>
+<style is:global>
+  .card { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; background: var(--card);
+    border: 1px solid var(--rule); border-left: 3px solid var(--c, var(--ink)); border-radius: 6px; }
+  .card .row { display: flex; gap: 14px; }
+  .card .txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .card .when { color: var(--mute); font-size: 13px; display: flex; gap: 6px; flex-wrap: wrap; align-items: baseline; }
+  .card .when em { font-style: normal; color: var(--talks); }
+  .card.draft { border-style: dashed; background: transparent; }
+  .card .draftmark { font-weight: 500; color: var(--life); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .card .stars { color: var(--talks); letter-spacing: 1px; }
+  .card .title { font-size: 17px; line-height: 1.35; }
+  .card .body { margin: 2px 0 4px; color: var(--mute); font-size: 14px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+</style>

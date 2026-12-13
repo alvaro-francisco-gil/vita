@@ -25,9 +25,16 @@ candid notes that must never come out.
    go public. Adding one needs Álvaro's word, recorded in the commit; after that, updates to
    it flow without asking. Approved 2026-12-13: work, study, research, talks, art (all
    already public on his CV, LinkedIn and Spotify) and the life Moments he marks
-   `Public: yes`.
+   `Public: yes`. The same day he asked to add as much as possible first and trim after
+   ("when everything has been added, then I look into it and decide what to trim"), which
+   approved his projects and profiles, events attended, his own LinkedIn posts (title, a
+   curated summary and the link; never the full text), his YouTube videos and the books he
+   finished on Goodreads with rating and review.
 4. **Titles are curated in `data/overrides.json`**, by entry id: an English and a Spanish
    title, or `hide`. A source's raw wording is the fallback.
+6. **Agent-drafted moments never reach git here.** `pnpm review` shows them locally,
+   marked draft, from `personal-data/life/moments-candidates.md`; one goes public only when
+   Álvaro moves it into the Moments table with `Public: yes`.
 5. **Private life moments are drafted privately** in `personal-data/life/timeline.md`, and
    only rows marked `Public: yes` are gathered.
 

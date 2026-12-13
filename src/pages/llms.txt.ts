@@ -1,5 +1,7 @@
-import { entries, formatDate } from '../lib/timeline';
+import { entries as all, formatDate } from '../lib/timeline';
 import { projects, profiles } from '../lib/site';
+
+const entries = all.filter((e) => !e.draft);
 
 export function GET() {
   const lines = entries.map(

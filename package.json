@@ -6,10 +6,12 @@
     "gather": "node scripts/gather.mjs",
     "dev": "astro dev",
     "build": "astro build",
+    "review": "node scripts/gather.mjs --drafts && VITA_DRAFTS=1 astro build",
     "preview": "astro preview",
     "test": "node --test tests/"
   },
   "dependencies": {
-    "astro": "^7.5.1"
+    "astro": "^7.5.1",
+    "simple-icons": "^16.41.0"
   }
 }

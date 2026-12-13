@@ -1,51 +1,72 @@
 ---
-import { entries, byYear, formatDate, SECTIONS, BIRTH_YEAR, type Lang } from '../lib/timeline';
+// The whole life on one line, newest at the top: scrolling down goes back in time. A sticky
+// panel shows the year and his age at that point; the 3D figure will live there.
+import Card from './Card.astro';
+import { entries, byYear, SECTIONS, BIRTH_YEAR, type Lang } from '../lib/timeline';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = {
-  en: { all: 'All', age: 'age', upcoming: 'upcoming', now: 'now', approx: 'approx.', other: 'Español', otherHref: '/es/', intro: 'Everything, mixed, on one line: what was lived and what was made.', agents: 'For agents' },
-  es: { all: 'Todo', age: 'edad', upcoming: 'próximo', now: 'hoy', approx: 'aprox.', other: 'English', otherHref: '/', intro: 'Todo, mezclado, en una sola línea: lo vivido y lo hecho.', agents: 'Para agentes' },
+  en: { title: 'Timeline', intro: 'Everything, mixed, on one line. Scroll down to go back in time.', all: 'All', age: 'age', born: 'before he was born', books: 'books finished', now: 'Today' },
+  es: { title: 'Línea de tiempo', intro: 'Todo, mezclado, en una sola línea. Baja para volver atrás en el tiempo.', all: 'Todo', age: 'edad', born: 'antes de nacer', books: 'libros terminados', now: 'Hoy' },
 }[lang];
 const today = new Date().toISOString().slice(0, 10);
 const years = byYear(entries);
+const ageIn = (y: number) => (y < BIRTH_YEAR ? t.born : `${t.age} ${y - BIRTH_YEAR}`);
 ---
-<h1>{lang === 'en' ? 'Timeline' : 'Línea de tiempo'}</h1>
+<h1>{t.title}</h1>
 <p class="lede">{t.intro}</p>
 
 <div class="filters" role="group">
   <button class="chip on" data-filter="all">{t.all}</button>
   {Object.entries(SECTIONS).map(([key, label]) => (
-    <button class={`chip s-${key}`} data-filter={key}>{label[lang]}</button>
+    <button class={`chip s-${key}`} data-filter={key}><i></i>{label[lang]}</button>
   ))}
 </div>
 
-<ol class="years">
-  {years.map(([year, list]) => (
-    <li class="year" data-year={year}>
-      <div class="year-head">
-        <span class="num">{year}</span>
-        <span class="age">{t.age} {Math.max(0, year - BIRTH_YEAR)}</span>
-      </div>
-      <ol class="items">
-        {list.slice().reverse().map((e) => (
-          <li class={`item s-${e.section}`} data-section={e.section}>
-            <span class="dot" aria-hidden="true"></span>
-            <span class="when">
-              {formatDate(e.date, lang)}
-              {e.end && <> – {formatDate(e.end, lang)}</>}
-              {e.ongoing && <> – {t.now}</>}
-              {e.uncertain && <em> {t.approx}</em>}
-              {e.date > today && <em class="soon"> {t.upcoming}</em>}
-            </span>
-            <span class="what">{e.title[lang]}</span>
-            <span class="tag">{SECTIONS[e.section][lang]}</span>
-          </li>
-        ))}
-      </ol>
-    </li>
-  ))}
-</ol>
+<div class="tl">
+  <aside class="now-panel" aria-hidden="true">
+    <div class="sticky">
+      <span class="big" id="tl-year">{years[0]?.[0]}</span>
+      <span class="age" id="tl-age">{ageIn(years[0]?.[0] ?? BIRTH_YEAR)}</span>
+      <div class="figure"></div>
+    </div>
+  </aside>
+
+  <ol class="spine">
+    {years.map(([year, list]) => {
+      const books = list.filter((e) => e.section === 'reading').reverse();
+      const rest = list.filter((e) => e.section !== 'reading').reverse();
+      const upcoming = rest.filter((e) => e.date > today);
+      const past = rest.filter((e) => e.date <= today);
+      return (
+        <li class="year" data-year={year} data-age={ageIn(year)}>
+          <h2 class="ymark"><span>{year}</span><small>{ageIn(year)}</small></h2>
+          <ol class="items">
+            {upcoming.map((e) => <li class="item" data-section={e.section}><span class="dot" /><Card e={e} lang={lang} /></li>)}
+            {upcoming.length > 0 && year === Number(today.slice(0, 4)) && <li class="today">{t.now}</li>}
+            {past.map((e) => <li class="item" data-section={e.section}><span class="dot" /><Card e={e} lang={lang} /></li>)}
+            {books.length > 0 && (
+              <li class="item shelf-item" data-section="reading">
+                <span class="dot s-reading" />
+                <div class="shelf s-reading">
+                  <span class="shelf-title">{books.length} {t.books}</span>
+                  <div class="covers">
+                    {books.map((b) => (
+                      <span class="cover" title={`${b.title[lang]} (${b.date})`}>
+                        {b.image ? <img src={b.image} alt={b.title[lang]} loading="lazy" /> : <span class="nocover">{b.title[lang].split(' — ')[0]}</span>}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </li>
+            )}
+          </ol>
+        </li>
+      );
+    })}
+  </ol>
+</div>
 
 <script>
   const chips = document.querySelectorAll<HTMLButtonElement>('.chip');
@@ -53,35 +74,70 @@ const years = byYear(entries);
     chip.addEventListener('click', () => {
       const f = chip.dataset.filter;
       chips.forEach((c) => c.classList.toggle('on', c === chip));
-      document.querySelectorAll<HTMLElement>('.item').forEach((i) => {
+      document.querySelectorAll<HTMLElement>('.spine .item').forEach((i) => {
         i.hidden = f !== 'all' && i.dataset.section !== f;
       });
-      document.querySelectorAll<HTMLElement>('.year').forEach((y) => {
+      document.querySelectorAll<HTMLElement>('.spine .year').forEach((y) => {
         y.hidden = !y.querySelector('.item:not([hidden])');
       });
     }),
   );
+  const yearEl = document.getElementById('tl-year')!;
+  const ageEl = document.getElementById('tl-age')!;
+  const io = new IntersectionObserver(
+    (seen) => {
+      for (const s of seen) {
+        if (!s.isIntersecting) continue;
+        const y = s.target as HTMLElement;
+        yearEl.textContent = y.dataset.year ?? '';
+        ageEl.textContent = y.dataset.age ?? '';
+      }
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  );
+  document.querySelectorAll('.spine .year').forEach((y) => io.observe(y));
 </script>
 
 <style is:global>
-  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 40px 0 28px; }
-  .chip { font: inherit; font-size: 14px; border: 1px solid var(--rule); background: none; color: var(--ink);
-    padding: 4px 12px; border-radius: 999px; cursor: pointer; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 8px; position: sticky; top: 0; z-index: 2; padding: 10px 0; background: var(--paper); }
+  .chip { font: inherit; font-size: 14px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); padding: 4px 12px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
   .chip.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  .years, .items { list-style: none; margin: 0; padding: 0; }
-  .year { display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid var(--rule); }
-  .year-head { display: flex; flex-direction: column; }
-  .num { font: 400 28px/1 Georgia, serif; }
-  .age { color: var(--mute); font-size: 13px; margin-top: 4px; }
-  .item { display: grid; grid-template-columns: 12px 1fr auto; column-gap: 10px; padding: 6px 0; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 8px; background: var(--c); grid-row: span 2; }
-  .when { color: var(--mute); font-size: 13px; }
-  .when em { font-style: normal; }
-  .soon { color: var(--talks); }
-  .what { grid-column: 2; }
-  .tag { grid-column: 3; grid-row: 1 / span 2; font-size: 12px; color: var(--c); align-self: center; }
-  @media (max-width: 560px) {
-    .year { grid-template-columns: 1fr; gap: 8px; } .year-head { flex-direction: row; gap: 10px; align-items: baseline; }
-    .tag { display: none; }
+  .s-events { --c: #3d8a8a; } .s-posts { --c: #5f6f86; } .s-videos { --c: #c4302b; } .s-reading { --c: #8c6a43; }
+
+  .tl { display: grid; grid-template-columns: 200px 1fr; gap: 32px; }
+  .now-panel .sticky { position: sticky; top: 72px; display: flex; flex-direction: column; gap: 2px; padding-top: 24px; }
+  .now-panel .big { font: 400 72px/1 Georgia, serif; letter-spacing: -0.02em; transition: opacity .2s; }
+  .now-panel .age { color: var(--mute); font-size: 15px; }
+  .now-panel .figure { margin-top: 24px; width: 120px; height: 260px; border-radius: 60px 60px 18px 18px; border: 1px dashed var(--rule); }
+
+  .spine { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--rule); }
+  .year { padding: 8px 0 24px; }
+  .ymark { display: flex; align-items: baseline; gap: 10px; margin: 0 0 12px -9px; padding: 14px 0 0; border: 0; font: 400 32px/1 Georgia, serif; }
+  .ymark::before { content: ''; width: 16px; height: 16px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); align-self: center; flex: none; }
+  .ymark small { font: 14px ui-sans-serif, system-ui, sans-serif; color: var(--mute); }
+  .items { list-style: none; margin: 0; padding: 0 0 0 24px; display: flex; flex-direction: column; gap: 12px; }
+  .item { position: relative; max-width: 620px; }
+  .item .dot { position: absolute; left: -30px; top: 18px; width: 10px; height: 10px; border-radius: 50%; background: var(--c, var(--ink)); }
+  .item[data-section] .dot { background: var(--c); }
+  .item[data-section='life'] .dot { --c: var(--life); } .item[data-section='study'] .dot { --c: var(--study); }
+  .item[data-section='work'] .dot { --c: var(--work); } .item[data-section='research'] .dot { --c: var(--research); }
+  .item[data-section='talks'] .dot { --c: var(--talks); } .item[data-section='art'] .dot { --c: var(--art); }
+  .item[data-section='events'] .dot { --c: #3d8a8a; } .item[data-section='posts'] .dot { --c: #5f6f86; }
+  .item[data-section='videos'] .dot { --c: #c4302b; } .item[data-section='reading'] .dot { --c: #8c6a43; }
+  .item .card:has(> .yt), .item .card:has(> .img.wide) { flex-direction: row; align-items: flex-start; }
+  .item .card > .yt, .item .card > .img.wide { flex: none; width: 220px; }
+  @media (max-width: 560px) { .item .card:has(> .yt), .item .card:has(> .img.wide) { flex-direction: column; } .item .card > .yt { width: 100%; } }
+  .today { margin-left: -31px; padding: 4px 0 4px 26px; font-size: 13px; color: var(--talks); border-top: 2px dashed var(--talks); }
+
+  .shelf { padding: 12px 14px; background: var(--card); border: 1px solid var(--rule); border-left: 3px solid var(--c); border-radius: 6px; }
+  .shelf-title { color: var(--mute); font-size: 13px; }
+  .covers { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .cover img, .nocover { width: 40px; height: 60px; object-fit: cover; border-radius: 2px; display: block; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+  .nocover { font-size: 7px; line-height: 1.15; padding: 3px; overflow: hidden; background: var(--rule); color: var(--ink); }
+
+  @media (max-width: 760px) {
+    .tl { grid-template-columns: 1fr; gap: 0; }
+    .now-panel { display: none; }
   }
 </style>

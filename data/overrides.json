@@ -126,5 +126,180 @@
   "project-sobremesa": {
     "en": "His bilingual online literary magazine",
     "es": "Su revista literaria bilingüe en línea"
+  },
+  "posts-2022-06-13-microsoft-ai-course": {
+    "en": "Microsoft AI course",
+    "es": "Curso de IA de Microsoft",
+    "body": {
+      "en": "Thanks to Microsoft for a free AI course for UPM students. His earliest LinkedIn post.",
+      "es": "Agradecimiento a Microsoft por un curso gratuito de IA para estudiantes de la UPM. Su primera publicación en LinkedIn."
+    }
+  },
+  "posts-2022-08-17-deep-work-book-review": {
+    "en": "Deep Work: a book review",
+    "es": "Deep Work: reseña",
+    "body": {
+      "en": "A short five-star review of Cal Newport's Deep Work.",
+      "es": "Una breve reseña de cinco estrellas de Deep Work, de Cal Newport."
+    }
+  },
+  "posts-2022-09-30-paradigma-digital-community-event": {
+    "en": "Paradigma Digital community event",
+    "es": "Evento de la comunidad de Paradigma Digital",
+    "body": {
+      "en": "Notes after an industry event hosted by Paradigma Digital.",
+      "es": "Notas tras un evento del sector organizado por Paradigma Digital."
+    }
+  },
+  "posts-2023-03-10-habber-tec-espana-welcome": {
+    "en": "Joining Habber Tec España",
+    "es": "Llegada a Habber Tec España",
+    "body": {
+      "en": "Thanks for the welcome at the start of his internship.",
+      "es": "Agradecimiento por la acogida al empezar sus prácticas."
+    }
+  },
+  "posts-2023-07-02-starting-the-plants-and-eurythmy-project": {
+    "en": "Starting the plants and eurythmy project",
+    "es": "Empieza el proyecto de plantas y euritmia",
+    "body": {
+      "en": "Can plants detect human movement? The opening of the research line that became his first paper.",
+      "es": "¿Pueden las plantas percibir el movimiento humano? El comienzo de la línea de investigación que acabó en su primer artículo."
+    }
+  },
+  "posts-2023-10-02-first-month-at-mit": {
+    "en": "First month at MIT",
+    "es": "Primer mes en el MIT",
+    "body": {
+      "en": "Arriving at MIT week by week, imposter syndrome and homesickness included.",
+      "es": "La llegada al MIT semana a semana, síndrome del impostor y morriña incluidos."
+    }
+  },
+  "posts-2023-10-31-venture-cafe-cambridge": {
+    "en": "Venture Café Cambridge",
+    "es": "Venture Café Cambridge",
+    "body": {
+      "en": "An evening in Boston's tech ecosystem: machine learning and entrepreneurship.",
+      "es": "Una tarde en el ecosistema tecnológico de Boston: machine learning y emprendimiento."
+    }
+  },
+  "posts-2023-11-10-how-i-got-to-mit": {
+    "en": "How I got to MIT",
+    "es": "Cómo llegué al MIT",
+    "body": {
+      "en": "The fellowship that took him to MIT's Center for Collective Intelligence, and the research there.",
+      "es": "La beca que lo llevó al Center for Collective Intelligence del MIT, y la investigación allí."
+    }
+  },
+  "posts-2023-12-04-rcc-harvard-made-in-the-upm-session": {
+    "en": "Announcing the RCC Harvard talk",
+    "es": "Anuncio de la charla en RCC Harvard",
+    "body": {
+      "en": "His talk on how plants respond electrically to eurythmy.",
+      "es": "Su charla sobre cómo responden eléctricamente las plantas a la euritmia."
+    }
+  },
+  "posts-2023-12-07-open-letter-to-lex-fridman": {
+    "en": "Open letter to Lex Fridman",
+    "es": "Carta abierta a Lex Fridman",
+    "body": {
+      "en": "Thanks to the podcast that pushed him toward research, with his three favourite episodes of 2023.",
+      "es": "Gracias al pódcast que lo empujó hacia la investigación, con sus tres episodios favoritos de 2023."
+    }
+  },
+  "posts-2023-12-31-reading-in-2023": {
+    "en": "Reading in 2023",
+    "es": "Lecturas de 2023",
+    "body": {
+      "en": "His year in books, and why reading is the trait he looks for in people.",
+      "es": "Su año en libros, y por qué leer es lo que más busca en las personas."
+    }
+  },
+  "posts-2024-05-23-first-paper-published-plants-and-human-gestures": {
+    "en": "First paper published",
+    "es": "Primer artículo publicado",
+    "body": {
+      "en": "His first peer-reviewed paper: plants responding to eurythmic gestures.",
+      "es": "Su primer artículo revisado por pares: plantas que responden a gestos de euritmia."
+    }
+  },
+  "posts-2024-06-30-glasgow-aerospace-centre-of-excellence-workshop": {
+    "en": "Glasgow, the Aerospace Centre of Excellence",
+    "es": "Glasgow, el Aerospace Centre of Excellence",
+    "body": {
+      "en": "Presenting generative astrodynamics at a workshop on AI for space safety.",
+      "es": "Presentando la astrodinámica generativa en un taller sobre IA para la seguridad espacial."
+    }
+  },
+  "posts-2024-08-08-bachelor-s-thesis-10-10": {
+    "en": "Bachelor's thesis: 10 out of 10",
+    "es": "Trabajo de fin de grado: 10 de 10",
+    "body": {
+      "en": "The thesis, its two main findings, and its acceptance at SPAICE.",
+      "es": "El trabajo, sus dos hallazgos principales y su aceptación en SPAICE."
+    }
+  },
+  "posts-2024-09-21-spaice-2024": {
+    "en": "SPAICE 2024",
+    "es": "SPAICE 2024",
+    "body": {
+      "en": "Presenting at ESA's conference on AI in space, and notes on the field.",
+      "es": "Presentando en la conferencia de la ESA sobre IA en el espacio, y notas sobre el sector."
+    }
+  },
+  "posts-2024-12-16-es-chatgpt-consciente-recording-published": {
+    "en": "“Is ChatGPT conscious?”: the recording",
+    "es": "«¿Es ChatGPT consciente?»: la grabación",
+    "body": {
+      "en": "The Complutense lecture, now on YouTube and Spotify.",
+      "es": "La conferencia de la Complutense, ya en YouTube y Spotify."
+    }
+  },
+  "posts-2025-01-05-books-of-2024": {
+    "en": "Books of 2024",
+    "es": "Libros de 2024",
+    "body": {
+      "en": "His top three: Isaacson's Leonardo, Borges' Ficciones, Feynman's Six Easy Pieces.",
+      "es": "Sus tres favoritos: el Leonardo de Isaacson, Ficciones de Borges y Seis piezas fáciles de Feynman."
+    }
+  },
+  "posts-2025-05-29-joining-northstar-in-luxembourg": {
+    "en": "Joining NorthStar in Luxembourg",
+    "es": "Llegada a NorthStar, en Luxemburgo",
+    "body": {
+      "en": "Starting in Luxembourg: agent orchestration and natural-language interfaces for space.",
+      "es": "Empieza en Luxemburgo: orquestación de agentes e interfaces en lenguaje natural para el espacio."
+    }
+  },
+  "posts-2026-01-21-ateneo-de-madrid-round-table-announcement": {
+    "en": "Announcing the Ateneo round table",
+    "es": "Anuncio de la mesa redonda del Ateneo",
+    "body": {
+      "en": "A round table on large language models at the Ateneo de Madrid.",
+      "es": "Una mesa redonda sobre grandes modelos de lenguaje en el Ateneo de Madrid."
+    }
+  },
+  "posts-2026-06-12-nexus-2026-representing-northstar": {
+    "en": "Nexus 2026, for NorthStar",
+    "es": "Nexus 2026, con NorthStar",
+    "body": {
+      "en": "Luxembourg's bet on AI, and AI in space operations.",
+      "es": "La apuesta de Luxemburgo por la IA, y la IA en las operaciones espaciales."
+    }
+  },
+  "events-2023-11-mit-energy-climate-hack-cambridge-ma": {
+    "en": "MIT Energy & Climate Hack, Cambridge MA",
+    "es": "MIT Energy & Climate Hack, Cambridge (EE. UU.)"
+  },
+  "events-2025-10-28-la-educacion-en-la-era-de-la-inteligencia-artificial-institu": {
+    "en": "Conference “Education in the age of AI”, Instituto de la Ingeniería de España",
+    "es": "Jornada «La educación en la era de la Inteligencia Artificial», Instituto de la Ingeniería de España"
+  },
+  "events-2025-11-20-indesia-hackathon-etsit-upm-madrid": {
+    "en": "Indesia hackathon, ETSIT-UPM, Madrid",
+    "es": "Hackathon Indesia, ETSIT-UPM, Madrid"
+  },
+  "events-2026-06-nexus-2026-luxembourg": {
+    "hide": true
   }
 }

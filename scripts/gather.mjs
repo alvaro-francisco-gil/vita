@@ -1,44 +1,97 @@
-// Gather the public timeline from Álvaro's private source repos, checked out beside this
-// one under ~/githubs. Writes data/timeline.json; review its diff before committing,
-// because committing it publishes it. Run: pnpm gather
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+// Gather the public record from Álvaro's private source repos, checked out beside this one
+// under ~/githubs, plus public feeds and images. Writes data/*.json and public/media/.
+// Review the diff before committing: committing publishes it. Run: pnpm gather
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { fromProfessionalHistory, fromVaroVitaHistory, fromLifeMoments, fromProjects, fromProfiles, applyOverrides, applyProjectOverrides } from './lib.mjs';
+import { homedir } from 'node:os';
+import {
+  fromProfessionalHistory, fromVaroVitaHistory, fromLifeMoments, fromProjects, fromProfiles,
+  fromLinkedInPost, fromBooks, fromCandidates, applyOverrides, applyProjectOverrides, youtubeId, slug,
+} from './lib.mjs';
+import { download, youtubeFeed, ogImage, screenshot } from './media.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const githubs = resolve(root, '..');
+const media = resolve(root, 'public/media');
 const publish = JSON.parse(readFileSync(resolve(root, 'data/publish.json'), 'utf8'));
 const overrides = JSON.parse(readFileSync(resolve(root, 'data/overrides.json'), 'utf8'));
-
-const SOURCES = {
-  'professional-history': ['professional', 'identity/history.md', fromProfessionalHistory],
-  'varo-vita-history': ['varo-vita', 'identity/history.md', fromVaroVitaHistory],
-  'life-moments': ['personal-data', 'life/timeline.md', fromLifeMoments],
+const on = (name) => publish.sources[name] === true;
+const read = (repo, path) => readFileSync(resolve(githubs, repo, path), 'utf8');
+const write = (name, data) => {
+  writeFileSync(resolve(root, `data/${name}.json`), JSON.stringify(data, null, 2) + '\n');
+  console.log(`data/${name}.json: ${data.length}`);
 };
 
-const entries = [];
-for (const [name, [repo, path, parse]] of Object.entries(SOURCES)) {
-  if (!publish.sources[name]) continue;
-  const file = resolve(githubs, repo, path);
-  if (!existsSync(file)) throw new Error(`${name}: ${file} not found (is ${repo} cloned beside vita?)`);
-  const found = parse(readFileSync(file, 'utf8'), `${repo}/${path}`);
-  entries.push(...found.filter((e) => publish.sections.includes(e.section)));
+let entries = [];
+if (on('professional-history')) entries.push(...fromProfessionalHistory(read('professional', 'identity/history.md'), 'professional/identity/history.md'));
+if (on('varo-vita-history')) entries.push(...fromVaroVitaHistory(read('varo-vita', 'identity/history.md'), 'varo-vita/identity/history.md'));
+if (on('life-moments')) entries.push(...fromLifeMoments(read('personal-data', 'life/timeline.md'), 'personal-data/life/timeline.md'));
+if (on('linkedin-posts')) {
+  const dir = resolve(githubs, 'professional/posts/linkedin');
+  for (const f of readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}-.+\.md$/.test(f))) {
+    const e = fromLinkedInPost(readFileSync(resolve(dir, f), 'utf8'), `professional/posts/linkedin/${f}`);
+    if (e) entries.push(e);
+  }
+}
+if (on('goodreads')) {
+  const { DatabaseSync } = await import('node:sqlite');
+  const dbFile = resolve(process.env.PERSONAL_DATA_DIR ?? resolve(homedir(), 'data/personal-data'), 'store.db');
+  if (existsSync(dbFile)) {
+    const db = new DatabaseSync(dbFile, { readOnly: true });
+    const rows = db.prepare("SELECT title, author, read_day, rating, review, isbn FROM goodreads_books WHERE shelf = 'read'").all();
+    entries.push(...fromBooks(rows, 'personal-data goodreads'));
+  } else console.warn(`goodreads: ${dbFile} not found, skipped`);
 }
 
+// YouTube: attach each video to the entry that already links it, the rest become entries.
+if (on('youtube')) {
+  for (const channel of publish.youtube ?? []) {
+    for (const v of await youtubeFeed(channel)) {
+      if (!v.id) continue;
+      if (!entries.some((e) => e.youtube === v.id)) {
+        entries.push({ id: `videos-${v.published}-${slug(v.title)}`, date: v.published, precision: 'day', section: 'videos',
+          title: { en: v.title }, youtube: v.id, links: [{ kind: 'youtube', url: `https://youtu.be/${v.id}` }], source: `youtube:${channel}` });
+      }
+    }
+  }
+}
+
+entries = entries.filter((e) => publish.sections.includes(e.section));
 const timeline = applyOverrides(entries, overrides);
-writeFileSync(resolve(root, 'data/timeline.json'), JSON.stringify(timeline, null, 2) + '\n');
-console.log(`data/timeline.json: ${timeline.length} entries`);
 
-if (publish.sources.projects) {
-  const file = resolve(githubs, 'varo-vita/identity/projects.md');
-  const projects = applyProjectOverrides(fromProjects(readFileSync(file, 'utf8'), 'varo-vita/identity/projects.md'), overrides);
-  writeFileSync(resolve(root, 'data/projects.json'), JSON.stringify(projects, null, 2) + '\n');
-  console.log(`data/projects.json: ${projects.length} projects`);
+// Images: YouTube thumbnails and book covers, cached under public/media.
+for (const e of timeline) {
+  if (e.youtube && await download(`https://i.ytimg.com/vi/${e.youtube}/hqdefault.jpg`, resolve(media, `yt/${e.youtube}.jpg`))) e.image = `/media/yt/${e.youtube}.jpg`;
+  if (e.isbn) {
+    const file = resolve(media, `books/${e.isbn}.jpg`);
+    if (await download(`https://covers.openlibrary.org/b/isbn/${e.isbn}-M.jpg?default=false`, file)) e.image = `/media/books/${e.isbn}.jpg`;
+    delete e.isbn;
+  }
+}
+write('timeline', timeline);
+
+if (on('projects')) {
+  const projects = applyProjectOverrides(fromProjects(read('varo-vita', 'identity/projects.md'), 'varo-vita/identity/projects.md'), overrides);
+  for (const p of projects) {
+    if (!p.url) continue;
+    const file = resolve(media, `projects/${p.id}.jpg`);
+    const og = existsSync(file) ? null : await ogImage(p.url);
+    const ok = og ? await download(og, file) : existsSync(file);
+    const png = resolve(media, `projects/${p.id}.png`);
+    if (ok) p.image = `/media/projects/${p.id}.jpg`;
+    else if (screenshot(p.url, png)) p.image = `/media/projects/${p.id}.png`;
+  }
+  write('projects', projects);
 }
 
-if (publish.sources.profiles) {
-  const profiles = fromProfiles(readFileSync(resolve(githubs, 'varo-vita/identity/profiles.md'), 'utf8'));
-  writeFileSync(resolve(root, 'data/profiles.json'), JSON.stringify(profiles, null, 2) + '\n');
-  console.log(`data/profiles.json: ${profiles.length} profiles`);
+if (on('profiles')) write('profiles', fromProfiles(read('varo-vita', 'identity/profiles.md')));
+
+// Drafts: agent-drafted moments, written to the git-ignored data/drafts.json for review on
+// this machine only. Never committed, never deployed. Run: pnpm gather --drafts
+if (process.argv.includes('--drafts')) {
+  const drafts = applyOverrides(fromCandidates(read('personal-data', 'life/moments-candidates.md'), 'personal-data/life/moments-candidates.md'), {});
+  write('drafts', drafts);
+} else if (existsSync(resolve(root, 'data/drafts.json'))) {
+  writeFileSync(resolve(root, 'data/drafts.json'), '[]\n');
 }

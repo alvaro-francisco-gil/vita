@@ -23,6 +23,18 @@
     "uncertain": true
   },
   {
+    "id": "reading-2018-01-01-el-principito",
+    "date": "2018-01-01",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "El principito — Antoine de Saint-Exupéry",
+      "es": "El principito — Antoine de Saint-Exupéry"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
     "id": "study-2018-09-bachelor-s-degree-grado-software-engineering-universidad-pol",
     "date": "2018-09",
     "precision": "month",
@@ -35,6 +47,243 @@
     "end": "2024-07"
   },
   {
+    "id": "reading-2020-02-26-aprende-a-meditar-plan-de-8-semanas-mente-y-sistema-nervioso",
+    "date": "2020-02-26",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Aprende a meditar : Plan de 8 semanas (Mente y Sistema Nervioso: Guía Práctica de Relajación y Meditación nº 2) (Spanish Edition) — Aimar Rollán",
+      "es": "Aprende a meditar : Plan de 8 semanas (Mente y Sistema Nervioso: Guía Práctica de Relajación y Meditación nº 2) (Spanish Edition) — Aimar Rollán"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
+    "id": "reading-2020-02-26-el-arte-de-simplificar-la-vida",
+    "date": "2020-02-26",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "El arte de simplificar la vida — Dominique Loreau",
+      "es": "El arte de simplificar la vida — Dominique Loreau"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
+    "id": "reading-2020-02-26-el-cuadrante-del-flujo-del-dinero-guia-del-padre-rico-hacia-",
+    "date": "2020-02-26",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "El cuadrante del flujo del dinero: Guía del Padre Rico hacia la libertad financiera — Robert T. Kiyosaki",
+      "es": "El cuadrante del flujo del dinero: Guía del Padre Rico hacia la libertad financiera — Robert T. Kiyosaki"
+    },
+    "source": "personal-data goodreads",
+    "rating": 4
+  },
+  {
+    "id": "reading-2020-02-26-el-filo-de-la-navaja",
+    "date": "2020-02-26",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "El filo de la navaja — W. Somerset Maugham",
+      "es": "El filo de la navaja — W. Somerset Maugham"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/8497936833.jpg"
+  },
+  {
+    "id": "reading-2020-02-26-el-juego-de-ender-la-saga-de-ender-1",
+    "date": "2020-02-26",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "El juego de Ender (La saga de Ender, #1) — Orson Scott Card",
+      "es": "El juego de Ender (La saga de Ender, #1) — Orson Scott Card"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/8466616896.jpg"
+  },
+  {
+    "id": "reading-2020-02-26-el-poder-del-ahora",
+    "date": "2020-02-26",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "El poder del ahora — Eckhart Tolle",
+      "es": "El poder del ahora — Eckhart Tolle"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
+    "id": "reading-2020-02-26-el-sendero-del-tao-spanish-edition",
+    "date": "2020-02-26",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "EL SENDERO DEL TAO (Spanish Edition) — Osho",
+      "es": "EL SENDERO DEL TAO (Spanish Edition) — Osho"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
+    "id": "reading-2020-02-26-etica-para-amador",
+    "date": "2020-02-26",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Ética para Amador — Fernando Savater",
+      "es": "Ética para Amador — Fernando Savater"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/8434444704.jpg"
+  },
+  {
+    "id": "reading-2020-02-26-la-verdad-esta-en-el-limite",
+    "date": "2020-02-26",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "La verdad está en el límite — Antonio J. Durán Guardeño",
+      "es": "La verdad está en el límite — Antonio J. Durán Guardeño"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
+    "id": "reading-2020-02-26-la-voz-de-los-muertos-la-saga-de-ender-2",
+    "date": "2020-02-26",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "La voz de los muertos (La saga de Ender, #2) — Orson Scott Card",
+      "es": "La voz de los muertos (La saga de Ender, #2) — Orson Scott Card"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/8466618082.jpg"
+  },
+  {
+    "id": "reading-2020-02-26-sentir-es-el-secreto-spanish-edition",
+    "date": "2020-02-26",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Sentir Es El Secreto (Spanish Edition) — Neville Goddard",
+      "es": "Sentir Es El Secreto (Spanish Edition) — Neville Goddard"
+    },
+    "source": "personal-data goodreads",
+    "rating": 4
+  },
+  {
+    "id": "reading-2020-02-26-un-dia-completo-spanish-edition",
+    "date": "2020-02-26",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Un día completo (Spanish Edition) — Aimar Rollán",
+      "es": "Un día completo (Spanish Edition) — Aimar Rollán"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
+    "id": "reading-2020-02-26-y-sereis-como-dioses",
+    "date": "2020-02-26",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Y seréis como dioses — Erich Fromm",
+      "es": "Y seréis como dioses — Erich Fromm"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
+    "id": "reading-2020-03-01-12-rules-for-life-an-antidote-to-chaos",
+    "date": "2020-03-01",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "12 Rules for Life: An Antidote to Chaos — Jordan B. Peterson",
+      "es": "12 Rules for Life: An Antidote to Chaos — Jordan B. Peterson"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/0345816021.jpg"
+  },
+  {
+    "id": "reading-2020-03-19-cien-anos-de-soledad",
+    "date": "2020-03-19",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Cien años de soledad — Gabriel García Márquez",
+      "es": "Cien años de soledad — Gabriel García Márquez"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/8420471836.jpg"
+  },
+  {
+    "id": "reading-2020-04-27-el-palacio-de-la-luna",
+    "date": "2020-04-27",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "El palacio de la luna — Paul Auster",
+      "es": "El palacio de la luna — Paul Auster"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/8433914545.jpg"
+  },
+  {
+    "id": "reading-2020-07-26-el-arte-de-amar-una-investigacion-sobre-la-naturaleza-del-am",
+    "date": "2020-07-26",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "El arte de amar: una investigación sobre la naturaleza del amor — Erich Fromm",
+      "es": "El arte de amar: una investigación sobre la naturaleza del amor — Erich Fromm"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
+    "id": "reading-2020-07-26-todo-lo-que-podriamos-haber-sido-tu-y-yo-si-no-fueramos-tu-y",
+    "date": "2020-07-26",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Todo lo que podríamos haber sido tú y yo si no fuéramos tú y yo — Albert Espinosa",
+      "es": "Todo lo que podríamos haber sido tú y yo si no fuéramos tú y yo — Albert Espinosa"
+    },
+    "source": "personal-data goodreads",
+    "rating": 2,
+    "image": "/media/books/8425344131.jpg"
+  },
+  {
+    "id": "reading-2020-08-11-asi-hablo-zaratustra",
+    "date": "2020-08-11",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Así habló Zaratustra — Friedrich Nietzsche",
+      "es": "Así habló Zaratustra — Friedrich Nietzsche"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/8416365539.jpg"
+  },
+  {
     "id": "study-2020-09-computer-science-erasmus-politechnika-krakowska",
     "date": "2020-09",
     "precision": "month",
@@ -45,6 +294,235 @@
     },
     "source": "professional/identity/history.md",
     "end": "2021-03"
+  },
+  {
+    "id": "reading-2020-10-22-el-arbol-de-la-ciencia",
+    "date": "2020-10-22",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "El árbol de la ciencia — Pío Baroja",
+      "es": "El árbol de la ciencia — Pío Baroja"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/8420658804.jpg"
+  },
+  {
+    "id": "reading-2021-02-02-el-arte-de-la-guerra",
+    "date": "2021-02-02",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "El arte de la guerra — Sun Tzu",
+      "es": "El arte de la guerra — Sun Tzu"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
+    "id": "reading-2021-04-14-la-muerte-de-ivan-ilich",
+    "date": "2021-04-14",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "La muerte de Iván Ilich — Leo Tolstoy",
+      "es": "La muerte de Iván Ilich — Leo Tolstoy"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
+    "id": "reading-2021-06-05-aprendiendo-de-las-drogas-usos-y-abusos-prejuicios-y-desafio",
+    "date": "2021-06-05",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Aprendiendo de las drogas: Usos y abusos, prejuicios y desafíos — Antonio Escohotado",
+      "es": "Aprendiendo de las drogas: Usos y abusos, prejuicios y desafíos — Antonio Escohotado"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/8433914413.jpg"
+  },
+  {
+    "id": "reading-2021-07-14-el-miedo-a-la-libertad",
+    "date": "2021-07-14",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "El miedo a la libertad — Erich Fromm",
+      "es": "El miedo a la libertad — Erich Fromm"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/9501290824.jpg"
+  },
+  {
+    "id": "reading-2021-08-21-godel-escher-bach-un-eterno-y-gracil-bucle",
+    "date": "2021-08-21",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Gödel, Escher, Bach: Un eterno y grácil bucle — Douglas R. Hofstadter",
+      "es": "Gödel, Escher, Bach: Un eterno y grácil bucle — Douglas R. Hofstadter"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/8472234592.jpg"
+  },
+  {
+    "id": "reading-2021-08-26-los-ojos-del-hermano-eterno",
+    "date": "2021-08-26",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Los ojos del hermano eterno — Stefan Zweig",
+      "es": "Los ojos del hermano eterno — Stefan Zweig"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/8478080392.jpg"
+  },
+  {
+    "id": "reading-2021-08-31-la-musica-del-azar",
+    "date": "2021-08-31",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "La música del azar — Paul Auster",
+      "es": "La música del azar — Paul Auster"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/8433966111.jpg"
+  },
+  {
+    "id": "reading-2021-09-08-apuntes-del-subsuelo",
+    "date": "2021-09-08",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Apuntes del subsuelo — Fyodor Dostoevsky",
+      "es": "Apuntes del subsuelo — Fyodor Dostoevsky"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/8420637467.jpg"
+  },
+  {
+    "id": "reading-2021-09-19-sangre-sabia",
+    "date": "2021-09-19",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Sangre sabia — Flannery O'Connor",
+      "es": "Sangre sabia — Flannery O'Connor"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "Una espléndida e inusual manera de defender la inevitable unicidad religiosa",
+      "es": "Una espléndida e inusual manera de defender la inevitable unicidad religiosa"
+    },
+    "image": "/media/books/8437609704.jpg"
+  },
+  {
+    "id": "reading-2021-10-04-manual-de-vida",
+    "date": "2021-10-04",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Manual de vida — Arrian",
+      "es": "Manual de vida — Arrian"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
+    "id": "reading-2021-10-10-how-to-win-friends-influence-people",
+    "date": "2021-10-10",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "How to Win Friends & Influence People — Dale Carnegie",
+      "es": "How to Win Friends & Influence People — Dale Carnegie"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
+    "id": "reading-2021-10-19-meditaciones",
+    "date": "2021-10-19",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Meditaciones — Marcus Aurelius",
+      "es": "Meditaciones — Marcus Aurelius"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
+    "id": "reading-2021-11-08-sapiens-a-brief-history-of-humankind",
+    "date": "2021-11-08",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Sapiens: A Brief History of Humankind — Yuval Noah Harari",
+      "es": "Sapiens: A Brief History of Humankind — Yuval Noah Harari"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
+    "id": "reading-2021-11-22-homo-deus-a-history-of-tomorrow",
+    "date": "2021-11-22",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Homo Deus: A History of Tomorrow — Yuval Noah Harari",
+      "es": "Homo Deus: A History of Tomorrow — Yuval Noah Harari"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
+    "id": "reading-2021-12-16-ciudad-permutacion",
+    "date": "2021-12-16",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Ciudad Permutación — Greg Egan",
+      "es": "Ciudad Permutación — Greg Egan"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
+    "id": "reading-2021-12-24-indigno-de-ser-humano",
+    "date": "2021-12-24",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Indigno de ser humano — Osamu Dazai",
+      "es": "Indigno de ser humano — Osamu Dazai"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
+    "id": "reading-2021-12-29-el-gran-gatsby",
+    "date": "2021-12-29",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "El gran Gatsby — F. Scott Fitzgerald",
+      "es": "El gran Gatsby — F. Scott Fitzgerald"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/0307343197.jpg"
   },
   {
     "id": "research-2022-eelisa-communities-grant",
@@ -69,6 +547,86 @@
     "source": "professional/identity/history.md"
   },
   {
+    "id": "reading-2022-01-21-investigacion-sobre-el-entendimiento-humano",
+    "date": "2022-01-21",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Investigacion sobre el entendimiento humano — David Hume",
+      "es": "Investigacion sobre el entendimiento humano — David Hume"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/9788470904516.jpg"
+  },
+  {
+    "id": "reading-2022-03-08-el-mito-de-sisifo",
+    "date": "2022-03-08",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "El mito de Sísifo — Albert Camus",
+      "es": "El mito de Sísifo — Albert Camus"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/8420636975.jpg"
+  },
+  {
+    "id": "reading-2022-03-18-psicologia-oscura",
+    "date": "2022-03-18",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Psicología Oscura — S.L. Moore",
+      "es": "Psicología Oscura — S.L. Moore"
+    },
+    "source": "personal-data goodreads",
+    "rating": 1
+  },
+  {
+    "id": "reading-2022-04-03-el-amor-en-los-tiempos-del-colera",
+    "date": "2022-04-03",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "El amor en los tiempos del cólera — Gabriel García Márquez",
+      "es": "El amor en los tiempos del cólera — Gabriel García Márquez"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/0307387267.jpg"
+  },
+  {
+    "id": "reading-2022-04-30-la-sociedad-del-espectaculo",
+    "date": "2022-04-30",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "La sociedad del espectáculo — Guy Debord",
+      "es": "La sociedad del espectáculo — Guy Debord"
+    },
+    "source": "personal-data goodreads",
+    "rating": 2,
+    "image": "/media/books/8481914428.jpg"
+  },
+  {
+    "id": "reading-2022-05-22-el-hombre-en-busca-de-sentido",
+    "date": "2022-05-22",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "El hombre en busca de sentido — Viktor E. Frankl",
+      "es": "El hombre en busca de sentido — Viktor E. Frankl"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "Una fantástica propuesta de cura para la alienación y el desencanto presente en el individuo contemporáneo",
+      "es": "Una fantástica propuesta de cura para la alienación y el desencanto presente en el individuo contemporáneo"
+    }
+  },
+  {
     "id": "work-2022-06-computational-analyst-universidad-politecnica-de-madrid",
     "date": "2022-06",
     "precision": "month",
@@ -79,6 +637,211 @@
     },
     "source": "professional/identity/history.md",
     "end": "2023-06"
+  },
+  {
+    "id": "reading-2022-06-05-los-cuatro-acuerdos-una-guia-practica-para-la-libertad-perso",
+    "date": "2022-06-05",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Los cuatro acuerdos: Una guía practica para la libertad personal — Miguel Ruiz",
+      "es": "Los cuatro acuerdos: Una guía practica para la libertad personal — Miguel Ruiz"
+    },
+    "source": "personal-data goodreads",
+    "rating": 4,
+    "image": "/media/books/187842484X.jpg"
+  },
+  {
+    "id": "posts-2022-06-13-microsoft-ai-course",
+    "date": "2022-06-13",
+    "precision": "day",
+    "section": "posts",
+    "title": {
+      "en": "Microsoft AI course",
+      "es": "Curso de IA de Microsoft"
+    },
+    "source": "professional/posts/linkedin/2022-06-13-microsoft-ai-course.md",
+    "links": [
+      {
+        "kind": "linkedin",
+        "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A6942041187247640577"
+      }
+    ],
+    "body": {
+      "en": "Thanks to Microsoft for a free AI course for UPM students. His earliest LinkedIn post.",
+      "es": "Agradecimiento a Microsoft por un curso gratuito de IA para estudiantes de la UPM. Su primera publicación en LinkedIn."
+    }
+  },
+  {
+    "id": "reading-2022-07-20-flores-del-silencio-dialogos-en-la-consciencia-advaita-spani",
+    "date": "2022-07-20",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "FLORES DEL SILENCIO: Diálogos en la Consciencia (ADVAITA) (Spanish Edition) — Francis Lucille",
+      "es": "FLORES DEL SILENCIO: Diálogos en la Consciencia (ADVAITA) (Spanish Edition) — Francis Lucille"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "Una metáfora acertada de la esencia de la vida. El libro es un recopilatorio de preguntas agradablemente estructurado, dónde Francis Lucille expira suavemente diversas claves para el desarrollo espiritual.",
+      "es": "Una metáfora acertada de la esencia de la vida. El libro es un recopilatorio de preguntas agradablemente estructurado, dónde Francis Lucille expira suavemente diversas claves para el desarrollo espiritual."
+    },
+    "image": "/media/books/8493477605.jpg"
+  },
+  {
+    "id": "reading-2022-08-16-dopamina-despre-cum-o-singura-molecula-din-creierul-nostru-c",
+    "date": "2022-08-16",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Dopamina. Despre cum o singură moleculă din creierul nostru controlează iubirea, sexul și creativitatea – și va hotărî soarta omenirii — Daniel Z. Lieberman",
+      "es": "Dopamina. Despre cum o singură moleculă din creierul nostru controlează iubirea, sexul și creativitatea – și va hotărî soarta omenirii — Daniel Z. Lieberman"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
+    "id": "posts-2022-08-17-deep-work-book-review",
+    "date": "2022-08-17",
+    "precision": "day",
+    "section": "posts",
+    "title": {
+      "en": "Deep Work: a book review",
+      "es": "Deep Work: reseña"
+    },
+    "source": "professional/posts/linkedin/2022-08-17-deep-work-book-review.md",
+    "links": [
+      {
+        "kind": "linkedin",
+        "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A6965666008992739328"
+      }
+    ],
+    "body": {
+      "en": "A short five-star review of Cal Newport's Deep Work.",
+      "es": "Una breve reseña de cinco estrellas de Deep Work, de Cal Newport."
+    }
+  },
+  {
+    "id": "reading-2022-09-04-deep-work-rules-for-focused-success-in-a-distracted-world",
+    "date": "2022-09-04",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Deep Work: Rules for Focused Success in a Distracted World — Cal Newport",
+      "es": "Deep Work: Rules for Focused Success in a Distracted World — Cal Newport"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "I am grateful this disruptive book came to me at these challenging days, where bad use of social media make us lose the most valuable asset that we own: time. Deep work is necessary to wring every last drop of value out of your current intellectual capacity. So give this book a chance if you want to materialize the big goals you dream of.",
+      "es": "I am grateful this disruptive book came to me at these challenging days, where bad use of social media make us lose the most valuable asset that we own: time. Deep work is necessary to wring every last drop of value out of your current intellectual capacity. So give this book a chance if you want to materialize the big goals you dream of."
+    },
+    "image": "/media/books/1455586692.jpg"
+  },
+  {
+    "id": "reading-2022-09-15-un-monstruo-viene-a-verme",
+    "date": "2022-09-15",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Un monstruo viene a verme — Patrick Ness",
+      "es": "Un monstruo viene a verme — Patrick Ness"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "Una dulce y trágica melodía que te transporta a pasajes olvidados de tu propia memoria, demasiado influyentes en tu personalidad, pero demasiado profundos para poder alcanzarlos al completo. Gracias María por cruzar en mi camino éste libro, y tu amor sincero. Descansará por siempre nuestra historia tatuada en mis recuerdos.",
+      "es": "Una dulce y trágica melodía que te transporta a pasajes olvidados de tu propia memoria, demasiado influyentes en tu personalidad, pero demasiado profundos para poder alcanzarlos al completo. Gracias María por cruzar en mi camino éste libro, y tu amor sincero. Descansará por siempre nuestra historia tatuada en mis recuerdos."
+    },
+    "image": "/media/books/8499898904.jpg"
+  },
+  {
+    "id": "posts-2022-09-30-paradigma-digital-community-event",
+    "date": "2022-09-30",
+    "precision": "day",
+    "section": "posts",
+    "title": {
+      "en": "Paradigma Digital community event",
+      "es": "Evento de la comunidad de Paradigma Digital"
+    },
+    "source": "professional/posts/linkedin/2022-09-30-paradigma-digital-event.md",
+    "links": [
+      {
+        "kind": "linkedin",
+        "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A6981553007528194048"
+      }
+    ],
+    "body": {
+      "en": "Notes after an industry event hosted by Paradigma Digital.",
+      "es": "Notas tras un evento del sector organizado por Paradigma Digital."
+    }
+  },
+  {
+    "id": "reading-2022-10-05-somos-nuestra-memoria-recordar-y-olvidar",
+    "date": "2022-10-05",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Somos nuestra memoria: Recordar y olvidar — Emilio García García",
+      "es": "Somos nuestra memoria: Recordar y olvidar — Emilio García García"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
+    "id": "reading-2022-11-01-the-sovereign-individual-mastering-the-transition-to-the-inf",
+    "date": "2022-11-01",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "The Sovereign Individual: Mastering the Transition to the Information Age — James Dale Davidson",
+      "es": "The Sovereign Individual: Mastering the Transition to the Information Age — James Dale Davidson"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/0684832720.jpg"
+  },
+  {
+    "id": "reading-2022-11-04-happimetrics-leveraging-ai-to-untangle-the-surprising-link-b",
+    "date": "2022-11-04",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Happimetrics: Leveraging AI to Untangle the Surprising Link Between Ethics, Happiness and Business Success (New Horizons in Management series) — Peter A Gloor",
+      "es": "Happimetrics: Leveraging AI to Untangle the Surprising Link Between Ethics, Happiness and Business Success (New Horizons in Management series) — Peter A Gloor"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "\"In \"Happimetrics,\" Peter Gloor offers a compelling exploration of the concept of happiness and how it can be measured and understood using data and technology. Gloor's unique approach combines the latest advances in social network analysis and artificial intelligence with a deep understanding of human psychology to provide a fresh perspective on the nature of happiness. What I found particularly compelling about \"Happimetrics\" was Gloor's emphasis on the practical applications of his research providing tools, techniques and examples. He demonstrates the real-world relevance of his work and the potential impact it can have on people's lives. Not only that, Gloor explores fascinating and mind-opening concepts such as virtual mirroring, groupflow or entanglement. In summary, “Happimetrics” is a highly recommended reading for anyone interested in the intersection of technology, data, and well-being.",
+      "es": "\"In \"Happimetrics,\" Peter Gloor offers a compelling exploration of the concept of happiness and how it can be measured and understood using data and technology. Gloor's unique approach combines the latest advances in social network analysis and artificial intelligence with a deep understanding of human psychology to provide a fresh perspective on the nature of happiness. What I found particularly compelling about \"Happimetrics\" was Gloor's emphasis on the practical applications of his research providing tools, techniques and examples. He demonstrates the real-world relevance of his work and the potential impact it can have on people's lives. Not only that, Gloor explores fascinating and mind-opening concepts such as virtual mirroring, groupflow or entanglement. In summary, “Happimetrics” is a highly recommended reading for anyone interested in the intersection of technology, data, and well-being."
+    }
+  },
+  {
+    "id": "reading-2023-01-09-superminds-the-surprising-power-of-people-and-computers-thin",
+    "date": "2023-01-09",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Superminds: The Surprising Power of People and Computers Thinking Together — Thomas W. Malone",
+      "es": "Superminds: The Surprising Power of People and Computers Thinking Together — Thomas W. Malone"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/0316349135.jpg"
+  },
+  {
+    "id": "reading-2023-02-11-las-casualidades-no-existen-espiritualidad-para-escepticos",
+    "date": "2023-02-11",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Las casualidades no existen: Espiritualidad para escépticos — Borja Vilaseca",
+      "es": "Las casualidades no existen: Espiritualidad para escépticos — Borja Vilaseca"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
   },
   {
     "id": "work-2023-03-machine-learning-engineer-habber-tec-espana",
@@ -93,6 +856,127 @@
     "end": "2023-08"
   },
   {
+    "id": "posts-2023-03-10-habber-tec-espana-welcome",
+    "date": "2023-03-10",
+    "precision": "day",
+    "section": "posts",
+    "title": {
+      "en": "Joining Habber Tec España",
+      "es": "Llegada a Habber Tec España"
+    },
+    "source": "professional/posts/linkedin/2023-03-10-habber-tec-welcome.md",
+    "links": [
+      {
+        "kind": "linkedin",
+        "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7039975229518950400"
+      }
+    ],
+    "body": {
+      "en": "Thanks for the welcome at the start of his internship.",
+      "es": "Agradecimiento por la acogida al empezar sus prácticas."
+    }
+  },
+  {
+    "id": "reading-2023-03-24-nonzero-the-logic-of-human-destiny",
+    "date": "2023-03-24",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Nonzero: The Logic of Human Destiny — Robert Wright",
+      "es": "Nonzero: The Logic of Human Destiny — Robert Wright"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
+    "id": "reading-2023-03-29-i-robot-robot-0-1",
+    "date": "2023-03-29",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "I, Robot (Robot, #0.1) — Isaac Asimov",
+      "es": "I, Robot (Robot, #0.1) — Isaac Asimov"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/0553803700.jpg"
+  },
+  {
+    "id": "reading-2023-04-13-rebooting-ai-building-artificial-intelligence-we-can-trust",
+    "date": "2023-04-13",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Rebooting AI: Building Artificial Intelligence We Can Trust — Gary F. Marcus",
+      "es": "Rebooting AI: Building Artificial Intelligence We Can Trust — Gary F. Marcus"
+    },
+    "source": "personal-data goodreads",
+    "rating": 4,
+    "image": "/media/books/1524748250.jpg"
+  },
+  {
+    "id": "reading-2023-05-12-el-principe",
+    "date": "2023-05-12",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "El príncipe — Niccolò Machiavelli",
+      "es": "El príncipe — Niccolò Machiavelli"
+    },
+    "source": "personal-data goodreads",
+    "rating": 3
+  },
+  {
+    "id": "reading-2023-05-12-the-hundred-page-machine-learning-book",
+    "date": "2023-05-12",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "The Hundred-Page Machine Learning Book — Andriy Burkov",
+      "es": "The Hundred-Page Machine Learning Book — Andriy Burkov"
+    },
+    "source": "personal-data goodreads",
+    "rating": 4
+  },
+  {
+    "id": "reading-2023-05-26-luces-de-bohemia-esperpento",
+    "date": "2023-05-26",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Luces de bohemia: Esperpento — Ramón María del Valle-Inclán",
+      "es": "Luces de bohemia: Esperpento — Ramón María del Valle-Inclán"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/8423918017.jpg"
+  },
+  {
+    "id": "reading-2023-05-29-love-and-math-the-heart-of-hidden-reality",
+    "date": "2023-05-29",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Love and Math: The Heart of Hidden Reality — Edward Frenkel",
+      "es": "Love and Math: The Heart of Hidden Reality — Edward Frenkel"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/0465050743.jpg"
+  },
+  {
+    "id": "reading-2023-05-29-mind-is-your-business-and-body-the-greatest-gadget-2-books-i",
+    "date": "2023-05-29",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Mind is your Business and Body the Greatest Gadget (2 Books in 1) — Sadhguru",
+      "es": "Mind is your Business and Body the Greatest Gadget (2 Books in 1) — Sadhguru"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
     "id": "research-2023-06-being-a-good-person-might-be-bad-for-you-ethical-values-vs-b",
     "date": "2023-06",
     "precision": "month",
@@ -102,6 +986,145 @@
       "es": "Being a Good Person Might Be Bad for You: Ethical Values vs. Business Performance"
     },
     "source": "professional/identity/history.md"
+  },
+  {
+    "id": "reading-2023-06-14-why-we-sleep-unlocking-the-power-of-sleep-and-dreams",
+    "date": "2023-06-14",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Why We Sleep: Unlocking the Power of Sleep and Dreams — Matthew Walker",
+      "es": "Why We Sleep: Unlocking the Power of Sleep and Dreams — Matthew Walker"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
+    "id": "reading-2023-06-24-life-3-0-being-human-in-the-age-of-artificial-intelligence",
+    "date": "2023-06-24",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Life 3.0: Being Human in the Age of Artificial Intelligence — Max Tegmark",
+      "es": "Life 3.0: Being Human in the Age of Artificial Intelligence — Max Tegmark"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "An exceptional and inspiring book that serves as a guide to tackle the most significant challenge our society has ever faced. With captivating storytelling and accessible language, Tegmark explores the development, potential, and risks of artificial intelligence. The book serves as a call to action, providing a roadmap for understanding the ethical and societal implications of AI and challenging readers to actively shape the future in alignment with our shared values. Not satisfied with that, he draws on his solid physics background to explain the possibilities of large-scale space exploration and to beautifully dissect the elusive mystery of consciousness. If I haven't been able to convince you to read it, I recommend you listen for him to do so, in any of the three podcast episodes he has with Lex Fridman. Thanks for your contribution Max.",
+      "es": "An exceptional and inspiring book that serves as a guide to tackle the most significant challenge our society has ever faced. With captivating storytelling and accessible language, Tegmark explores the development, potential, and risks of artificial intelligence. The book serves as a call to action, providing a roadmap for understanding the ethical and societal implications of AI and challenging readers to actively shape the future in alignment with our shared values. Not satisfied with that, he draws on his solid physics background to explain the possibilities of large-scale space exploration and to beautifully dissect the elusive mystery of consciousness. If I haven't been able to convince you to read it, I recommend you listen for him to do so, in any of the three podcast episodes he has with Lex Fridman. Thanks for your contribution Max."
+    },
+    "image": "/media/books/0451485076.jpg"
+  },
+  {
+    "id": "reading-2023-06-25-formas-de-volver-a-casa",
+    "date": "2023-06-25",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Formas de volver a casa — Alejandro Zambra",
+      "es": "Formas de volver a casa — Alejandro Zambra"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/8433972278.jpg"
+  },
+  {
+    "id": "reading-2023-06-25-habitos-atomicos",
+    "date": "2023-06-25",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Hábitos atómicos — James Clear",
+      "es": "Hábitos atómicos — James Clear"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "El libro es lo que promete. Una guía sencilla y completa, para modificar las piezas rutinarias de tu conducta que determinan tu futuro: los hábitos. \"Si tienes problemas para cambiar tus hábitos, el problema no eres tú. El problema es tu sistema.\" A partir de ahí, la responsabilidad de implementar dicho sistema, es tuya.",
+      "es": "El libro es lo que promete. Una guía sencilla y completa, para modificar las piezas rutinarias de tu conducta que determinan tu futuro: los hábitos. \"Si tienes problemas para cambiar tus hábitos, el problema no eres tú. El problema es tu sistema.\" A partir de ahí, la responsabilidad de implementar dicho sistema, es tuya."
+    }
+  },
+  {
+    "id": "posts-2023-07-02-starting-the-plants-and-eurythmy-project",
+    "date": "2023-07-02",
+    "precision": "day",
+    "section": "posts",
+    "title": {
+      "en": "Starting the plants and eurythmy project",
+      "es": "Empieza el proyecto de plantas y euritmia"
+    },
+    "source": "professional/posts/linkedin/2023-07-02-plants-eurythmy-project-start.md",
+    "links": [
+      {
+        "kind": "linkedin",
+        "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7081324200757538817"
+      }
+    ],
+    "body": {
+      "en": "Can plants detect human movement? The opening of the research line that became his first paper.",
+      "es": "¿Pueden las plantas percibir el movimiento humano? El comienzo de la línea de investigación que acabó en su primer artículo."
+    }
+  },
+  {
+    "id": "reading-2023-07-03-el-caballero-de-la-armadura-oxidada",
+    "date": "2023-07-03",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "El caballero de la armadura oxidada — Robert Fisher",
+      "es": "El caballero de la armadura oxidada — Robert Fisher"
+    },
+    "source": "personal-data goodreads",
+    "rating": 2,
+    "body": {
+      "en": "Algunas metáforas son bonitas, puede ser revelador como primer paso en el camino de la espiritualidad. En cambio, si ya has leído libros de filosofía oriental, resulta insulso y no añade nada.",
+      "es": "Algunas metáforas son bonitas, puede ser revelador como primer paso en el camino de la espiritualidad. En cambio, si ya has leído libros de filosofía oriental, resulta insulso y no añade nada."
+    },
+    "image": "/media/books/8477204055.jpg"
+  },
+  {
+    "id": "reading-2023-07-12-liquid-love-on-the-frailty-of-human-bonds",
+    "date": "2023-07-12",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Liquid Love: On the Frailty of Human Bonds — Zygmunt Bauman",
+      "es": "Liquid Love: On the Frailty of Human Bonds — Zygmunt Bauman"
+    },
+    "source": "personal-data goodreads",
+    "rating": 3,
+    "body": {
+      "en": "'Liquid Love' explores the modern complexities of human relationships in a rapidly changing, consumer-oriented society: postmodernism, which Bauman dubs 'Liquid Modernity'. Receiving eloquent and detailed confirmation of the power of capitalism to cannibalize love is tough, but necessary if you want to advance to the next level. In this book, we are faced with an extensive, very raw, and palpable cultural analysis, which in my view has not left as much room for individual psychological exploration as other books, such as [b:The Art of Loving|14142|The Art of Loving|Erich Fromm|https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1438550243l/14142._SY75_.jpg|1561022]. Among all the interesting ideas, the following stand out: the child as an object of emotional consumption, the lack of desire in society replaced by wish, and the link between love and refugee policies. For those intrigued by the influence of contemporary society on interpersonal dynamics and the potential for forging a new path, this book comes highly recommended.",
+      "es": "'Liquid Love' explores the modern complexities of human relationships in a rapidly changing, consumer-oriented society: postmodernism, which Bauman dubs 'Liquid Modernity'. Receiving eloquent and detailed confirmation of the power of capitalism to cannibalize love is tough, but necessary if you want to advance to the next level. In this book, we are faced with an extensive, very raw, and palpable cultural analysis, which in my view has not left as much room for individual psychological exploration as other books, such as [b:The Art of Loving|14142|The Art of Loving|Erich Fromm|https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1438550243l/14142._SY75_.jpg|1561022]. Among all the interesting ideas, the following stand out: the child as an object of emotional consumption, the lack of desire in society replaced by wish, and the link between love and refugee policies. For those intrigued by the influence of contemporary society on interpersonal dynamics and the potential for forging a new path, this book comes highly recommended."
+    },
+    "image": "/media/books/0745624898.jpg"
+  },
+  {
+    "id": "reading-2023-07-30-diaspora",
+    "date": "2023-07-30",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Diaspora — Greg Egan",
+      "es": "Diaspora — Greg Egan"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/3453161815.jpg"
+  },
+  {
+    "id": "reading-2023-07-31-how-to-fail-at-almost-everything-and-still-win-big-kind-of-t",
+    "date": "2023-07-31",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "How to Fail at Almost Everything and Still Win Big: Kind of the Story of My Life — Scott Adams",
+      "es": "How to Fail at Almost Everything and Still Win Big: Kind of the Story of My Life — Scott Adams"
+    },
+    "source": "personal-data goodreads",
+    "rating": 4,
+    "image": "/media/books/1591846919.jpg"
   },
   {
     "id": "life-2023-08-lives-in-cambridge-massachusetts-for-the-mit-stay",
@@ -140,6 +1163,321 @@
     "end": "2024-03"
   },
   {
+    "id": "reading-2023-08-02-la-huida-elige-tu-propia-aventura-17",
+    "date": "2023-08-02",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "La huída (Elige Tu Propia Aventura, #17) — R.A. Montgomery",
+      "es": "La huída (Elige Tu Propia Aventura, #17) — R.A. Montgomery"
+    },
+    "source": "personal-data goodreads",
+    "rating": 3,
+    "body": {
+      "en": "El deseo de revivir mi infancia fue la razón por la que decidí leer el libro cuando lo ví en el trastero. \"Elige Tu Propia Aventura\" es una saga épica que marcó nuestra generación y la de nuestros padres. Es inevitable sentir una decepción nostálgica al comprobar que las historias que de niño te fascinaban, ahora sólo te atrapan por la curiosidad de explorar tu pasado. Sin embargo, aunque ésta historia no haya estado a la altura, creo que el formato de viajar por el libro dependiendo de tus decisiones tiene mucho potencial.",
+      "es": "El deseo de revivir mi infancia fue la razón por la que decidí leer el libro cuando lo ví en el trastero. \"Elige Tu Propia Aventura\" es una saga épica que marcó nuestra generación y la de nuestros padres. Es inevitable sentir una decepción nostálgica al comprobar que las historias que de niño te fascinaban, ahora sólo te atrapan por la curiosidad de explorar tu pasado. Sin embargo, aunque ésta historia no haya estado a la altura, creo que el formato de viajar por el libro dependiendo de tus decisiones tiene mucho potencial."
+    }
+  },
+  {
+    "id": "reading-2023-08-09-de-ratones-y-hombres",
+    "date": "2023-08-09",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "De ratones y hombres — John Steinbeck",
+      "es": "De ratones y hombres — John Steinbeck"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "Steinbeck acerca la aguja y revienta 'el sueño americano' manchado mi cara de una crudeza miserable. Espero que mi cercano viaje al nuevo mundo sea capaz de demostrarme que 86 años son suficientes para que el determinismo social haya cedido.",
+      "es": "Steinbeck acerca la aguja y revienta 'el sueño americano' manchado mi cara de una crudeza miserable. Espero que mi cercano viaje al nuevo mundo sea capaz de demostrarme que 86 años son suficientes para que el determinismo social haya cedido."
+    },
+    "image": "/media/books/843163412X.jpg"
+  },
+  {
+    "id": "reading-2023-08-22-brave-new-world",
+    "date": "2023-08-22",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Brave New World — Aldous Huxley",
+      "es": "Brave New World — Aldous Huxley"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
+    "id": "reading-2023-08-22-i-remain-in-darkness",
+    "date": "2023-08-22",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "I Remain in Darkness — Annie Ernaux",
+      "es": "I Remain in Darkness — Annie Ernaux"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
+    "id": "reading-2023-08-23-mejor-manolo-manolito-gafotas-8",
+    "date": "2023-08-23",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Mejor Manolo (Manolito Gafotas, #8) — Elvira Lindo",
+      "es": "Mejor Manolo (Manolito Gafotas, #8) — Elvira Lindo"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/8432214566.jpg"
+  },
+  {
+    "id": "reading-2023-08-31-el-hobbit",
+    "date": "2023-08-31",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "El hobbit — J.R.R. Tolkien",
+      "es": "El hobbit — J.R.R. Tolkien"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/9505470630.jpg"
+  },
+  {
+    "id": "reading-2023-08-31-this-is-water-some-thoughts-delivered-on-a-significant-occas",
+    "date": "2023-08-31",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "This Is Water: Some Thoughts, Delivered on a Significant Occasion, about Living a Compassionate Life — David Foster Wallace",
+      "es": "This Is Water: Some Thoughts, Delivered on a Significant Occasion, about Living a Compassionate Life — David Foster Wallace"
+    },
+    "source": "personal-data goodreads",
+    "rating": 3,
+    "image": "/media/books/0316068225.jpg"
+  },
+  {
+    "id": "posts-2023-10-02-first-month-at-mit",
+    "date": "2023-10-02",
+    "precision": "day",
+    "section": "posts",
+    "title": {
+      "en": "First month at MIT",
+      "es": "Primer mes en el MIT"
+    },
+    "source": "professional/posts/linkedin/2023-10-02-first-month-at-mit.md",
+    "links": [
+      {
+        "kind": "linkedin",
+        "url": "https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7114715094235701248"
+      }
+    ],
+    "body": {
+      "en": "Arriving at MIT week by week, imposter syndrome and homesickness included.",
+      "es": "La llegada al MIT semana a semana, síndrome del impostor y morriña incluidos."
+    }
+  },
+  {
+    "id": "reading-2023-10-03-tau-zero",
+    "date": "2023-10-03",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Tau Zero — Poul Anderson",
+      "es": "Tau Zero — Poul Anderson"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
+    "id": "reading-2023-10-21-you-are-the-medicine-13-moons-of-indigenous-wisdom-ancestral",
+    "date": "2023-10-21",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "You Are the Medicine: 13 Moons of Indigenous Wisdom, Ancestral Connection, and Animal Spirit Guidance — Asha Frost",
+      "es": "You Are the Medicine: 13 Moons of Indigenous Wisdom, Ancestral Connection, and Animal Spirit Guidance — Asha Frost"
+    },
+    "source": "personal-data goodreads",
+    "rating": 3,
+    "body": {
+      "en": "A beautiful book on spiritual development from the perspective of an indigenous woman. It connected me with the importance of learning from your ancestors and the essence of healing yourself to heal others. However, I would have liked a more condensed book, especially on cultural appropriation and inheritance from colonialism.",
+      "es": "A beautiful book on spiritual development from the perspective of an indigenous woman. It connected me with the importance of learning from your ancestors and the essence of healing yourself to heal others. However, I would have liked a more condensed book, especially on cultural appropriation and inheritance from colonialism."
+    }
+  },
+  {
+    "id": "reading-2023-10-23-thinking-fast-and-slow",
+    "date": "2023-10-23",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Thinking, Fast and Slow — Daniel Kahneman",
+      "es": "Thinking, Fast and Slow — Daniel Kahneman"
+    },
+    "source": "personal-data goodreads",
+    "rating": 4,
+    "body": {
+      "en": "\"Thinking, Fast and Slow\" is a worthwhile exploration of human decision-making. It reviews basic cognitive biases, some of which will be familiar or simple if you are a reader interested in psychology or statistics. There is a lot of talk about economics in this book, which in my opinion made it a bit more tedious, especially from the middle on. Nevertheless, I think it is an excellent compilation of knowledge and a remarkable break in the history of psychology.",
+      "es": "\"Thinking, Fast and Slow\" is a worthwhile exploration of human decision-making. It reviews basic cognitive biases, some of which will be familiar or simple if you are a reader interested in psychology or statistics. There is a lot of talk about economics in this book, which in my opinion made it a bit more tedious, especially from the middle on. Nevertheless, I think it is an excellent compilation of knowledge and a remarkable break in the history of psychology."
+    },
+    "image": "/media/books/0374275637.jpg"
+  },
+  {
+    "id": "reading-2023-10-25-el-espejo-del-cerebro",
+    "date": "2023-10-25",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "El espejo del cerebro — Nazareth Castellanos",
+      "es": "El espejo del cerebro — Nazareth Castellanos"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "Un libro espléndido para sumergirte en el trasfondo neurobiológico de la meditación. Nazareth Castellanos es una autora precisa, apasionada y con un excelente gusto para las citas y metáforas.",
+      "es": "Un libro espléndido para sumergirte en el trasfondo neurobiológico de la meditación. Nazareth Castellanos es una autora precisa, apasionada y con un excelente gusto para las citas y metáforas."
+    },
+    "image": "/media/books/8417118853.jpg"
+  },
+  {
+    "id": "posts-2023-10-31-venture-cafe-cambridge",
+    "date": "2023-10-31",
+    "precision": "day",
+    "section": "posts",
+    "title": {
+      "en": "Venture Café Cambridge",
+      "es": "Venture Café Cambridge"
+    },
+    "source": "professional/posts/linkedin/2023-10-31-venture-cafe-cambridge.md",
+    "links": [
+      {
+        "kind": "linkedin",
+        "url": "https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7125194124231614464"
+      }
+    ],
+    "body": {
+      "en": "An evening in Boston's tech ecosystem: machine learning and entrepreneurship.",
+      "es": "Una tarde en el ecosistema tecnológico de Boston: machine learning y emprendimiento."
+    }
+  },
+  {
+    "id": "events-2023-11-mit-energy-climate-hack-cambridge-ma",
+    "date": "2023-11",
+    "precision": "month",
+    "section": "events",
+    "title": {
+      "en": "MIT Energy & Climate Hack, Cambridge MA",
+      "es": "MIT Energy & Climate Hack, Cambridge (EE. UU.)"
+    },
+    "source": "professional/identity/history.md",
+    "uncertain": true
+  },
+  {
+    "id": "reading-2023-11-01-free-will",
+    "date": "2023-11-01",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Free Will — Sam Harris",
+      "es": "Free Will — Sam Harris"
+    },
+    "source": "personal-data goodreads",
+    "rating": 4,
+    "body": {
+      "en": "https://open.spotify.com/episode/6mDpyxPmEYvKygca5Pcwou?si=mQV-vhbjRP6pVKYHWUgj6g",
+      "es": "https://open.spotify.com/episode/6mDpyxPmEYvKygca5Pcwou?si=mQV-vhbjRP6pVKYHWUgj6g"
+    },
+    "image": "/media/books/1451683405.jpg"
+  },
+  {
+    "id": "posts-2023-11-10-how-i-got-to-mit",
+    "date": "2023-11-10",
+    "precision": "day",
+    "section": "posts",
+    "title": {
+      "en": "How I got to MIT",
+      "es": "Cómo llegué al MIT"
+    },
+    "source": "professional/posts/linkedin/2023-11-10-how-i-got-to-mit.md",
+    "links": [
+      {
+        "kind": "linkedin",
+        "url": "https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7128823117115744257"
+      }
+    ],
+    "body": {
+      "en": "The fellowship that took him to MIT's Center for Collective Intelligence, and the research there.",
+      "es": "La beca que lo llevó al Center for Collective Intelligence del MIT, y la investigación allí."
+    }
+  },
+  {
+    "id": "reading-2023-11-20-exhalation",
+    "date": "2023-11-20",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Exhalation — Ted Chiang",
+      "es": "Exhalation — Ted Chiang"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "Although I have left the book to the last minute, I must confess that I am extremely grateful to the MiT sci-fi book club for introducing me to such a wonderful book and author. My ranking of the stories is as follows: 1. The Lifecycle of Software Objects 2. Exhalation 3. Omphalos 4. Anxiety Is the Dizziness of Freedom 5. The Truth of Fact, the Truth of Feeling 6. The Great Silence 7. What’s Expected of Us 8. The Merchant and the Alchemist’s Gate 9. Dacey’s Patent Automatic Nanny",
+      "es": "Although I have left the book to the last minute, I must confess that I am extremely grateful to the MiT sci-fi book club for introducing me to such a wonderful book and author. My ranking of the stories is as follows: 1. The Lifecycle of Software Objects 2. Exhalation 3. Omphalos 4. Anxiety Is the Dizziness of Freedom 5. The Truth of Fact, the Truth of Feeling 6. The Great Silence 7. What’s Expected of Us 8. The Merchant and the Alchemist’s Gate 9. Dacey’s Patent Automatic Nanny"
+    }
+  },
+  {
+    "id": "reading-2023-11-21-delta-of-venus",
+    "date": "2023-11-21",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Delta of Venus — Anaïs Nin",
+      "es": "Delta of Venus — Anaïs Nin"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "Excited by the discovery of a genre that I deeply enjoy :)",
+      "es": "Excited by the discovery of a genre that I deeply enjoy :)"
+    }
+  },
+  {
+    "id": "reading-2023-11-22-zen-mind-beginner-s-mind-informal-talks-on-zen-meditation-an",
+    "date": "2023-11-22",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Zen Mind, Beginner's Mind: Informal Talks on Zen Meditation and Practice — Shunryu Suzuki",
+      "es": "Zen Mind, Beginner's Mind: Informal Talks on Zen Meditation and Practice — Shunryu Suzuki"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "Gracias por guiarme hacia la esencia Aleix. Ha sido un regalo preceder la meditación diaria con esta lectura, casi tanto como encontrarte en el camino.",
+      "es": "Gracias por guiarme hacia la esencia Aleix. Ha sido un regalo preceder la meditación diaria con esta lectura, casi tanto como encontrarte en el camino."
+    },
+    "image": "/media/books/0834800799.jpg"
+  },
+  {
+    "id": "reading-2023-11-26-the-denial-of-death",
+    "date": "2023-11-26",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "The Denial of Death — Ernest Becker",
+      "es": "The Denial of Death — Ernest Becker"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "🎙️ Jaime y yo lanzamos nuestro podcast: Entre Líneas En este podcast comentamos los libros que ambos leemos y divagamos sobre ellos, pasando también por historias de nuestras vidas 📚 En el episodio de hoy hablamos de mi libro favorito de 2023: The Denial of Death💀 🎧 Escúchalo aquí: Spotify",
+      "es": "🎙️ Jaime y yo lanzamos nuestro podcast: Entre Líneas En este podcast comentamos los libros que ambos leemos y divagamos sobre ellos, pasando también por historias de nuestras vidas 📚 En el episodio de hoy hablamos de mi libro favorito de 2023: The Denial of Death💀 🎧 Escúchalo aquí: Spotify"
+    }
+  },
+  {
     "id": "talks-2023-12-rcc-harvard-upm-made-in-the-upm-series",
     "date": "2023-12",
     "precision": "month",
@@ -152,6 +1490,95 @@
     "uncertain": true
   },
   {
+    "id": "reading-2023-12-01-aprendiendo-a-aprender",
+    "date": "2023-12-01",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Aprendiendo a aprender — Héctor Ruiz Martín",
+      "es": "Aprendiendo a aprender — Héctor Ruiz Martín"
+    },
+    "source": "personal-data goodreads",
+    "rating": 4,
+    "body": {
+      "en": "Vale la pena la lectura por las ideas valiosas que ofrece, pero me desilusionó que el tratamiento del contenido se oriente más a la preparación para exámenes que al desarrollo del hábito vitalicio de aprender.",
+      "es": "Vale la pena la lectura por las ideas valiosas que ofrece, pero me desilusionó que el tratamiento del contenido se oriente más a la preparación para exámenes que al desarrollo del hábito vitalicio de aprender."
+    },
+    "image": "/media/books/8418045302.jpg"
+  },
+  {
+    "id": "posts-2023-12-04-rcc-harvard-made-in-the-upm-session",
+    "date": "2023-12-04",
+    "precision": "day",
+    "section": "posts",
+    "title": {
+      "en": "Announcing the RCC Harvard talk",
+      "es": "Anuncio de la charla en RCC Harvard"
+    },
+    "source": "professional/posts/linkedin/2023-12-04-rcc-harvard-made-in-the-upm.md",
+    "links": [
+      {
+        "kind": "linkedin",
+        "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7137557348163706880"
+      }
+    ],
+    "body": {
+      "en": "His talk on how plants respond electrically to eurythmy.",
+      "es": "Su charla sobre cómo responden eléctricamente las plantas a la euritmia."
+    }
+  },
+  {
+    "id": "posts-2023-12-07-open-letter-to-lex-fridman",
+    "date": "2023-12-07",
+    "precision": "day",
+    "section": "posts",
+    "title": {
+      "en": "Open letter to Lex Fridman",
+      "es": "Carta abierta a Lex Fridman"
+    },
+    "source": "professional/posts/linkedin/2023-12-07-lex-fridman-letter.md",
+    "links": [
+      {
+        "kind": "linkedin",
+        "url": "https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7138671645937786881"
+      }
+    ],
+    "body": {
+      "en": "Thanks to the podcast that pushed him toward research, with his three favourite episodes of 2023.",
+      "es": "Gracias al pódcast que lo empujó hacia la investigación, con sus tres episodios favoritos de 2023."
+    }
+  },
+  {
+    "id": "reading-2023-12-13-thinking-in-systems-a-primer",
+    "date": "2023-12-13",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Thinking In Systems: A Primer — Donella H. Meadows",
+      "es": "Thinking In Systems: A Primer — Donella H. Meadows"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "Accessible, concise, and revealing.",
+      "es": "Accessible, concise, and revealing."
+    },
+    "image": "/media/books/1603580557.jpg"
+  },
+  {
+    "id": "reading-2023-12-15-the-almanack-of-naval-ravikant-a-guide-to-wealth-and-happine",
+    "date": "2023-12-15",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "The Almanack of Naval Ravikant: A Guide to Wealth and Happiness — Eric Jorgenson",
+      "es": "The Almanack of Naval Ravikant: A Guide to Wealth and Happiness — Eric Jorgenson"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/1544514204.jpg"
+  },
+  {
     "id": "art-2023-12-20-varo-vita-set-up-on-spotify",
     "date": "2023-12-20",
     "precision": "day",
@@ -161,6 +1588,27 @@
       "es": "Nace Varo Vita, en Spotify"
     },
     "source": "varo-vita/identity/history.md"
+  },
+  {
+    "id": "posts-2023-12-31-reading-in-2023",
+    "date": "2023-12-31",
+    "precision": "day",
+    "section": "posts",
+    "title": {
+      "en": "Reading in 2023",
+      "es": "Lecturas de 2023"
+    },
+    "source": "professional/posts/linkedin/2023-12-31-reading-2023.md",
+    "links": [
+      {
+        "kind": "linkedin",
+        "url": "https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7147304826534522880"
+      }
+    ],
+    "body": {
+      "en": "His year in books, and why reading is the trait he looks for in people.",
+      "es": "Su año en libros, y por qué leer es lo que más busca en las personas."
+    }
   },
   {
     "id": "talks-2024-aerospace-centre-of-excellence-university-of-strathclyde-gla",
@@ -175,6 +1623,52 @@
     "uncertain": true
   },
   {
+    "id": "reading-2024-01-23-ancillary-justice-imperial-radch-1",
+    "date": "2024-01-23",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Ancillary Justice (Imperial Radch, #1) — Ann Leckie",
+      "es": "Ancillary Justice (Imperial Radch, #1) — Ann Leckie"
+    },
+    "source": "personal-data goodreads",
+    "rating": 3
+  },
+  {
+    "id": "reading-2024-02-09-models-attract-women-through-honesty",
+    "date": "2024-02-09",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Models: Attract Women Through Honesty — Mark Manson",
+      "es": "Models: Attract Women Through Honesty — Mark Manson"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "Understanding the dynamics of attraction is vital and this book does the job well. Depending on what stage you are in, some things may seem obvious to you. In my case, I've learned several valuable concepts. I wonder what could have happened if I had read it 10 years ago... xd",
+      "es": "Understanding the dynamics of attraction is vital and this book does the job well. Depending on what stage you are in, some things may seem obvious to you. In my case, I've learned several valuable concepts. I wonder what could have happened if I had read it 10 years ago... xd"
+    },
+    "image": "/media/books/1463750358.jpg"
+  },
+  {
+    "id": "reading-2024-02-20-leonardo-da-vinci",
+    "date": "2024-02-20",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Leonardo da Vinci — Walter Isaacson",
+      "es": "Leonardo da Vinci — Walter Isaacson"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "Immensely inspiring. This biography has reminded me of what curiosity and observation really mean. Thank you Leonardo, your life is a testament to the symbiotic relationship between science and art.",
+      "es": "Immensely inspiring. This biography has reminded me of what curiosity and observation really mean. Thank you Leonardo, your life is a testament to the symbiotic relationship between science and art."
+    },
+    "image": "/media/books/1501139150.jpg"
+  },
+  {
     "id": "work-2024-03-generative-ai-engineer-universidad-politecnica-de-madrid",
     "date": "2024-03",
     "precision": "month",
@@ -187,6 +1681,78 @@
     "end": "2025-04"
   },
   {
+    "id": "reading-2024-03-04-el-faquir",
+    "date": "2024-03-04",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "El faquir — Ramiro A. Calle",
+      "es": "El faquir — Ramiro A. Calle"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
+    "id": "reading-2024-03-17-1984",
+    "date": "2024-03-17",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "1984 — George Orwell",
+      "es": "1984 — George Orwell"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/0452284236.jpg"
+  },
+  {
+    "id": "reading-2024-04-09-six-easy-pieces-essentials-of-physics-explained-by-its-most-",
+    "date": "2024-04-09",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Six Easy Pieces: Essentials of Physics Explained by Its Most Brilliant Teacher — Richard P. Feynman",
+      "es": "Six Easy Pieces: Essentials of Physics Explained by Its Most Brilliant Teacher — Richard P. Feynman"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "Perfect for someone who wants to understand the fundamentals of physics without previous knowledge",
+      "es": "Perfect for someone who wants to understand the fundamentals of physics without previous knowledge"
+    },
+    "image": "/media/books/0465023924.jpg"
+  },
+  {
+    "id": "reading-2024-04-18-20-poemas-de-amor-y-una-cancion-desesperada",
+    "date": "2024-04-18",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "20 poemas de amor y una canción desesperada — Neruda",
+      "es": "20 poemas de amor y una canción desesperada — Neruda"
+    },
+    "source": "personal-data goodreads",
+    "rating": 3,
+    "image": "/media/books/9706660712.jpg"
+  },
+  {
+    "id": "reading-2024-04-29-steve-jobs-atreveix-te-a-seguir-la-teva-intuicio",
+    "date": "2024-04-29",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Steve Jobs: atreveix-te a seguir la teva intuïció — Fran Pintadera",
+      "es": "Steve Jobs: atreveix-te a seguir la teva intuïció — Fran Pintadera"
+    },
+    "source": "personal-data goodreads",
+    "rating": 4,
+    "body": {
+      "en": "Un llibre inspirador, senzill i reconfortant. Gràcies pel present Aleix.",
+      "es": "Un llibre inspirador, senzill i reconfortant. Gràcies pel present Aleix."
+    },
+    "image": "/media/books/8417440720.jpg"
+  },
+  {
     "id": "research-2024-05-can-plants-perceive-human-gestures-tracking-eurythmic-human-",
     "date": "2024-05",
     "precision": "month",
@@ -195,7 +1761,212 @@
       "en": "Can Plants Perceive Human Gestures? Tracking Eurythmic Human–Plant Interaction",
       "es": "Can Plants Perceive Human Gestures? Tracking Eurythmic Human–Plant Interaction"
     },
-    "source": "professional/identity/history.md"
+    "source": "professional/identity/history.md",
+    "links": [
+      {
+        "kind": "doi",
+        "url": "https://doi.org/10.3390/biomimetics9050290"
+      }
+    ]
+  },
+  {
+    "id": "reading-2024-05-18-viaje-al-centro-de-la-tierra",
+    "date": "2024-05-18",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Viaje al centro de la Tierra — Jules Verne",
+      "es": "Viaje al centro de la Tierra — Jules Verne"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "Me he leído una edición adaptada con mi hermana y me ha parecido fascinante, un excelente punto de partida para un lector joven hacia una lectura de mayor calidad. Rico en enseñanzas de biología y geografía. Gracias por la recomendación Fonsito.",
+      "es": "Me he leído una edición adaptada con mi hermana y me ha parecido fascinante, un excelente punto de partida para un lector joven hacia una lectura de mayor calidad. Rico en enseñanzas de biología y geografía. Gracias por la recomendación Fonsito."
+    }
+  },
+  {
+    "id": "posts-2024-05-23-first-paper-published-plants-and-human-gestures",
+    "date": "2024-05-23",
+    "precision": "day",
+    "section": "posts",
+    "title": {
+      "en": "First paper published",
+      "es": "Primer artículo publicado"
+    },
+    "source": "professional/posts/linkedin/2024-05-23-first-paper-plants.md",
+    "links": [
+      {
+        "kind": "linkedin",
+        "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7199380622686007296"
+      }
+    ],
+    "body": {
+      "en": "His first peer-reviewed paper: plants responding to eurythmic gestures.",
+      "es": "Su primer artículo revisado por pares: plantas que responden a gestos de euritmia."
+    }
+  },
+  {
+    "id": "reading-2024-05-24-el-pequeno-libro-de-la-filosofia-estoica",
+    "date": "2024-05-24",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "El pequeño libro de la filosofía estoica — Javier G. Recuenco",
+      "es": "El pequeño libro de la filosofía estoica — Javier G. Recuenco"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "El libro es una síntesis de la evolución del estoicismo desde la antigua Grecia hasta nuestros días, donde se ordenan los principales fundamentos de cada autor y de la filosofía en general. Recomendable si quieres refrescar el estoicismo o entender su \"big picture\".",
+      "es": "El libro es una síntesis de la evolución del estoicismo desde la antigua Grecia hasta nuestros días, donde se ordenan los principales fundamentos de cada autor y de la filosofía en general. Recomendable si quieres refrescar el estoicismo o entender su \"big picture\"."
+    }
+  },
+  {
+    "id": "reading-2024-05-25-una-psicologia-real",
+    "date": "2024-05-25",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Una psicología real — Sergi Rufi",
+      "es": "Una psicología real — Sergi Rufi"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "Sergi es un tipo rebelde, sensible e inquieto. El libro narra en primera persona sus experiencias vitales, confluyendo en una tesis que une la psicología y la espiritualidad. Recomendado si te identificas con los adjetivos del autor. Rico en bellas metáforas que iluminan conceptos difusos.",
+      "es": "Sergi es un tipo rebelde, sensible e inquieto. El libro narra en primera persona sus experiencias vitales, confluyendo en una tesis que une la psicología y la espiritualidad. Recomendado si te identificas con los adjetivos del autor. Rico en bellas metáforas que iluminan conceptos difusos."
+    }
+  },
+  {
+    "id": "reading-2024-05-30-canto-yo-y-la-montana-baila",
+    "date": "2024-05-30",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Canto yo y la montaña baila — Irene Solà",
+      "es": "Canto yo y la montaña baila — Irene Solà"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/8433998773.jpg"
+  },
+  {
+    "id": "reading-2024-06-09-the-secret-the-secret-1",
+    "date": "2024-06-09",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "The Secret (The Secret, #1) — Rhonda Byrne",
+      "es": "The Secret (The Secret, #1) — Rhonda Byrne"
+    },
+    "source": "personal-data goodreads",
+    "rating": 3,
+    "body": {
+      "en": "Transcendental if you don't know the secret, repetitive if you already practice it. In any case, there are pearls worth reading. Thanks for the detail Joao, see you soon!",
+      "es": "Transcendental if you don't know the secret, repetitive if you already practice it. In any case, there are pearls worth reading. Thanks for the detail Joao, see you soon!"
+    }
+  },
+  {
+    "id": "reading-2024-06-14-la-era-del-vacio",
+    "date": "2024-06-14",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "La era del vacío — Gilles Lipovetsky",
+      "es": "La era del vacío — Gilles Lipovetsky"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "No me sentía correctamente analizado por un libro de sociología desde hace 4 años con \"Escape from freedom\" de Erich Fromm. En \"La era del vacío\", Gilles Lipovetsky describe la evolución social contemporánea como una mutación transversal de personalización, dónde el individuo, cada vez más narcisista, es arrastrado por una sociedad encadenada a la novedad que fomenta la indiferencia, la seducción, el humor, o la inconveniencia de la violencia. Excelente.",
+      "es": "No me sentía correctamente analizado por un libro de sociología desde hace 4 años con \"Escape from freedom\" de Erich Fromm. En \"La era del vacío\", Gilles Lipovetsky describe la evolución social contemporánea como una mutación transversal de personalización, dónde el individuo, cada vez más narcisista, es arrastrado por una sociedad encadenada a la novedad que fomenta la indiferencia, la seducción, el humor, o la inconveniencia de la violencia. Excelente."
+    },
+    "image": "/media/books/843396755X.jpg"
+  },
+  {
+    "id": "reading-2024-06-14-perderse",
+    "date": "2024-06-14",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Perderse — Annie Ernaux",
+      "es": "Perderse — Annie Ernaux"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "Rebosa el deleite de haber disfrutado a una mujer por dentro. He leído perlas que no hubiera descifrado en una vida de aventuras.",
+      "es": "Rebosa el deleite de haber disfrutado a una mujer por dentro. He leído perlas que no hubiera descifrado en una vida de aventuras."
+    },
+    "image": "/media/books/8412175395.jpg"
+  },
+  {
+    "id": "reading-2024-06-18-lady-chatterley-s-lover",
+    "date": "2024-06-18",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Lady Chatterley’s Lover — D.H. Lawrence",
+      "es": "Lady Chatterley’s Lover — D.H. Lawrence"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
+    "id": "posts-2024-06-30-glasgow-aerospace-centre-of-excellence-workshop",
+    "date": "2024-06-30",
+    "precision": "day",
+    "section": "posts",
+    "title": {
+      "en": "Glasgow, the Aerospace Centre of Excellence",
+      "es": "Glasgow, el Aerospace Centre of Excellence"
+    },
+    "source": "professional/posts/linkedin/2024-06-30-glasgow-aerospace-centre-of-excellence.md",
+    "links": [
+      {
+        "kind": "linkedin",
+        "url": "https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7213318917283328000"
+      }
+    ],
+    "body": {
+      "en": "Presenting generative astrodynamics at a workshop on AI for space safety.",
+      "es": "Presentando la astrodinámica generativa en un taller sobre IA para la seguridad espacial."
+    }
+  },
+  {
+    "id": "reading-2024-07-31-so-good-they-can-t-ignore-you-why-skills-trump-passion-in-th",
+    "date": "2024-07-31",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "So Good They Can't Ignore You: Why Skills Trump Passion in the Quest for Work You Love — Cal Newport",
+      "es": "So Good They Can't Ignore You: Why Skills Trump Passion in the Quest for Work You Love — Cal Newport"
+    },
+    "source": "personal-data goodreads",
+    "rating": 4,
+    "image": "/media/books/1455509108.jpg"
+  },
+  {
+    "id": "posts-2024-08-08-bachelor-s-thesis-10-10",
+    "date": "2024-08-08",
+    "precision": "day",
+    "section": "posts",
+    "title": {
+      "en": "Bachelor's thesis: 10 out of 10",
+      "es": "Trabajo de fin de grado: 10 de 10"
+    },
+    "source": "professional/posts/linkedin/2024-08-08-bachelor-thesis-generative-astrodynamics.md",
+    "links": [
+      {
+        "kind": "linkedin",
+        "url": "https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7227287899791126528"
+      }
+    ],
+    "body": {
+      "en": "The thesis, its two main findings, and its acceptance at SPAICE.",
+      "es": "El trabajo, sus dos hallazgos principales y su aceptación en SPAICE."
+    }
   },
   {
     "id": "research-2024-09-generative-design-of-periodic-orbits-in-the-restricted-three",
@@ -221,6 +1992,123 @@
     "end": "2025-09"
   },
   {
+    "id": "reading-2024-09-08-ficciones",
+    "date": "2024-09-08",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Ficciones — Jorge Luis Borges",
+      "es": "Ficciones — Jorge Luis Borges"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "La extrema genialidad de Borges se hace latente aunque no haya sido capaz de entender ni un 10% de la obra. Las historias integran un profundo conocimiento de literatura, matemática, cultura, religión, historia y lógica paradójica. Mis favoritas han sido 'La lotería en Babilonia', 'Funes el memorioso' y 'Tres versiones de Judas'.",
+      "es": "La extrema genialidad de Borges se hace latente aunque no haya sido capaz de entender ni un 10% de la obra. Las historias integran un profundo conocimiento de literatura, matemática, cultura, religión, historia y lógica paradójica. Mis favoritas han sido 'La lotería en Babilonia', 'Funes el memorioso' y 'Tres versiones de Judas'."
+    },
+    "image": "/media/books/0802130305.jpg"
+  },
+  {
+    "id": "reading-2024-09-20-the-highly-sensitive-person-how-to-thrive-when-the-world-ove",
+    "date": "2024-09-20",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "The Highly Sensitive Person: How to Thrive When the World Overwhelms You — Elaine N. Aron",
+      "es": "The Highly Sensitive Person: How to Thrive When the World Overwhelms You — Elaine N. Aron"
+    },
+    "source": "personal-data goodreads",
+    "rating": 1,
+    "body": {
+      "en": "The book is a mediocre self-development guide on highly sensitive people (HSP), from which I learned little. Throughout its pages, you encounter a variety of advice that is generally useful but obvious and applicable to everyone. I was hoping to find in-depth research on how the nervous system of an HSP functions, but that wasn’t the case. What it did prompt was an internal debate about whether I am an HSP. The book defines this type of person as someone with heightened sensory perception. However, it frequently leads to the conclusion that this sensitivity makes many stimuli painful, focusing on how to avoid them. While I consider myself highly receptive to sensory input—especially sound, sight, and touch—I don’t typically find such situations overwhelming. This makes me wonder if I am an HSP, or perhaps a different kind of one. One characteristic that made me suspect I might have this trait is my high emotional sensitivity, which has been with me throughout my life. My inner self has developed significantly through the emotionally charged stories I tell myself about everyday situations, yet I didn’t find any in-depth reflection on that in the book.",
+      "es": "The book is a mediocre self-development guide on highly sensitive people (HSP), from which I learned little. Throughout its pages, you encounter a variety of advice that is generally useful but obvious and applicable to everyone. I was hoping to find in-depth research on how the nervous system of an HSP functions, but that wasn’t the case. What it did prompt was an internal debate about whether I am an HSP. The book defines this type of person as someone with heightened sensory perception. However, it frequently leads to the conclusion that this sensitivity makes many stimuli painful, focusing on how to avoid them. While I consider myself highly receptive to sensory input—especially sound, sight, and touch—I don’t typically find such situations overwhelming. This makes me wonder if I am an HSP, or perhaps a different kind of one. One characteristic that made me suspect I might have this trait is my high emotional sensitivity, which has been with me throughout my life. My inner self has developed significantly through the emotionally charged stories I tell myself about everyday situations, yet I didn’t find any in-depth reflection on that in the book."
+    }
+  },
+  {
+    "id": "posts-2024-09-21-spaice-2024",
+    "date": "2024-09-21",
+    "precision": "day",
+    "section": "posts",
+    "title": {
+      "en": "SPAICE 2024",
+      "es": "SPAICE 2024"
+    },
+    "source": "professional/posts/linkedin/2024-09-21-spaice-2024.md",
+    "links": [
+      {
+        "kind": "linkedin",
+        "url": "https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7243233510415564802"
+      }
+    ],
+    "body": {
+      "en": "Presenting at ESA's conference on AI in space, and notes on the field.",
+      "es": "Presentando en la conferencia de la ESA sobre IA en el espacio, y notas sobre el sector."
+    }
+  },
+  {
+    "id": "reading-2024-10-01-generative-deep-learning-teaching-machines-to-paint-write-co",
+    "date": "2024-10-01",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Generative Deep Learning: Teaching Machines to Paint, Write, Compose, and Play — David Foster",
+      "es": "Generative Deep Learning: Teaching Machines to Paint, Write, Compose, and Play — David Foster"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/1492041947.jpg"
+  },
+  {
+    "id": "reading-2024-10-04-mortal-y-rosa",
+    "date": "2024-10-04",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Mortal y rosa — Francisco Umbral",
+      "es": "Mortal y rosa — Francisco Umbral"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "Desgarrador. La mejor poesía que he leído hasta la fecha.",
+      "es": "Desgarrador. La mejor poesía que he leído hasta la fecha."
+    },
+    "image": "/media/books/8422664372.jpg"
+  },
+  {
+    "id": "reading-2024-10-17-los-padecimientos-del-joven-werther",
+    "date": "2024-10-17",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Los padecimientos del joven Werther — Johann Wolfgang von Goethe",
+      "es": "Los padecimientos del joven Werther — Johann Wolfgang von Goethe"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "How curious it was to experience life through the eyes of Werther, a person whose life is led by his emotions and his understanding of love. When sensitivity is so deep, every second of life becomes a treasure, but you risk losing control. Thank you for the recommendation, Mahdi. I felt as though I was reading both you and myself through this book.",
+      "es": "How curious it was to experience life through the eyes of Werther, a person whose life is led by his emotions and his understanding of love. When sensitivity is so deep, every second of life becomes a treasure, but you risk losing control. Thank you for the recommendation, Mahdi. I felt as though I was reading both you and myself through this book."
+    },
+    "image": "/media/books/8446024039.jpg"
+  },
+  {
+    "id": "reading-2024-10-17-the-origin-of-species",
+    "date": "2024-10-17",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "The Origin of Species — Charles Darwin",
+      "es": "The Origin of Species — Charles Darwin"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "El origen de las especies es, de muchas maneras, un libro de historia. 1) Historia de la ciencia. Es fascinante ver cómo uno de los mejores científicos de la historia dedicó 20 años de su vida a escribir un libro de 700 páginas para defender su teoría. Algo que ahora parece tan evidente como la evolución, en su momento fue una opinión tan minoritaria como revolucionaria. Puedes sentir en sus carnes la lucha para defender y transmitir la verdad que esconde la naturaleza. Inspirador. 2) Historia del humano. Aunque no se detalla en el libro, se deduce de su propuesta que los humanos somos parientes de los monos, lo que, a mi parecer, es un hecho trascendental de humildad para nuestra especie. Hemos llegado a la cima del reino animal a través de la selección natural; nadie nos ha escogido a dedo. 3) Historia de la biología. El origen común de las especies crea un orden latente en la biología, una estructura arborescente objetiva que no requiere interpretación humana, pero incita el deseo de descubrirla. Semejante hecho es un descubrimiento que reconforta a cualquier alma curiosa, además de transformar por completo una disciplina. Ahora, técnicamente, de evolución he aprendido lo justo. Son muy apreciables los fallos de Darwin a la hora de describir la herencia. Hace lo que puede con los medios que tiene, que no es poco. Ojalá Darwin hubiese conocido los experimentos de Mendel, no por el desarrollo científico, si no por su propia satisfacción personal de una comprensión profunda. De lo que sí he aprendido es de la naturaleza de la pasión. La cantidad de horas que este señor debió dedicar a observar animales y plantas denota un compromiso superior. Qué diferente es la ciencia que hace un biólogo comparada con la que yo hago, pero qué bonito es que la investigación albergue esta multipluralidad, esta riqueza. Para finalizar, la repercusión a posteriori de este libro es palpable, aunque, como en mi caso, tengas una pobre base de historia. Después de leer en el último párrafo del libro... \"Así, la cosa más elevada que somos capaces de concebir, o sea la producción de los animales superiores, resulta directamente de la guerra de la naturaleza, del hambre y de la muerte.\" uno puede entender la reinterpretación de la teoría de la evolución en el Darwinismo Social, que tanto daño ha causado en la historia. Gran libro, pero se hace un poco bola.",
+      "es": "El origen de las especies es, de muchas maneras, un libro de historia. 1) Historia de la ciencia. Es fascinante ver cómo uno de los mejores científicos de la historia dedicó 20 años de su vida a escribir un libro de 700 páginas para defender su teoría. Algo que ahora parece tan evidente como la evolución, en su momento fue una opinión tan minoritaria como revolucionaria. Puedes sentir en sus carnes la lucha para defender y transmitir la verdad que esconde la naturaleza. Inspirador. 2) Historia del humano. Aunque no se detalla en el libro, se deduce de su propuesta que los humanos somos parientes de los monos, lo que, a mi parecer, es un hecho trascendental de humildad para nuestra especie. Hemos llegado a la cima del reino animal a través de la selección natural; nadie nos ha escogido a dedo. 3) Historia de la biología. El origen común de las especies crea un orden latente en la biología, una estructura arborescente objetiva que no requiere interpretación humana, pero incita el deseo de descubrirla. Semejante hecho es un descubrimiento que reconforta a cualquier alma curiosa, además de transformar por completo una disciplina. Ahora, técnicamente, de evolución he aprendido lo justo. Son muy apreciables los fallos de Darwin a la hora de describir la herencia. Hace lo que puede con los medios que tiene, que no es poco. Ojalá Darwin hubiese conocido los experimentos de Mendel, no por el desarrollo científico, si no por su propia satisfacción personal de una comprensión profunda. De lo que sí he aprendido es de la naturaleza de la pasión. La cantidad de horas que este señor debió dedicar a observar animales y plantas denota un compromiso superior. Qué diferente es la ciencia que hace un biólogo comparada con la que yo hago, pero qué bonito es que la investigación albergue esta multipluralidad, esta riqueza. Para finalizar, la repercusión a posteriori de este libro es palpable, aunque, como en mi caso, tengas una pobre base de historia. Después de leer en el último párrafo del libro... \"Así, la cosa más elevada que somos capaces de concebir, o sea la producción de los animales superiores, resulta directamente de la guerra de la naturaleza, del hambre y de la muerte.\" uno puede entender la reinterpretación de la teoría de la evolución en el Darwinismo Social, que tanto daño ha causado en la historia. Gran libro, pero se hace un poco bola."
+    }
+  },
+  {
     "id": "talks-2024-11-26-universidad-complutense-de-madrid-seminario-complutense-de-g",
     "date": "2024-11-26",
     "precision": "day",
@@ -229,7 +2117,90 @@
       "en": "Lecture “Is ChatGPT conscious?”, Universidad Complutense de Madrid",
       "es": "Conferencia «¿Es ChatGPT consciente?», Universidad Complutense de Madrid"
     },
-    "source": "professional/identity/history.md"
+    "source": "professional/identity/history.md",
+    "links": [
+      {
+        "kind": "youtube",
+        "url": "https://www.youtube.com/watch?v=-LzL3n28VnQ"
+      },
+      {
+        "kind": "spotify",
+        "url": "https://open.spotify.com/episode/4qNW2mYEuFzsu21oONGv3A"
+      }
+    ],
+    "youtube": "-LzL3n28VnQ",
+    "image": "/media/yt/-LzL3n28VnQ.jpg"
+  },
+  {
+    "id": "reading-2024-11-28-una-trenza-de-hierba-sagrada-saber-indigena-conocimiento-cie",
+    "date": "2024-11-28",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Una trenza de hierba sagrada: Saber indígena, conocimiento científico y las enseñanzas de las plantas — Robin Wall Kimmerer",
+      "es": "Una trenza de hierba sagrada: Saber indígena, conocimiento científico y las enseñanzas de las plantas — Robin Wall Kimmerer"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/8412281748.jpg"
+  },
+  {
+    "id": "reading-2024-12-12-the-three-body-problem-remembrance-of-earth-s-past-1",
+    "date": "2024-12-12",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "The Three-Body Problem (Remembrance of Earth’s Past, #1) — Liu Cixin",
+      "es": "The Three-Body Problem (Remembrance of Earth’s Past, #1) — Liu Cixin"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
+    "id": "posts-2024-12-16-es-chatgpt-consciente-recording-published",
+    "date": "2024-12-16",
+    "precision": "day",
+    "section": "posts",
+    "title": {
+      "en": "“Is ChatGPT conscious?”: the recording",
+      "es": "«¿Es ChatGPT consciente?»: la grabación"
+    },
+    "source": "professional/posts/linkedin/2024-12-16-is-chatgpt-conscious-ucm.md",
+    "links": [
+      {
+        "kind": "linkedin",
+        "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7274504380144390145"
+      }
+    ],
+    "body": {
+      "en": "The Complutense lecture, now on YouTube and Spotify.",
+      "es": "La conferencia de la Complutense, ya en YouTube y Spotify."
+    }
+  },
+  {
+    "id": "reading-2024-12-16-can-t-hurt-me-master-your-mind-and-defy-the-odds",
+    "date": "2024-12-16",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Can't Hurt Me: Master Your Mind and Defy the Odds — David Goggins",
+      "es": "Can't Hurt Me: Master Your Mind and Defy the Odds — David Goggins"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
+    "id": "reading-2024-12-23-where-the-wild-things-are",
+    "date": "2024-12-23",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Where the Wild Things Are — Maurice Sendak",
+      "es": "Where the Wild Things Are — Maurice Sendak"
+    },
+    "source": "personal-data goodreads",
+    "rating": 4,
+    "image": "/media/books/0099408392.jpg"
   },
   {
     "id": "research-2025-01-generative-astrodynamics-trajectory-analysis-and-design-in-t",
@@ -241,6 +2212,57 @@
       "es": "Generative Astrodynamics: Trajectory Analysis and Design in the R3BP"
     },
     "source": "professional/identity/history.md"
+  },
+  {
+    "id": "posts-2025-01-05-books-of-2024",
+    "date": "2025-01-05",
+    "precision": "day",
+    "section": "posts",
+    "title": {
+      "en": "Books of 2024",
+      "es": "Libros de 2024"
+    },
+    "source": "professional/posts/linkedin/2025-01-05-books-of-2024.md",
+    "links": [
+      {
+        "kind": "linkedin",
+        "url": "https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7281742812423847936"
+      }
+    ],
+    "body": {
+      "en": "His top three: Isaacson's Leonardo, Borges' Ficciones, Feynman's Six Easy Pieces.",
+      "es": "Sus tres favoritos: el Leonardo de Isaacson, Ficciones de Borges y Seis piezas fáciles de Feynman."
+    }
+  },
+  {
+    "id": "reading-2025-03-27-the-body-a-guide-for-occupants",
+    "date": "2025-03-27",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "The Body: A Guide for Occupants — Bill Bryson",
+      "es": "The Body: A Guide for Occupants — Bill Bryson"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/0385539304.jpg"
+  },
+  {
+    "id": "reading-2025-03-31-the-first-and-last-freedom",
+    "date": "2025-03-31",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "The First and Last Freedom — J. Krishnamurti",
+      "es": "The First and Last Freedom — J. Krishnamurti"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "Words about the truth are brought up on every page of the book. I partially see and feel it, but still, I don't want to escape the lie of my mind.",
+      "es": "Words about the truth are brought up on every page of the book. I partially see and feel it, but still, I don't want to escape the lie of my mind."
+    },
+    "image": "/media/books/0060648317.jpg"
   },
   {
     "id": "work-2025-04-co-founder-ordago",
@@ -255,6 +2277,46 @@
     "ongoing": true
   },
   {
+    "id": "reading-2025-04-19-harry-potter-and-the-philosopher-s-stone-harry-potter-1",
+    "date": "2025-04-19",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Harry Potter and the Philosopher’s Stone (Harry Potter, #1) — J.K. Rowling",
+      "es": "Harry Potter and the Philosopher’s Stone (Harry Potter, #1) — J.K. Rowling"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
+    "id": "reading-2025-04-21-panza-de-burro",
+    "date": "2025-04-21",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Panza de burro — Andrea Abreu López",
+      "es": "Panza de burro — Andrea Abreu López"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
+    "id": "reading-2025-04-23-on-liberty",
+    "date": "2025-04-23",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "On Liberty — John Stuart Mill",
+      "es": "On Liberty — John Stuart Mill"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "Me, myself, who, since a kid, I've been drawn to the concept of freedom as the first of my values, have found this book to be a collection of arguments that had been sitting in the back of my mind, but to which I had never devoted enough effort or found the eloquence to articulate them properly. On Liberty by Mill is a profound philosophical and political essay on liberty, filled with particular nuances that characterize his thought. Astonished by the critiques at the end of the book, I realized how many readings can be extracted from a single work, which forces me to be cautious in my review. His approach seems to diverge from mainstream neutralist liberals by advocating for active political intervention to preserve and promote what he considers the essence of freedom. For Mill, true liberty requires autonomy, not mere adherence to received traditions. This resonates deeply with me, especially his open advocacy for eccentricity as a vehicle for individual development—something I embody myself. He presents a distinct view on the limits of freedom—one that has been fiercely criticized by other liberals, and understandably so, given the potential paradoxes it creates. However, reading Jeremy Waldron’s review led me to a shift in perspective: it helped me see Mill’s intentions differently and gave coherence to the entire narrative. Waldron argues that, although On Liberty has had significant political and legal influence, it can also be read as a work of sociology. This perspective frames Mill’s arguments on intervention not as political doctrine, but as social advice, and it helps explain his emphasis on social rather than political oppression—highlighting the subtle and pervasive forces that constrain individuality. In summary, On Liberty is a timeless argument in defense of individual liberty, but also a rich and multi-layered reflection on society, culture, and personal development. It's a book that not only challenges institutions, but also each reader to ask themselves: What does it mean to live freely, and what am I doing about it?",
+      "es": "Me, myself, who, since a kid, I've been drawn to the concept of freedom as the first of my values, have found this book to be a collection of arguments that had been sitting in the back of my mind, but to which I had never devoted enough effort or found the eloquence to articulate them properly. On Liberty by Mill is a profound philosophical and political essay on liberty, filled with particular nuances that characterize his thought. Astonished by the critiques at the end of the book, I realized how many readings can be extracted from a single work, which forces me to be cautious in my review. His approach seems to diverge from mainstream neutralist liberals by advocating for active political intervention to preserve and promote what he considers the essence of freedom. For Mill, true liberty requires autonomy, not mere adherence to received traditions. This resonates deeply with me, especially his open advocacy for eccentricity as a vehicle for individual development—something I embody myself. He presents a distinct view on the limits of freedom—one that has been fiercely criticized by other liberals, and understandably so, given the potential paradoxes it creates. However, reading Jeremy Waldron’s review led me to a shift in perspective: it helped me see Mill’s intentions differently and gave coherence to the entire narrative. Waldron argues that, although On Liberty has had significant political and legal influence, it can also be read as a work of sociology. This perspective frames Mill’s arguments on intervention not as political doctrine, but as social advice, and it helps explain his emphasis on social rather than political oppression—highlighting the subtle and pervasive forces that constrain individuality. In summary, On Liberty is a timeless argument in defense of individual liberty, but also a rich and multi-layered reflection on society, culture, and personal development. It's a book that not only challenges institutions, but also each reader to ask themselves: What does it mean to live freely, and what am I doing about it?"
+    }
+  },
+  {
     "id": "work-2025-05-chatbot-engineer-northstar-earth-space",
     "date": "2025-05",
     "precision": "month",
@@ -265,6 +2327,132 @@
     },
     "source": "professional/identity/history.md",
     "end": "2025-08"
+  },
+  {
+    "id": "reading-2025-05-18-estudio-en-escarlata",
+    "date": "2025-05-18",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Estudio en escarlata — Arthur Conan Doyle",
+      "es": "Estudio en escarlata — Arthur Conan Doyle"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/6071421543.jpg"
+  },
+  {
+    "id": "reading-2025-05-24-the-infinite-machine-how-an-army-of-crypto-hackers-is-buildi",
+    "date": "2025-05-24",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "The Infinite Machine: How an Army of Crypto-hackers Is Building the Next Internet with Ethereum — Camila Russo",
+      "es": "The Infinite Machine: How an Army of Crypto-hackers Is Building the Next Internet with Ethereum — Camila Russo"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "Technology will always be the most powerful weapon for revolution. Ethereum is the result of the fight for individual sovereignty—a means of escape from an overwhelming system. The book tells the fascinating history of the first blockchain empowered with smart contracts, leaving much of the technical wonder beneath the surface. I believe next generations will learn more about this story, though probably not in school...",
+      "es": "Technology will always be the most powerful weapon for revolution. Ethereum is the result of the fight for individual sovereignty—a means of escape from an overwhelming system. The book tells the fascinating history of the first blockchain empowered with smart contracts, leaving much of the technical wonder beneath the surface. I believe next generations will learn more about this story, though probably not in school..."
+    },
+    "image": "/media/books/0062886142.jpg"
+  },
+  {
+    "id": "reading-2025-05-25-el-aleph",
+    "date": "2025-05-25",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "El Aleph — Jorge Luis Borges",
+      "es": "El Aleph — Jorge Luis Borges"
+    },
+    "source": "personal-data goodreads",
+    "rating": 4,
+    "body": {
+      "en": "Borges mantiene su brillantez en esta colección de cuentos, aunque, habiendo leído recientemente Ficciones, esta obra me ha sonado un poco repetitiva. Una pena no haber entendido casi nada y, a la vez, un disfrute.",
+      "es": "Borges mantiene su brillantez en esta colección de cuentos, aunque, habiendo leído recientemente Ficciones, esta obra me ha sonado un poco repetitiva. Una pena no haber entendido casi nada y, a la vez, un disfrute."
+    },
+    "image": "/media/books/8420633119.jpg"
+  },
+  {
+    "id": "posts-2025-05-29-joining-northstar-in-luxembourg",
+    "date": "2025-05-29",
+    "precision": "day",
+    "section": "posts",
+    "title": {
+      "en": "Joining NorthStar in Luxembourg",
+      "es": "Llegada a NorthStar, en Luxemburgo"
+    },
+    "source": "professional/posts/linkedin/2025-05-29-joining-northstar-luxembourg.md",
+    "links": [
+      {
+        "kind": "linkedin",
+        "url": "https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7333858285772546048"
+      }
+    ],
+    "body": {
+      "en": "Starting in Luxembourg: agent orchestration and natural-language interfaces for space.",
+      "es": "Empieza en Luxemburgo: orquestación de agentes e interfaces en lenguaje natural para el espacio."
+    }
+  },
+  {
+    "id": "reading-2025-07-16-building-llms-for-production-enhancing-llm-abilities-and-rel",
+    "date": "2025-07-16",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Building LLMs for Production: Enhancing LLM Abilities and Reliability with Prompting, Fine-Tuning, and RAG — Louis-François Bouchard",
+      "es": "Building LLMs for Production: Enhancing LLM Abilities and Reliability with Prompting, Fine-Tuning, and RAG — Louis-François Bouchard"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
+    "id": "reading-2025-07-27-en-defensa-de-la-felicidad-spanish-edition",
+    "date": "2025-07-27",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "En defensa de la felicidad (Spanish Edition) — Matthieu Ricard",
+      "es": "En defensa de la felicidad (Spanish Edition) — Matthieu Ricard"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "El camino a la felicidad es la comprensión de su funcionamiento.",
+      "es": "El camino a la felicidad es la comprensión de su funcionamiento."
+    },
+    "image": "/media/books/847953589X.jpg"
+  },
+  {
+    "id": "reading-2025-08-01-harry-potter-and-the-chamber-of-secrets-harry-potter-2",
+    "date": "2025-08-01",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Harry Potter and the Chamber of Secrets (Harry Potter, #2) — J.K. Rowling",
+      "es": "Harry Potter and the Chamber of Secrets (Harry Potter, #2) — J.K. Rowling"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5
+  },
+  {
+    "id": "reading-2025-08-31-literatura-infantil",
+    "date": "2025-08-31",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Literatura infantil — Alejandro Zambra",
+      "es": "Literatura infantil — Alejandro Zambra"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "Envidio a Zambra por la bidireccionalidad de la relación con su padre y por su prosa cercana, familiar. Literatura Infantil es un ameno paseo por la vida del autor que, inevitablemente, conecta en lugares comunes con la experiencia del lector. En especial, las cavilaciones de Zambra orbitan la idea de paternidad, narrando las dulces vivencias que comparte con su hijo pequeño, que quedan conectadas con la figura de su padre en su propia infancia.",
+      "es": "Envidio a Zambra por la bidireccionalidad de la relación con su padre y por su prosa cercana, familiar. Literatura Infantil es un ameno paseo por la vida del autor que, inevitablemente, conecta en lugares comunes con la experiencia del lector. En especial, las cavilaciones de Zambra orbitan la idea de paternidad, narrando las dulces vivencias que comparte con su hijo pequeño, que quedan conectadas con la figura de su padre en su propia infancia."
+    },
+    "image": "/media/books/8433905163.jpg"
   },
   {
     "id": "work-2025-09-treasurer-s-work-asociacion-cultural-la-anduela",
@@ -280,6 +2468,164 @@
     "uncertain": true
   },
   {
+    "id": "reading-2025-09-04-novela-de-ajedrez",
+    "date": "2025-09-04",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Novela de ajedrez — Stefan Zweig",
+      "es": "Novela de ajedrez — Stefan Zweig"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "Las cinco estrellas son para ti mi reina, por el gambito que desde hace tiempo arropa mis pieles, por acompañar en el delirio de las paredes que me encarcelan, y por lo que a nuestras partidas les sucede: la mirada silenciosa que grita lo que escondemos.",
+      "es": "Las cinco estrellas son para ti mi reina, por el gambito que desde hace tiempo arropa mis pieles, por acompañar en el delirio de las paredes que me encarcelan, y por lo que a nuestras partidas les sucede: la mirada silenciosa que grita lo que escondemos."
+    },
+    "image": "/media/books/8495359456.jpg"
+  },
+  {
+    "id": "reading-2025-09-26-el-kybalion-tres-iniciados",
+    "date": "2025-09-26",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "El Kybalion: Tres Iniciados — Anonymous",
+      "es": "El Kybalion: Tres Iniciados — Anonymous"
+    },
+    "source": "personal-data goodreads",
+    "rating": 4,
+    "body": {
+      "en": "Las máximas herméticas son inamovibles porque no concretan; su esencia parabólica puede adaptarse al espacio de cualquier nueva ciencia que descubramos. Las explicaciones del autor, aunque bien intencionadas, en mi opinión enturbian la verdadera enseñanza hermética subyacente, que no puede ni debe ser explicada. Desde la distancia del siglo que nos separa de la obra, puede apreciarse cómo muchas de las interpretaciones del autor sobre los siete pilares reflejan, más que la esencia hermética, la concepción universal de su época. Y es que, inevitablemente, nuestro pensamiento se teje sobre las explicaciones que damos al mundo, las cuales están profundamente influidas por el progreso científico. En particular, considero notables las analogías que el autor establece, una y otra vez, entre el universo y la mente. Como seguidor de la evolución científica en la comprensión de la mente, me atrevo a suponer que la concepción de la misma a comienzos del siglo XX —cuando se escribe el libro, antes de Turing y de los avances en inteligencia artificial aplicada— rozaba lo etéreo, con un fuerte componente mágico debido a la falta de comprensión del fenómeno. Nada me gustaría menos que dar a entender que nuestra comprensión actual de la mente es suficiente como para argumentar categóricamente; sin embargo, creo que en el último siglo hemos desarrollado la intuición de que la inteligencia mental parece un algoritmo complejo, un modo particular de procesar la información. De ahí nace mi apatía al leer las comparaciones de la mente con una sustancia etérea subyacente a la propia materia. Entiendo la fascinación que la mente podía producir en aquel tiempo, pero creo que esa visión se aleja de nuestra comprensión actual. Estoy seguro de que, si el autor hubiera vivido en nuestra época, muchas de sus comparaciones se habrían formulado de otra manera. Este hecho nos lleva también a un segundo punto que personalmente me cuesta compartir: la afirmación de que el universo no es el todo, sino una proyección mental del todo. Es inevitable encontrar en este libro aproximaciones a otras corrientes de pensamiento orientales, como el taoísmo o el budismo. Sin embargo, creo que aquí, a diferencia de las otras corrientes, se rechaza la posibilidad de que el propio universo sea el tan aclamado todo, lo que a mi parecer debilita las posteriores argumentaciones. Desde mi punto de vista, no es necesario recurrir a una proyección mental para comprender el universo, cuando podemos reducir la esencia al propio universo, eliminando así el pseudodualismo del todo. En general, el libro me ha parecido interesante desde la perspectiva histórica y filosófica. Las citas explícitas de las enseñanzas originales me han resultado más valiosas que los diálogos del autor, condicionados por las circunstancias de su tiempo. 3.5/5",
+      "es": "Las máximas herméticas son inamovibles porque no concretan; su esencia parabólica puede adaptarse al espacio de cualquier nueva ciencia que descubramos. Las explicaciones del autor, aunque bien intencionadas, en mi opinión enturbian la verdadera enseñanza hermética subyacente, que no puede ni debe ser explicada. Desde la distancia del siglo que nos separa de la obra, puede apreciarse cómo muchas de las interpretaciones del autor sobre los siete pilares reflejan, más que la esencia hermética, la concepción universal de su época. Y es que, inevitablemente, nuestro pensamiento se teje sobre las explicaciones que damos al mundo, las cuales están profundamente influidas por el progreso científico. En particular, considero notables las analogías que el autor establece, una y otra vez, entre el universo y la mente. Como seguidor de la evolución científica en la comprensión de la mente, me atrevo a suponer que la concepción de la misma a comienzos del siglo XX —cuando se escribe el libro, antes de Turing y de los avances en inteligencia artificial aplicada— rozaba lo etéreo, con un fuerte componente mágico debido a la falta de comprensión del fenómeno. Nada me gustaría menos que dar a entender que nuestra comprensión actual de la mente es suficiente como para argumentar categóricamente; sin embargo, creo que en el último siglo hemos desarrollado la intuición de que la inteligencia mental parece un algoritmo complejo, un modo particular de procesar la información. De ahí nace mi apatía al leer las comparaciones de la mente con una sustancia etérea subyacente a la propia materia. Entiendo la fascinación que la mente podía producir en aquel tiempo, pero creo que esa visión se aleja de nuestra comprensión actual. Estoy seguro de que, si el autor hubiera vivido en nuestra época, muchas de sus comparaciones se habrían formulado de otra manera. Este hecho nos lleva también a un segundo punto que personalmente me cuesta compartir: la afirmación de que el universo no es el todo, sino una proyección mental del todo. Es inevitable encontrar en este libro aproximaciones a otras corrientes de pensamiento orientales, como el taoísmo o el budismo. Sin embargo, creo que aquí, a diferencia de las otras corrientes, se rechaza la posibilidad de que el propio universo sea el tan aclamado todo, lo que a mi parecer debilita las posteriores argumentaciones. Desde mi punto de vista, no es necesario recurrir a una proyección mental para comprender el universo, cuando podemos reducir la esencia al propio universo, eliminando así el pseudodualismo del todo. En general, el libro me ha parecido interesante desde la perspectiva histórica y filosófica. Las citas explícitas de las enseñanzas originales me han resultado más valiosas que los diálogos del autor, condicionados por las circunstancias de su tiempo. 3.5/5"
+    },
+    "image": "/media/books/847166593X.jpg"
+  },
+  {
+    "id": "reading-2025-09-26-la-insoportable-levedad-del-ser",
+    "date": "2025-09-26",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "La insoportable levedad del ser — Milan Kundera",
+      "es": "La insoportable levedad del ser — Milan Kundera"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "La novela comenzó a apoderarse de mí hacia la mitad de la historia. Llegados los últimos capítulos, había sentido una comprensión tan profunda de mis propios dilemas que el deseo de avanzar fue aniquilado por el miedo a alejarme del narrador, que hablaba directamente a mi persona, como si hubiera habitado toda la vida en mi cráneo. Finalmente, ayer, lo terminé. No sé si por curiosidad, por incercia, o por entender que cerrar el libro nunca significaría abandonar una historia que ya me pertenece. Milan Kundera nos regala una novela existencial que orbita en torno al amor, situada en un momento histórico que el autor claramente conoce de cerca: la invasión soviética de Checoslovaquia. Los capítulos son ligeros, pero sueltan reflexiones como piedras que caen del cielo para aplastarte. La obra se teje a partir de las interacciones de varios personajes, pivotando con maestría el ángulo personal desde donde se percibe la historia. El problema del deseo no lo resuelve, pero lo tambalea con tal contundencia que lo deja, al menos por un momento, paralizado, en reposo. El único contra que puedo señalar es el desafortunado spoiler que recibí sobre el destino de Ana Karenina. Todo lo demás: maravilloso. Mi novela favorita de los últimos años.",
+      "es": "La novela comenzó a apoderarse de mí hacia la mitad de la historia. Llegados los últimos capítulos, había sentido una comprensión tan profunda de mis propios dilemas que el deseo de avanzar fue aniquilado por el miedo a alejarme del narrador, que hablaba directamente a mi persona, como si hubiera habitado toda la vida en mi cráneo. Finalmente, ayer, lo terminé. No sé si por curiosidad, por incercia, o por entender que cerrar el libro nunca significaría abandonar una historia que ya me pertenece. Milan Kundera nos regala una novela existencial que orbita en torno al amor, situada en un momento histórico que el autor claramente conoce de cerca: la invasión soviética de Checoslovaquia. Los capítulos son ligeros, pero sueltan reflexiones como piedras que caen del cielo para aplastarte. La obra se teje a partir de las interacciones de varios personajes, pivotando con maestría el ángulo personal desde donde se percibe la historia. El problema del deseo no lo resuelve, pero lo tambalea con tal contundencia que lo deja, al menos por un momento, paralizado, en reposo. El único contra que puedo señalar es el desafortunado spoiler que recibí sobre el destino de Ana Karenina. Todo lo demás: maravilloso. Mi novela favorita de los últimos años."
+    },
+    "image": "/media/books/8483835126.jpg"
+  },
+  {
+    "id": "reading-2025-10-12-el-camino",
+    "date": "2025-10-12",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "El camino — Miguel Delibes",
+      "es": "El camino — Miguel Delibes"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "Acabé la última página del libro para descubrir que no habría valoración posible viendo los árboles a través del cristal de mi ventana. Me vestí y emprendí el camino hacia la montaña, con la envidia del que observa de lejos al sol y la vida surfear el firmamento cada mañana. Los dos caballos de mi calle recibieron mis caricias con las mismas ganas que de mí se apoderaron. El mastín de la cruz, descansando sobre la tarde del domingo como buen cristiano, levantó sus patitas izquierdas al entrever que mis pasos se dirigían hacia su aposento. El roble también me recibió con su cuerpo, como escalera, como escritorio, y como musa. Del libro poco más puedo añadir a que me sacó de la habitación donde me escondo del universo. La historia fue tan cercana que, a ratos, me sentía mirando las nubes con el Mochuelo, el Tiñoso y el Moñigo. El final y el recuerdo de César me zarandearon las poquitas lágrimas que tanto necesitaba. Gracias, Miguel, por este pedacito de tu vida.",
+      "es": "Acabé la última página del libro para descubrir que no habría valoración posible viendo los árboles a través del cristal de mi ventana. Me vestí y emprendí el camino hacia la montaña, con la envidia del que observa de lejos al sol y la vida surfear el firmamento cada mañana. Los dos caballos de mi calle recibieron mis caricias con las mismas ganas que de mí se apoderaron. El mastín de la cruz, descansando sobre la tarde del domingo como buen cristiano, levantó sus patitas izquierdas al entrever que mis pasos se dirigían hacia su aposento. El roble también me recibió con su cuerpo, como escalera, como escritorio, y como musa. Del libro poco más puedo añadir a que me sacó de la habitación donde me escondo del universo. La historia fue tan cercana que, a ratos, me sentía mirando las nubes con el Mochuelo, el Tiñoso y el Moñigo. El final y el recuerdo de César me zarandearon las poquitas lágrimas que tanto necesitaba. Gracias, Miguel, por este pedacito de tu vida."
+    },
+    "image": "/media/books/8423334783.jpg"
+  },
+  {
+    "id": "reading-2025-10-18-cuentos-de-la-alhambra",
+    "date": "2025-10-18",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Cuentos de la Alhambra — Washington Irving",
+      "es": "Cuentos de la Alhambra — Washington Irving"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "illo, este libro e' una locura si quiere' apresia' la importansia histórica de la Alhambra a travé' de las leyendas que se esconden entre sus parede'",
+      "es": "illo, este libro e' una locura si quiere' apresia' la importansia histórica de la Alhambra a travé' de las leyendas que se esconden entre sus parede'"
+    },
+    "image": "/media/books/1583488367.jpg"
+  },
+  {
+    "id": "reading-2025-10-21-diferente",
+    "date": "2025-10-21",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Diferente — Eloy Moreno",
+      "es": "Diferente — Eloy Moreno"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "No necesito llegar a la última página de \"Diferente\" para saber que me ha encantado el libro. Me alegra que me lo hayas recomendado, y que me conozcas tan bien como para saber que me iba a gustar. Ojalá yo también acabe acertando con alguno de los que te regalo ;)",
+      "es": "No necesito llegar a la última página de \"Diferente\" para saber que me ha encantado el libro. Me alegra que me lo hayas recomendado, y que me conozcas tan bien como para saber que me iba a gustar. Ojalá yo también acabe acertando con alguno de los que te regalo ;)"
+    },
+    "image": "/media/books/8466670459.jpg"
+  },
+  {
+    "id": "reading-2025-10-22-little-birds",
+    "date": "2025-10-22",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Little Birds — Anaïs Nin",
+      "es": "Little Birds — Anaïs Nin"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "The stories’ design fits perfectly with the genre. Anaïs Nin’s writing in this book also flows naturally through eroticism and its taboos, although Delta of Venus impacted me more—perhaps because I read it first.",
+      "es": "The stories’ design fits perfectly with the genre. Anaïs Nin’s writing in this book also flows naturally through eroticism and its taboos, although Delta of Venus impacted me more—perhaps because I read it first."
+    },
+    "image": "/media/books/0156029049.jpg"
+  },
+  {
+    "id": "events-2025-10-28-la-educacion-en-la-era-de-la-inteligencia-artificial-institu",
+    "date": "2025-10-28",
+    "precision": "day",
+    "section": "events",
+    "title": {
+      "en": "Conference “Education in the age of AI”, Instituto de la Ingeniería de España",
+      "es": "Jornada «La educación en la era de la Inteligencia Artificial», Instituto de la Ingeniería de España"
+    },
+    "source": "professional/identity/history.md"
+  },
+  {
+    "id": "reading-2025-11-01-the-beginning-of-infinity-explanations-that-transform-the-wo",
+    "date": "2025-11-01",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "The Beginning of Infinity: Explanations That Transform the World — David Deutsch",
+      "es": "The Beginning of Infinity: Explanations That Transform the World — David Deutsch"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "I realized this was my favourite book of the year halfway through it. Every time I thought I had already learned enough, the following chapter shattered my mind again, simply by exploring the consequences of the thesis in another fundamental field. David Deutsch’s core idea is that humans are universal explainers living in a world where knowledge is theoretically unbounded. Using this claim as a vessel, he navigates through a wide range of important subjects: philosophy, physics, politics, beauty, and evolution. First, the author distinguishes his philosophical doctrine from empiricism by treating experience as the source of validation for conjectures, rather than the actual source of knowledge itself. His theory, critical rationalism, builds on Popper’s ideas by defining an epistemological axiom necessary for unlimited knowledge growth: the freedom to continually reject misconceptions. He argues that this axiom is also a fundamental moral guide, one that found its fullest expression in the most influential movement in history: the Enlightenment. His philosophical claims seem to require an objective reality that we can infinitely approximate. This is why he draws on his background in physics to clearly explain the Many Worlds Interpretation of quantum mechanics. He considers the Copenhagen Interpretation parochial—an adjective he uses repeatedly in the book to describe the failure to recognize our present experience as inherently limited. He also exposes the limitations of representative government by explaining the apportionment paradox and concluding that there is no “perfect” way to allocate parliamentary seats based on population votes. He criticizes mainstream apportionment rules for overfavoring third parties, and he highlights the British approach for preserving dynamism while favoring major parties. The author also touches on the concept of beauty, and even though I may agree that there is an objective aspect to it, and that we evolve to approximate it, this was, in my view, the chapter with the weakest arguments. Later, he presents an interpretation of history based on Richard Dawkins’ concept of memes as the most influential force in the development of human civilizations. He also explains the evolution of creativity as an incentive for meme replication in early static societies—such an original idea. Finally, the book culminates in an explicit call for scientific progress which, even within its optimistic view of the future, will be essential to keep overcoming the unlimited stream of problems that will inevitably arise.",
+      "es": "I realized this was my favourite book of the year halfway through it. Every time I thought I had already learned enough, the following chapter shattered my mind again, simply by exploring the consequences of the thesis in another fundamental field. David Deutsch’s core idea is that humans are universal explainers living in a world where knowledge is theoretically unbounded. Using this claim as a vessel, he navigates through a wide range of important subjects: philosophy, physics, politics, beauty, and evolution. First, the author distinguishes his philosophical doctrine from empiricism by treating experience as the source of validation for conjectures, rather than the actual source of knowledge itself. His theory, critical rationalism, builds on Popper’s ideas by defining an epistemological axiom necessary for unlimited knowledge growth: the freedom to continually reject misconceptions. He argues that this axiom is also a fundamental moral guide, one that found its fullest expression in the most influential movement in history: the Enlightenment. His philosophical claims seem to require an objective reality that we can infinitely approximate. This is why he draws on his background in physics to clearly explain the Many Worlds Interpretation of quantum mechanics. He considers the Copenhagen Interpretation parochial—an adjective he uses repeatedly in the book to describe the failure to recognize our present experience as inherently limited. He also exposes the limitations of representative government by explaining the apportionment paradox and concluding that there is no “perfect” way to allocate parliamentary seats based on population votes. He criticizes mainstream apportionment rules for overfavoring third parties, and he highlights the British approach for preserving dynamism while favoring major parties. The author also touches on the concept of beauty, and even though I may agree that there is an objective aspect to it, and that we evolve to approximate it, this was, in my view, the chapter with the weakest arguments. Later, he presents an interpretation of history based on Richard Dawkins’ concept of memes as the most influential force in the development of human civilizations. He also explains the evolution of creativity as an incentive for meme replication in early static societies—such an original idea. Finally, the book culminates in an explicit call for scientific progress which, even within its optimistic view of the future, will be essential to keep overcoming the unlimited stream of problems that will inevitably arise."
+    },
+    "image": "/media/books/0670022756.jpg"
+  },
+  {
+    "id": "events-2025-11-20-indesia-hackathon-etsit-upm-madrid",
+    "date": "2025-11-20",
+    "precision": "day",
+    "section": "events",
+    "title": {
+      "en": "Indesia hackathon, ETSIT-UPM, Madrid",
+      "es": "Hackathon Indesia, ETSIT-UPM, Madrid"
+    },
+    "source": "professional/identity/history.md"
+  },
+  {
     "id": "research-2025-12-human-ants-are-beneficial-for-team-performance",
     "date": "2025-12",
     "precision": "month",
@@ -288,7 +2634,39 @@
       "en": "Human Ants are Beneficial for Team Performance",
       "es": "Human Ants are Beneficial for Team Performance"
     },
-    "source": "professional/identity/history.md"
+    "source": "professional/identity/history.md",
+    "links": [
+      {
+        "kind": "doi",
+        "url": "https://doi.org/10.1109/APSEC66846.2025.00080"
+      }
+    ]
+  },
+  {
+    "id": "reading-2025-12-10-el-gen-egoista-las-bases-biologicas-de-nuestra-conducta",
+    "date": "2025-12-10",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "El gen egoísta. Las bases biológicas de nuestra conducta — Richard Dawkins",
+      "es": "El gen egoísta. Las bases biológicas de nuestra conducta — Richard Dawkins"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "image": "/media/books/8434501783.jpg"
+  },
+  {
+    "id": "reading-2025-12-25-fanny-hill-or-memoirs-of-a-woman-of-pleasure",
+    "date": "2025-12-25",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Fanny Hill, or Memoirs of a Woman of Pleasure — John Cleland",
+      "es": "Fanny Hill, or Memoirs of a Woman of Pleasure — John Cleland"
+    },
+    "source": "personal-data goodreads",
+    "rating": 4,
+    "image": "/media/books/0140620885.jpg"
   },
   {
     "id": "work-2026-01-co-founder-cultuvilla",
@@ -315,6 +2693,60 @@
     "ongoing": true
   },
   {
+    "id": "reading-2026-01-07-the-paper-menagerie-and-other-stories",
+    "date": "2026-01-07",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "The Paper Menagerie and Other Stories — Ken Liu",
+      "es": "The Paper Menagerie and Other Stories — Ken Liu"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "Ken Liu is a versatile writer with remarkable sci-fi abilities. His book brings together some extremely exotic stories and others that are so close to reality you can forget you’re reading speculative fiction at all. I first got to know the author at an event at the MIT Museum, and his eloquence and calm manner of speaking convinced me to add his book to my reading list. I’ll play a game and try to infer the author’s biography psychoanalytically based on the themes he writes about. He was born into a Chinese/Japanese immigrant family that moved to the US, and he feels guilty about having rejected his original culture during his teenage years, especially in relation to his mother. To summarize, the author combines a deep understanding of Asian history with knowledge of cutting-edge physics and a brilliant sense of storytelling. My favorite stories have been: 1. The Bookmaking Habits of Select Species 2. Good Hunting 3. The Man Who Ended History",
+      "es": "Ken Liu is a versatile writer with remarkable sci-fi abilities. His book brings together some extremely exotic stories and others that are so close to reality you can forget you’re reading speculative fiction at all. I first got to know the author at an event at the MIT Museum, and his eloquence and calm manner of speaking convinced me to add his book to my reading list. I’ll play a game and try to infer the author’s biography psychoanalytically based on the themes he writes about. He was born into a Chinese/Japanese immigrant family that moved to the US, and he feels guilty about having rejected his original culture during his teenage years, especially in relation to his mother. To summarize, the author combines a deep understanding of Asian history with knowledge of cutting-edge physics and a brilliant sense of storytelling. My favorite stories have been: 1. The Bookmaking Habits of Select Species 2. Good Hunting 3. The Man Who Ended History"
+    },
+    "image": "/media/books/1481442546.jpg"
+  },
+  {
+    "id": "reading-2026-01-08-de-la-brevedad-de-la-vida",
+    "date": "2026-01-08",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "De la brevedad de la vida — Seneca",
+      "es": "De la brevedad de la vida — Seneca"
+    },
+    "source": "personal-data goodreads",
+    "rating": 3,
+    "body": {
+      "en": "Empecé a leer el libro por ser un clásico estoico. Aparte de alguna que otra buena cita, no he sacado gran cosa. Quizá haya sido por tener expectativas demasiado altas, o por mi falta de entendimiento de las referencias a personajes de la época, pero ñe. De todas maneras, el libro, haciendo honor a su nombre, es breve, así que no da tiempo a cansarse.",
+      "es": "Empecé a leer el libro por ser un clásico estoico. Aparte de alguna que otra buena cita, no he sacado gran cosa. Quizá haya sido por tener expectativas demasiado altas, o por mi falta de entendimiento de las referencias a personajes de la época, pero ñe. De todas maneras, el libro, haciendo honor a su nombre, es breve, así que no da tiempo a cansarse."
+    }
+  },
+  {
+    "id": "posts-2026-01-21-ateneo-de-madrid-round-table-announcement",
+    "date": "2026-01-21",
+    "precision": "day",
+    "section": "posts",
+    "title": {
+      "en": "Announcing the Ateneo round table",
+      "es": "Anuncio de la mesa redonda del Ateneo"
+    },
+    "source": "professional/posts/linkedin/2026-01-21-ateneo-round-table-announcement.md",
+    "links": [
+      {
+        "kind": "linkedin",
+        "url": "https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7419693831782309888"
+      }
+    ],
+    "body": {
+      "en": "A round table on large language models at the Ateneo de Madrid.",
+      "es": "Una mesa redonda sobre grandes modelos de lenguaje en el Ateneo de Madrid."
+    }
+  },
+  {
     "id": "talks-2026-01-26-ateneo-de-madrid-seccion-de-ciencia-y-tecnologia",
     "date": "2026-01-26",
     "precision": "day",
@@ -323,7 +2755,35 @@
       "en": "Round table on large language models, Ateneo de Madrid",
       "es": "Mesa redonda sobre grandes modelos de lenguaje, Ateneo de Madrid"
     },
-    "source": "professional/identity/history.md"
+    "source": "professional/identity/history.md",
+    "links": [
+      {
+        "kind": "youtube",
+        "url": "https://www.youtube.com/watch?v=LQYATniCUeA"
+      },
+      {
+        "kind": "spotify",
+        "url": "https://open.spotify.com/episode/6YYkvwKZk4n5f1NjmzJaqX"
+      }
+    ],
+    "youtube": "LQYATniCUeA",
+    "image": "/media/yt/LQYATniCUeA.jpg"
+  },
+  {
+    "id": "reading-2026-02-05-do-androids-dream-of-electric-sheep",
+    "date": "2026-02-05",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Do Androids Dream of Electric Sheep? — Philip K. Dick",
+      "es": "Do Androids Dream of Electric Sheep? — Philip K. Dick"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "In a world where technology has ever-increasing capabilities, how will we be able to differentiate between artificial intelligence and humans? The novel is a classic and brilliant exploration of this fundamental question.",
+      "es": "In a world where technology has ever-increasing capabilities, how will we be able to differentiate between artificial intelligence and humans? The novel is a classic and brilliant exploration of this fundamental question."
+    }
   },
   {
     "id": "research-2026-03-behavioural-patterns-of-white-faced-capuchins-under-ecotouri",
@@ -334,7 +2794,97 @@
       "en": "Behavioural Patterns of White-Faced Capuchins Under Ecotourism Pressures",
       "es": "Behavioural Patterns of White-Faced Capuchins Under Ecotourism Pressures"
     },
-    "source": "professional/identity/history.md"
+    "source": "professional/identity/history.md",
+    "links": [
+      {
+        "kind": "doi",
+        "url": "https://doi.org/10.3390/d18030169"
+      }
+    ]
+  },
+  {
+    "id": "reading-2026-03-22-historias-de-terramar",
+    "date": "2026-03-22",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Historias de Terramar — Ursula K. Le Guin",
+      "es": "Historias de Terramar — Ursula K. Le Guin"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "Mi paso por Terramar me ha dejado profundamente conmovido. No sé si ha sido el fascinante territorio isleño sobre el que se desarrolla la historia, la magia rúnica de aquellos que conocen el lenguaje de la Creación o los dragones; pero puedo asegurar que no había leído mejor fantasía hasta la fecha. Ursula es una escritora rebosante de genialidad, algo que se percibe en el sólido andamiaje de la historia a lo largo de los cinco libros, en el bello desarrollo de los personajes y en su habilidad para incrustar reflexiones profundas de manera constante. Nunca había conectado tanto con el feminismo de ninguna otra autora. Aunque implícito, siento que el libro consigue transmitir un mensaje muy potente sobre la liberación de la mujer en la sociedad, sin pasar por alto las diferencias ineludibles entre géneros. En resumen, una historia majestuosa, cercana y entretenida, con un poder alegórico al nivel de la Biblia.",
+      "es": "Mi paso por Terramar me ha dejado profundamente conmovido. No sé si ha sido el fascinante territorio isleño sobre el que se desarrolla la historia, la magia rúnica de aquellos que conocen el lenguaje de la Creación o los dragones; pero puedo asegurar que no había leído mejor fantasía hasta la fecha. Ursula es una escritora rebosante de genialidad, algo que se percibe en el sólido andamiaje de la historia a lo largo de los cinco libros, en el bello desarrollo de los personajes y en su habilidad para incrustar reflexiones profundas de manera constante. Nunca había conectado tanto con el feminismo de ninguna otra autora. Aunque implícito, siento que el libro consigue transmitir un mensaje muy potente sobre la liberación de la mujer en la sociedad, sin pasar por alto las diferencias ineludibles entre géneros. En resumen, una historia majestuosa, cercana y entretenida, con un poder alegórico al nivel de la Biblia."
+    },
+    "image": "/media/books/8445076213.jpg"
+  },
+  {
+    "id": "reading-2026-04-09-chaos-making-a-new-science",
+    "date": "2026-04-09",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Chaos: Making a New Science — James Gleick",
+      "es": "Chaos: Making a New Science — James Gleick"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "A brilliant divulgation of a disruptive transformation in our scientific understanding. The analogy I draw from the unpredictability of chaotic systems is that specific moments in our lives can have a profound effect on our future. We are also sensitive to initial conditions. Perhaps that is the shape of freedom: the extreme divergence in results arising from an infinitesimal difference in causes. Understanding may always be tied to uncertainty, in the same way that chaos and order are two sides of the same coin. What are the hidden connections between the butterfly effect and the halting problem? Would the wings ever stop moving? The more you know, the more you understand the limits of your knowledge. We stand on the edge of a fractal, in an infinite process of expanding our boundaries. We are slaves to physics and its limitations. Gracefully.",
+      "es": "A brilliant divulgation of a disruptive transformation in our scientific understanding. The analogy I draw from the unpredictability of chaotic systems is that specific moments in our lives can have a profound effect on our future. We are also sensitive to initial conditions. Perhaps that is the shape of freedom: the extreme divergence in results arising from an infinitesimal difference in causes. Understanding may always be tied to uncertainty, in the same way that chaos and order are two sides of the same coin. What are the hidden connections between the butterfly effect and the halting problem? Would the wings ever stop moving? The more you know, the more you understand the limits of your knowledge. We stand on the edge of a fractal, in an infinite process of expanding our boundaries. We are slaves to physics and its limitations. Gracefully."
+    },
+    "image": "/media/books/0140092501.jpg"
+  },
+  {
+    "id": "reading-2026-04-25-el-viaje-intimo-de-la-locura",
+    "date": "2026-04-25",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "El viaje íntimo de la locura — Roberto Iniesta",
+      "es": "El viaje íntimo de la locura — Roberto Iniesta"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "Siempre me han parecido profundamente significativas las letras de Extremoduro, pero aun así no tenía ninguna expectativa con este libro; no sabía qué iba a encontrarme, ni tenía ninguna intención de intentar predecirlo. Lo primero que me sorprendió fue encontrarme con una novela protagonizada por un personaje completamente random, y a partir de ese momento, las sorpresas no dejaron de acumularse. Una historia rocambolesca, excelentemente narrada y con una notable carga filosófica. Además, por si fuera poco, y como su título indica, la novela gira en torno al concepto de locura, un tema que siempre me ha fascinado. Hay ecos de Winston Smith, aunque con un mayor desarrollo de personaje. El mensaje del viaje, al menos para mí, ha sido claro: sociedad alienada, necesidad de retorno. No puedo evitar acordarme de Fito: “ya no sé si el mundo está al revés o soy yo el que está cabeza abajo”.",
+      "es": "Siempre me han parecido profundamente significativas las letras de Extremoduro, pero aun así no tenía ninguna expectativa con este libro; no sabía qué iba a encontrarme, ni tenía ninguna intención de intentar predecirlo. Lo primero que me sorprendió fue encontrarme con una novela protagonizada por un personaje completamente random, y a partir de ese momento, las sorpresas no dejaron de acumularse. Una historia rocambolesca, excelentemente narrada y con una notable carga filosófica. Además, por si fuera poco, y como su título indica, la novela gira en torno al concepto de locura, un tema que siempre me ha fascinado. Hay ecos de Winston Smith, aunque con un mayor desarrollo de personaje. El mensaje del viaje, al menos para mí, ha sido claro: sociedad alienada, necesidad de retorno. No puedo evitar acordarme de Fito: “ya no sé si el mundo está al revés o soy yo el que está cabeza abajo”."
+    },
+    "image": "/media/books/8461330013.jpg"
+  },
+  {
+    "id": "reading-2026-05-02-the-sadeian-woman-and-the-ideology-of-pornography",
+    "date": "2026-05-02",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "The Sadeian Woman: And the Ideology of Pornography — Angela Carter",
+      "es": "The Sadeian Woman: And the Ideology of Pornography — Angela Carter"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "Books construct reality in the same way they are constructed by it. The Sadeian Woman has been a descent into my guilty pleasures, stretched to a grotesque and unsettling extreme. Sometimes one must burn a finger to understand the nature of heat; this essay has been precisely that: an exercise in perspective. A way of seeing myself entangled in a gradated web that may begin in innocence yet dissolves, almost imperceptibly, into something darker. Sexuality, like every human impulse, is at once constructed and discovered. Acceptance becomes, then, the only path toward reconciliation with what repels us, for we cannot escape our nature, only learn to hold its reins. Like other works of social thought—Escape from Freedom, L’ère du vide—this book has seated me in the quiet stillness of a theater box, watching the unfolding drama of society. I am not as singular as I might like to believe; much of what I take to be uniquely mine is but the fleeting expression of a far larger wave, moving through me as it moves through countless others.",
+      "es": "Books construct reality in the same way they are constructed by it. The Sadeian Woman has been a descent into my guilty pleasures, stretched to a grotesque and unsettling extreme. Sometimes one must burn a finger to understand the nature of heat; this essay has been precisely that: an exercise in perspective. A way of seeing myself entangled in a gradated web that may begin in innocence yet dissolves, almost imperceptibly, into something darker. Sexuality, like every human impulse, is at once constructed and discovered. Acceptance becomes, then, the only path toward reconciliation with what repels us, for we cannot escape our nature, only learn to hold its reins. Like other works of social thought—Escape from Freedom, L’ère du vide—this book has seated me in the quiet stillness of a theater box, watching the unfolding drama of society. I am not as singular as I might like to believe; much of what I take to be uniquely mine is but the fleeting expression of a far larger wave, moving through me as it moves through countless others."
+    },
+    "image": "/media/books/0140298614.jpg"
+  },
+  {
+    "id": "reading-2026-05-08-brave-new-words-how-ai-will-revolutionize-education-and-why-",
+    "date": "2026-05-08",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Brave New Words: How AI Will Revolutionize Education (and Why That's a Good Thing) — Salman Khan",
+      "es": "Brave New Words: How AI Will Revolutionize Education (and Why That's a Good Thing) — Salman Khan"
+    },
+    "source": "personal-data goodreads",
+    "rating": 3,
+    "body": {
+      "en": "Great perspective from one of the pioneers of educational technology, but pretty boring. The problem I found with the book is that it tries to convince the reader that AI will revolutionize education, and I was already convinced before starting it. Still, I found valuable insights and quotes from someone who truly understands education from the inside. I would have loved it to be more technical instead of staying at such a high level. The issue might simply be that the book was written for educators rather than AI engineers. In any case, thanks for Khan Academy Salman.",
+      "es": "Great perspective from one of the pioneers of educational technology, but pretty boring. The problem I found with the book is that it tries to convince the reader that AI will revolutionize education, and I was already convinced before starting it. Still, I found valuable insights and quotes from someone who truly understands education from the inside. I would have loved it to be more technical instead of staying at such a high level. The issue might simply be that the book was written for educators rather than AI engineers. In any case, thanks for Khan Academy Salman."
+    }
   },
   {
     "id": "research-2026-06-generation-of-periodic-orbits-in-the-restricted-three-body-p",
@@ -345,7 +2895,51 @@
       "en": "Generation of Periodic Orbits in the Restricted Three-Body Problem with a VAE",
       "es": "Generation of Periodic Orbits in the Restricted Three-Body Problem with a VAE"
     },
-    "source": "professional/identity/history.md"
+    "source": "professional/identity/history.md",
+    "links": [
+      {
+        "kind": "doi",
+        "url": "https://doi.org/10.1007/s10569-026-10299-x"
+      }
+    ]
+  },
+  {
+    "id": "posts-2026-06-12-nexus-2026-representing-northstar",
+    "date": "2026-06-12",
+    "precision": "day",
+    "section": "posts",
+    "title": {
+      "en": "Nexus 2026, for NorthStar",
+      "es": "Nexus 2026, con NorthStar"
+    },
+    "source": "professional/posts/linkedin/2026-06-12-nexus-2026-northstar.md",
+    "links": [
+      {
+        "kind": "linkedin",
+        "url": "https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7471260027941629954"
+      }
+    ],
+    "body": {
+      "en": "Luxembourg's bet on AI, and AI in space operations.",
+      "es": "La apuesta de Luxemburgo por la IA, y la IA en las operaciones espaciales."
+    }
+  },
+  {
+    "id": "reading-2026-06-24-hooked-how-to-build-habit-forming-products",
+    "date": "2026-06-24",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Hooked: How to Build Habit-Forming Products — Nir Eyal",
+      "es": "Hooked: How to Build Habit-Forming Products — Nir Eyal"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "play by the rules, win the game, change the rules",
+      "es": "play by the rules, win the game, change the rules"
+    },
+    "image": "/media/books/1591847788.jpg"
   },
   {
     "id": "talks-2026-07-23-universidad-politecnica-de-madrid-summer-camp",
@@ -356,7 +2950,36 @@
       "en": "Talk “From Prompt to Product”, UPM summer camp",
       "es": "Charla «From Prompt to Product», campus de verano de la UPM"
     },
-    "source": "professional/identity/history.md"
+    "source": "professional/identity/history.md",
+    "links": [
+      {
+        "kind": "youtube",
+        "url": "https://youtu.be/sv6SqNaph1k"
+      },
+      {
+        "kind": "spotify",
+        "url": "https://open.spotify.com/episode/0JPZ9pYu6JXOWhSPgX4FFN"
+      }
+    ],
+    "youtube": "sv6SqNaph1k",
+    "image": "/media/yt/sv6SqNaph1k.jpg"
+  },
+  {
+    "id": "reading-2026-08-17-the-pragmatic-programmer-from-journeyman-to-master",
+    "date": "2026-08-17",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "The Pragmatic Programmer: From Journeyman to Master — Andy Hunt",
+      "es": "The Pragmatic Programmer: From Journeyman to Master — Andy Hunt"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "still worth advice in the era of ai",
+      "es": "still worth advice in the era of ai"
+    },
+    "image": "/media/books/020161622X.jpg"
   },
   {
     "id": "work-2026-09-consultant-zeitgeist-labs",
@@ -369,6 +2992,170 @@
     },
     "source": "professional/identity/history.md",
     "ongoing": true
+  },
+  {
+    "id": "videos-2026-09-18-the-bottleneck-isn-t-code-anymore",
+    "date": "2026-09-18",
+    "precision": "day",
+    "section": "videos",
+    "title": {
+      "en": "The bottleneck isn't code anymore",
+      "es": "The bottleneck isn't code anymore"
+    },
+    "youtube": "q27V1laJnsU",
+    "links": [
+      {
+        "kind": "youtube",
+        "url": "https://youtu.be/q27V1laJnsU"
+      }
+    ],
+    "source": "youtube:UCBecY2APfPVdvgX3g3Ul-nQ",
+    "image": "/media/yt/q27V1laJnsU.jpg"
+  },
+  {
+    "id": "videos-2026-09-19-i-never-learned-programming",
+    "date": "2026-09-19",
+    "precision": "day",
+    "section": "videos",
+    "title": {
+      "en": "I never learned programming 🤯",
+      "es": "I never learned programming 🤯"
+    },
+    "youtube": "XJ5Vc_e2o4M",
+    "links": [
+      {
+        "kind": "youtube",
+        "url": "https://youtu.be/XJ5Vc_e2o4M"
+      }
+    ],
+    "source": "youtube:UCBecY2APfPVdvgX3g3Ul-nQ",
+    "image": "/media/yt/XJ5Vc_e2o4M.jpg"
+  },
+  {
+    "id": "videos-2026-09-20-the-easy-bugs-fix-themselves",
+    "date": "2026-09-20",
+    "precision": "day",
+    "section": "videos",
+    "title": {
+      "en": "The easy bugs fix themselves",
+      "es": "The easy bugs fix themselves"
+    },
+    "youtube": "-fhz44aaELE",
+    "links": [
+      {
+        "kind": "youtube",
+        "url": "https://youtu.be/-fhz44aaELE"
+      }
+    ],
+    "source": "youtube:UCBecY2APfPVdvgX3g3Ul-nQ",
+    "image": "/media/yt/-fhz44aaELE.jpg"
+  },
+  {
+    "id": "videos-2026-09-21-say-yes-before-you-know-how",
+    "date": "2026-09-21",
+    "precision": "day",
+    "section": "videos",
+    "title": {
+      "en": "Say yes before you know how",
+      "es": "Say yes before you know how"
+    },
+    "youtube": "JQcvtnLEDgc",
+    "links": [
+      {
+        "kind": "youtube",
+        "url": "https://youtu.be/JQcvtnLEDgc"
+      }
+    ],
+    "source": "youtube:UCBecY2APfPVdvgX3g3Ul-nQ",
+    "image": "/media/yt/JQcvtnLEDgc.jpg"
+  },
+  {
+    "id": "videos-2026-09-22-stop-naming-your-variables",
+    "date": "2026-09-22",
+    "precision": "day",
+    "section": "videos",
+    "title": {
+      "en": "Stop naming your variables",
+      "es": "Stop naming your variables"
+    },
+    "youtube": "ORp0Esqd6ZA",
+    "links": [
+      {
+        "kind": "youtube",
+        "url": "https://youtu.be/ORp0Esqd6ZA"
+      }
+    ],
+    "source": "youtube:UCBecY2APfPVdvgX3g3Ul-nQ",
+    "image": "/media/yt/ORp0Esqd6ZA.jpg"
+  },
+  {
+    "id": "videos-2026-09-23-i-found-my-dream-job",
+    "date": "2026-09-23",
+    "precision": "day",
+    "section": "videos",
+    "title": {
+      "en": "I found my dream job",
+      "es": "I found my dream job"
+    },
+    "youtube": "bEzoBVhIbW0",
+    "links": [
+      {
+        "kind": "youtube",
+        "url": "https://youtu.be/bEzoBVhIbW0"
+      }
+    ],
+    "source": "youtube:UCBecY2APfPVdvgX3g3Ul-nQ",
+    "image": "/media/yt/bEzoBVhIbW0.jpg"
+  },
+  {
+    "id": "reading-2026-09-25-the-cold-start-problem-how-to-start-and-scale-network-effect",
+    "date": "2026-09-25",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "The Cold Start Problem: How to Start and Scale Network Effects ― A Venture Capitalist on Building Startups — Andrew Chen",
+      "es": "The Cold Start Problem: How to Start and Scale Network Effects ― A Venture Capitalist on Building Startups — Andrew Chen"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "Jaime couldn't have found a better book for our start-up. We always had an intuition about the importance of network dynamics in social products, but it was eye-opening to read a full dissertation on the subject, backed by diverse and valuable examples. It also strengthened my conviction that in the era of vibe coding, where anyone with enthusiasm can build their own product (as we're seeing in our industry), only products that offer value beyond the software itself will be able to stay undefeated. And I believe there's no better barrier to entry than a consolidated network. Conecta tu pasión por el mus. Órdago.",
+      "es": "Jaime couldn't have found a better book for our start-up. We always had an intuition about the importance of network dynamics in social products, but it was eye-opening to read a full dissertation on the subject, backed by diverse and valuable examples. It also strengthened my conviction that in the era of vibe coding, where anyone with enthusiasm can build their own product (as we're seeing in our industry), only products that offer value beyond the software itself will be able to stay undefeated. And I believe there's no better barrier to entry than a consolidated network. Conecta tu pasión por el mus. Órdago."
+    },
+    "image": "/media/books/0062969749.jpg"
+  },
+  {
+    "id": "reading-2026-10-03-marcelino-decires-de-un-hombre",
+    "date": "2026-10-03",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "Marcelino: Decires de un hombre — Bibiana Collado Cabrera",
+      "es": "Marcelino: Decires de un hombre — Bibiana Collado Cabrera"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "El sonido del silencio, la crudeza de las expectativas rotas, y el peso de la vejez que me acecha. \"La voz contiene todas nuestras edades dentro.\"",
+      "es": "El sonido del silencio, la crudeza de las expectativas rotas, y el peso de la vejez que me acecha. \"La voz contiene todas nuestras edades dentro.\""
+    }
+  },
+  {
+    "id": "reading-2026-10-16-a-brief-history-of-time",
+    "date": "2026-10-16",
+    "precision": "day",
+    "section": "reading",
+    "title": {
+      "en": "A Brief History of Time — Stephen W. Hawking",
+      "es": "A Brief History of Time — Stephen W. Hawking"
+    },
+    "source": "personal-data goodreads",
+    "rating": 5,
+    "body": {
+      "en": "What excites me most about reading science books is witnessing the evolution of our understanding of the universe through the snapshot each book offers of its time. A Brief History of Time is, as its title suggests, a history. It is not an exhaustive pedagogical guide, but rather a narrative of the universe, of our gradual understanding of it, and of the author himself as a human being embedded in the very history he seeks to explain. There is something deeply fascinating about reading an expert write about black holes, spacetime, particles, and the fundamental nature of reality. It makes you feel part of something greater than yourself. It reminds you of how far humanity can go when we work together, and of the extraordinary power of science to transform our understanding of the world. “The whole history of science has been the gradual realization that events do not happen in an arbitrary manner, but that they reflect a certain underlying order, which may or may not be divinely inspired.”",
+      "es": "What excites me most about reading science books is witnessing the evolution of our understanding of the universe through the snapshot each book offers of its time. A Brief History of Time is, as its title suggests, a history. It is not an exhaustive pedagogical guide, but rather a narrative of the universe, of our gradual understanding of it, and of the author himself as a human being embedded in the very history he seeks to explain. There is something deeply fascinating about reading an expert write about black holes, spacetime, particles, and the fundamental nature of reality. It makes you feel part of something greater than yourself. It reminds you of how far humanity can go when we work together, and of the extraordinary power of science to transform our understanding of the world. “The whole history of science has been the gradual realization that events do not happen in an arbitrary manner, but that they reflect a certain underlying order, which may or may not be divinely inspired.”"
+    },
+    "image": "/media/books/0553380168.jpg"
   },
   {
     "id": "art-2026-12-12-recorded-a-song-with-adri",
