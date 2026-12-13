@@ -130,4 +130,4 @@ section's sources are.
 - `[unknown: the year his parents separated]`
 - `[unknown: hosting; Cloudflare Pages is the pick, since alvaro.md's DNS moves there anyway]`
 - `[unknown: which designer or studio, and which scanning studio]`
-- The address is varovita.art, ordered at Netim on 2026-12-14 (it replaced varovita.md, never bought); `[unknown: whois shows it registered]`.
+- The address is varovita.art, registered at Netim on 2026-12-14, with Netim's default nameservers (it replaced varovita.md, never bought).
