@@ -1,0 +1,95 @@
+---
+// Prototype 3 · Life panel: the reading column on the right; on the left a panel that stays
+// put and tells where you are: the year, his age, what he was doing then, and later the figure.
+import LabNav from '../../components/LabNav.astro';
+import LabBase from '../../components/LabBase.astro';
+import { labItems, lanesIn, NOW_YEAR } from '../../lib/lab';
+const items = labItems();
+const data = { items, lanes: lanesIn(items), now: NOW_YEAR };
+---
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex" /><title>3 · Life panel · Timeline designs</title></head>
+<body>
+  <LabBase />
+  <header class="lab-head" style="--w: 1180px"><span class="eyebrow">Work & research</span><h1>Álvaro Francisco Gil</h1><nav class="chips" id="chips"></nav></header>
+  <div class="layout">
+    <aside class="panel">
+      <div class="when"><b id="year">2026</b><span id="age">age 26</span></div>
+      <div class="figure" aria-hidden="true"><svg viewBox="0 0 100 220"><circle cx="50" cy="26" r="17"/><path d="M50 46c-22 0-30 14-30 34v52h12v78h14v-70h8v70h14v-78h12V80c0-20-8-34-30-34z"/></svg><small>the figure, aged <span id="fig">26</span></small></div>
+      <h4>Doing then</h4><ul id="doing"></ul>
+    </aside>
+    <main id="feed"></main>
+  </div>
+  <LabNav current="panel" />
+  <script type="application/json" id="data" set:html={JSON.stringify(data)} />
+  <script>
+    import { chips, media, playOnClick, vtName, link } from '../../lib/lab-client';
+    const { items, lanes, now } = JSON.parse(document.getElementById('data')!.textContent!);
+    const color: Record<string, string> = Object.fromEntries(lanes.map((l: any) => [l.key, l.color]));
+    const name: Record<string, string> = Object.fromEntries(lanes.map((l: any) => [l.key, l.en]));
+    const feed = document.getElementById('feed')!;
+    const show = chips(document.getElementById('chips')!, lanes, render);
+    const spans = items.filter((i: any) => i.end);
+    const months = (a: number, b: number) => Math.max(1, Math.round((b - a) * 12));
+    const human = (m: number) => m < 12 ? `${m} mo` : `${(m / 12).toFixed(m % 12 ? 1 : 0)} yr`;
+    function render() {
+      const list = items.filter((i: any) => show(i.lane)).sort((a: any, b: any) => b.start - a.start);
+      let html = '', yr = 0, today = false;
+      for (const i of list) {
+        if (!today && i.start <= now) { html += `<div class="today"><span>Today</span></div>`; today = true; }
+        const y = Math.floor(i.start); if (y !== yr) { yr = y; html += `<h2 class="yr">${y}</h2>`; }
+        const l = link(i);
+        html += `<article class="card ${i.end ? 'chapter' : ''}" data-t="${i.start}" style="--c:${color[i.lane]};view-transition-name:${vtName(i.id)}">
+          <div><small><em class="tag">${name[i.lane]}</em>${i.date}${i.end ? ` · ${human(months(i.start, i.end))}` : ''}</small>
+          <h3>${l ? `<a href="${l}" target="_blank" rel="noopener">${i.title}</a>` : i.title}</h3>${i.body ? `<p>${i.body}</p>` : ''}</div>${media(i)}</article>`;
+      }
+      feed.innerHTML = html; sync();
+    }
+    // The panel reads the card in the middle of the screen and shows that moment.
+    let last = '';
+    function sync() {
+      const cards = [...feed.querySelectorAll<HTMLElement>('.card')]; const mid = innerHeight * 0.45;
+      const c = cards.find((c) => c.getBoundingClientRect().bottom > mid) ?? cards[cards.length - 1]; if (!c) return;
+      const t = Number(c.dataset.t), y = Math.floor(t), key = c.dataset.t!;
+      if (key === last) return; last = key;
+      document.getElementById('year')!.textContent = String(y);
+      document.getElementById('age')!.textContent = `age ${y - 2000}`;
+      document.getElementById('fig')!.textContent = String(y - 2000);
+      const doing = spans.filter((s: any) => s.start <= t + 0.01 && s.end >= t).sort((a: any, b: any) => a.start - b.start);
+      document.getElementById('doing')!.innerHTML = doing.length ? doing.map((s: any) => {
+        const done = Math.min(1, (t - s.start) / (s.end - s.start));
+        return `<li style="--c:${color[s.lane]}"><span>${s.title.split(',')[0]}</span><i><b style="width:${Math.max(4, done * 100)}%"></b></i>
+          <small>${s.ongoing ? `month ${months(s.start, t)}, still going` : `month ${months(s.start, t)} of ${months(s.start, s.end)}`}</small></li>`; }).join('')
+        : '<li class="none">Nothing running. Between things.</li>';
+    }
+    addEventListener('scroll', sync, { passive: true }); playOnClick(); render();
+  </script>
+  <style is:global>
+    .layout { display: grid; grid-template-columns: 340px 1fr; gap: 56px; max-width: 1180px; margin: 0 auto; padding: 0 24px 140px; }
+    .panel { position: sticky; top: 64px; align-self: start; height: calc(100vh - 90px); display: flex; flex-direction: column; }
+    .when b { display: block; font: 500 96px/0.9 ui-serif, Georgia, serif; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+    .when span { color: #77756f; font-size: 14px; }
+    .figure { flex: 1; min-height: 120px; max-height: 300px; margin: 18px 0; border: 1px dashed #2b2c31; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+    .figure svg { height: 70%; fill: #1d1e22; } .figure small { color: #55545a; font-size: 12px; }
+    .panel h4 { margin: 0 0 8px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #77756f; font-weight: 600; }
+    #doing { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    #doing li { display: grid; gap: 4px; font-size: 14px; } #doing li.none { color: #55545a; }
+    #doing i { display: block; height: 3px; border-radius: 2px; background: #1d1e22; overflow: hidden; } #doing b { display: block; height: 100%; background: var(--c); transition: width .3s; }
+    #doing small { color: #77756f; font-size: 12px; }
+    .yr { margin: 44px 0 6px; font: 500 30px/1 ui-serif, Georgia, serif; letter-spacing: -.03em; color: #55545a; }
+    .today { margin: 30px 0 0; border-top: 1px dashed #3a3b40; } .today span { position: relative; top: -10px; padding-right: 10px; background: #0f1012; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #a8a6a0; }
+    .card { display: grid; grid-template-columns: 1fr 240px; gap: 18px; padding: 16px 0 18px; border-bottom: 1px solid #1c1d21; animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    .card:not(:has(.yt, .pic)) { grid-template-columns: 1fr; }
+    @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+    .card small { color: #77756f; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    .card h3 { margin: 2px 0 4px; font: 500 18px/1.3 ui-serif, Georgia, serif; } .card.chapter h3 { font-size: 23px; }
+    .card.chapter { border-left: 3px solid var(--c); padding-left: 16px; }
+    .card h3 a { color: inherit; text-decoration: none; } .card h3 a:hover { color: var(--c); }
+    .card p { margin: 0; color: #a8a6a0; font-size: 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .card:has(iframe) { grid-template-columns: 1fr; }
+    @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } .panel { position: sticky; top: 50px; height: auto; z-index: 5; background: #0f1012; flex-direction: row; align-items: baseline; gap: 16px; padding: 6px 0; }
+      .figure, .panel h4, #doing { display: none; } .when b { display: inline; font-size: 36px; } .card { grid-template-columns: 1fr; } }
+  </style>
+</body>
+</html>

@@ -1,5 +1,5 @@
 ---
-// Prototype D · Spine 2.0: the current scrolling timeline, grown up. Cards in the middle,
+// Prototype 1 · Spine: the current scrolling timeline, grown up. Cards in the middle,
 // roles and projects as rails beside them (like a git graph), a scrubber on the right
 // that shows where the busy years are.
 import LabNav from '../../components/LabNav.astro';
@@ -11,7 +11,7 @@ const data = { items, lanes: lanesIn(items), now: NOW_YEAR };
 <html lang="en">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex" />
-  <title>D · Spine 2.0 · Timeline designs</title>
+  <title>1 · Spine · Timeline designs</title>
 </head>
 <body>
   <header>
@@ -26,12 +26,11 @@ const data = { items, lanes: lanesIn(items), now: NOW_YEAR };
     const { items, lanes, now } = JSON.parse(document.getElementById('data')!.textContent!);
     const color: Record<string, string> = Object.fromEntries(lanes.map((l: any) => [l.key, l.color]));
     const laneName: Record<string, string> = Object.fromEntries(lanes.map((l: any) => [l.key, l.en]));
-    // Filters pick: click a kind to see only it, click more to add them, click again to drop it.
-    // Nothing picked shows everything.
+    // Filters pick one: click a kind and only it shows; All shows everything (Álvaro, 2026-12-13).
     const sel = new Set<string>(); const on = { has: (k: string) => !sel.size || sel.has(k) };
     const sync = () => document.querySelectorAll<HTMLElement>('#chips .chip').forEach((c) =>
       c.classList.toggle('on', c.dataset.k ? on.has(c.dataset.k) : !sel.size));
-    const pick = (k: string) => { sel.has(k) ? sel.delete(k) : sel.add(k); sync(); };
+    const pick = (k: string) => { sel.clear(); sel.add(k); sync(); };
     queueMicrotask(() => { const a = document.createElement('button'); a.className = 'chip all on'; a.textContent = 'All';
       a.onclick = () => { sel.clear(); sync(); render(); }; document.getElementById('chips')!.prepend(a); });
     const feed = document.getElementById('feed')!, rails = document.getElementById('rails') as unknown as SVGSVGElement;

@@ -1,0 +1,63 @@
+---
+// Prototype 4 · Changelog: everything as one dense list, a line each, the year pinned on the
+// left. Open a line to see its text, video or picture. Made for scanning a lot at once.
+import LabNav from '../../components/LabNav.astro';
+import LabBase from '../../components/LabBase.astro';
+import { labItems, lanesIn, NOW_YEAR } from '../../lib/lab';
+const items = labItems();
+const data = { items, lanes: lanesIn(items), now: NOW_YEAR };
+---
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex" /><title>4 · Changelog · Timeline designs</title></head>
+<body>
+  <LabBase />
+  <header class="lab-head" style="--w: 920px"><span class="eyebrow">Work & research</span><h1>Álvaro Francisco Gil</h1><nav class="chips" id="chips"></nav></header>
+  <main id="feed"></main>
+  <LabNav current="list" />
+  <script type="application/json" id="data" set:html={JSON.stringify(data)} />
+  <script>
+    import { chips, media, playOnClick, vtName, link } from '../../lib/lab-client';
+    const { items, lanes, now } = JSON.parse(document.getElementById('data')!.textContent!);
+    const color: Record<string, string> = Object.fromEntries(lanes.map((l: any) => [l.key, l.color]));
+    const name: Record<string, string> = Object.fromEntries(lanes.map((l: any) => [l.key, l.en]));
+    const feed = document.getElementById('feed')!;
+    const show = chips(document.getElementById('chips')!, lanes, render);
+    const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    function render() {
+      const list = items.filter((i: any) => show(i.lane)).sort((a: any, b: any) => b.start - a.start);
+      const years = new Map<number, any[]>(); for (const i of list) { const y = Math.floor(i.start); years.set(y, [...(years.get(y) ?? []), i]); }
+      feed.innerHTML = [...years].map(([y, rows]) => `<section class="year"><h2><b>${y}</b><small>age ${y - 2000}<br>${rows.length} ${rows.length === 1 ? 'thing' : 'things'}</small></h2><ol>${rows.map((i) => {
+        const m = i.date.match(/[A-Z][a-z]{2}/)?.[0] ?? '', l = link(i), dur = i.end ? Math.min(1, (i.end - i.start) / 6) : 0;
+        const future = i.start > now ? ' future' : '';
+        return `<li class="row${future}" style="--c:${color[i.lane]};view-transition-name:${vtName(i.id)}"><details><summary>
+          <span class="mo">${m}</span><span class="dot"></span><span class="kind">${name[i.lane]}</span><span class="title">${i.title}</span>
+          ${i.end ? `<span class="dur" title="${i.date}"><b style="width:${Math.max(6, dur * 100)}%"></b></span>` : i.youtube ? '<span class="has">▶</span>' : i.image ? '<span class="has">◩</span>' : '<span></span>'}
+          </summary><div class="more"><small>${i.date}</small>${i.body ? `<p>${i.body}</p>` : ''}${media(i)}${l ? `<a href="${l}" target="_blank" rel="noopener">${new URL(l).host.replace('www.', '')} ↗</a>` : ''}</div></details></li>`; }).join('')}</ol></section>`).join('');
+    }
+    playOnClick(); render();
+  </script>
+  <style is:global>
+    main { max-width: 920px; margin: 0 auto; padding: 10px 24px 140px; }
+    .year { display: grid; grid-template-columns: 130px 1fr; border-top: 1px solid #1f2024; padding-top: 6px; margin-top: 26px; }
+    .year h2 { position: sticky; top: 56px; align-self: start; margin: 8px 0; font-weight: 400; }
+    .year h2 b { display: block; font: 500 34px/1 ui-serif, Georgia, serif; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+    .year h2 small { color: #55545a; font-size: 12px; line-height: 1.5; }
+    ol { list-style: none; margin: 0; padding: 0; }
+    .row summary { display: grid; grid-template-columns: 34px 14px 92px 1fr 70px; align-items: center; gap: 8px; padding: 9px 10px; margin: 0 -10px; border-radius: 8px; cursor: pointer; list-style: none; }
+    .row summary::-webkit-details-marker { display: none; }
+    .row summary:hover, .row details[open] summary { background: #16171a; }
+    .row.future { opacity: .55; }
+    .mo { color: #55545a; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    .row .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+    .kind { color: var(--c); font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+    .title { font: 500 16px/1.35 ui-serif, Georgia, serif; }
+    .dur { height: 4px; border-radius: 2px; background: #1d1e22; overflow: hidden; } .dur b { display: block; height: 100%; background: var(--c); }
+    .has { color: #55545a; font-size: 11px; text-align: right; }
+    .more { display: grid; gap: 10px; max-width: 560px; margin: 4px 0 14px 160px; animation: open .25s ease-out; }
+    @keyframes open { from { opacity: 0; transform: translateY(-4px); } }
+    .more small { color: #77756f; } .more p { margin: 0; color: #a8a6a0; font-size: 14px; } .more a { color: #ecebe7; font-size: 13px; }
+    @media (max-width: 700px) { .year { grid-template-columns: 1fr; } .year h2 { position: static; } .row summary { grid-template-columns: 34px 12px 1fr; } .kind, .dur, .has { display: none; } .more { margin-left: 54px; } }
+  </style>
+</body>
+</html>

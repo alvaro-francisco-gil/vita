@@ -1,0 +1,21 @@
+---
+// The dark look the spine prototypes share: page, header, chips, cards' media.
+---
+<style is:global>
+  body { margin: 0; background: #0f1012; color: #ecebe7; font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  .lab-head { max-width: var(--w, 760px); margin: 0 auto; padding: 56px 24px 10px; }
+  .eyebrow { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #77756f; }
+  .lab-head h1 { margin: 6px 0 22px; font: 500 44px/1 ui-serif, Georgia, serif; letter-spacing: -.03em; }
+  .chips { position: sticky; top: 0; z-index: 6; display: flex; gap: 6px; flex-wrap: wrap; padding: 10px 0; }
+  .chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; border: 1px solid #26272b; background: rgba(15,16,18,.85); backdrop-filter: blur(10px); color: #77756f; font: inherit; font-size: 12.5px; cursor: pointer; transition: .15s; }
+  .chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); opacity: .5; }
+  .chip:hover { color: #ecebe7; } .chip.on { color: #0f1012; background: #ecebe7; border-color: #ecebe7; } .chip.on i { opacity: 1; }
+  .chip.all { font-weight: 600; }
+  .tag { font-style: normal; font-weight: 600; color: var(--c); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; margin-right: 8px; }
+  .yt { position: relative; display: block; width: 100%; aspect-ratio: 16/9; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: #000; cursor: pointer; }
+  .yt img { width: 100%; height: 100%; object-fit: cover; display: block; } .yt iframe { width: 100%; height: 100%; border: 0; }
+  .yt span { position: absolute; inset: 0; margin: auto; width: 52px; height: 36px; border-radius: 10px; background: rgba(0,0,0,.7); }
+  .yt span::after { content: ''; position: absolute; left: 21px; top: 10px; border: solid transparent; border-width: 8px 0 8px 13px; border-left-color: #fff; }
+  .pic { width: 100%; aspect-ratio: 1200/630; object-fit: cover; border-radius: 10px; display: block; }
+  ::view-transition-group(*) { animation-duration: .35s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+</style>
