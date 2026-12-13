@@ -1,0 +1,77 @@
+import projectsData from '../../data/projects.json';
+import { entries, type Entry, type Lang } from './timeline';
+
+export type Project = (typeof projectsData)[number] & { from?: string; to?: string; ongoing?: boolean; uncertain?: boolean };
+export const projects = projectsData as Project[];
+
+export type DoorKey = 'work' | 'art' | 'life' | 'projects' | 'timeline';
+
+/** The doors of the site. A door shows the projects tagged with any of `projectDoors`, then its sections. */
+export const DOORS: Record<DoorKey, { title: Record<Lang, string>; blurb: Record<Lang, string>; sections: string[]; projectDoors: string[] }> = {
+  work: {
+    title: { en: 'Work & research', es: 'Trabajo e investigación' },
+    blurb: { en: 'Research, talks, ventures and studies, signed Álvaro Francisco Gil.', es: 'Investigación, charlas, proyectos y estudios, firmados Álvaro Francisco Gil.' },
+    sections: ['research', 'talks', 'work', 'study'],
+    projectDoors: ['work', 'research'],
+  },
+  art: {
+    title: { en: 'Art', es: 'Arte' },
+    blurb: { en: 'Songs, texts, books, podcasts and channels, signed Varo Vita.', es: 'Canciones, textos, libros, pódcasts y canales, firmados Varo Vita.' },
+    sections: ['art'],
+    projectDoors: ['art'],
+  },
+  life: {
+    title: { en: 'Life', es: 'Vida' },
+    blurb: { en: 'The moments of a life. Later: tattoos, and the days themselves.', es: 'Los momentos de una vida. Más adelante: los tatuajes, y los días mismos.' },
+    sections: ['life'],
+    projectDoors: ['life'],
+  },
+  projects: {
+    title: { en: 'Projects', es: 'Proyectos' },
+    blurb: { en: 'Everything started, big or small, wherever it sits between art, work and research.', es: 'Todo lo empezado, grande o pequeño, esté donde esté entre el arte, el trabajo y la investigación.' },
+    sections: [],
+    projectDoors: ['work', 'research', 'art', 'life'],
+  },
+  timeline: {
+    title: { en: 'Timeline', es: 'Línea de tiempo' },
+    blurb: { en: 'Everything, mixed, on one line.', es: 'Todo, mezclado, en una sola línea.' },
+    sections: [],
+    projectDoors: [],
+  },
+};
+
+export const SECTION_TITLES: Record<string, Record<Lang, string>> = {
+  research: { en: 'Research', es: 'Investigación' },
+  talks: { en: 'Talks', es: 'Charlas' },
+  work: { en: 'Roles', es: 'Puestos' },
+  study: { en: 'Studies', es: 'Estudios' },
+  art: { en: 'Moments', es: 'Momentos' },
+  life: { en: 'Moments', es: 'Momentos' },
+};
+
+export const UI: Record<string, Record<Lang, string>> = {
+  projects: { en: 'Projects', es: 'Proyectos' },
+  now: { en: 'now', es: 'hoy' },
+  approx: { en: 'approx.', es: 'aprox.' },
+  upcoming: { en: 'upcoming', es: 'próximo' },
+  undated: { en: 'date to come', es: 'fecha por llegar' },
+  agents: { en: 'For agents', es: 'Para agentes' },
+  intro: {
+    en: 'Álvaro Francisco Gil, who makes art as Varo Vita. A life, dated, open to anyone who wants to walk through it, people and agents alike.',
+    es: 'Álvaro Francisco Gil, que firma su arte como Varo Vita. Una vida, fechada, abierta a quien quiera recorrerla, personas y agentes.',
+  },
+};
+
+export function href(lang: Lang, door?: DoorKey | ''): string {
+  const base = lang === 'es' ? '/es' : '';
+  return door ? `${base}/${door}/` : `${base}/`;
+}
+
+export function entriesFor(section: string): Entry[] {
+  return entries.filter((e) => e.section === section).slice().reverse();
+}
+
+export function projectsFor(door: DoorKey): Project[] {
+  const wanted = DOORS[door].projectDoors;
+  return projects.filter((p) => p.doors.some((d) => wanted.includes(d)));
+}

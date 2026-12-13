@@ -1,0 +1,61 @@
+---
+import type { Lang } from '../lib/timeline';
+import { DOORS, UI, href, type DoorKey } from '../lib/site';
+interface Props { lang: Lang; door?: DoorKey; title: string; description: string }
+const { lang, door, title, description } = Astro.props;
+const other: Lang = lang === 'en' ? 'es' : 'en';
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="alternate" hreflang="en" href={href('en', door)} />
+    <link rel="alternate" hreflang="es" href={href('es', door)} />
+    <link rel="alternate" type="application/json" href="/timeline.json" title="Timeline (JSON)" />
+  </head>
+  <body>
+    <header class="bar">
+      <a class="name" href={href(lang)}>Varo Vita</a>
+      <nav class="doors">
+        {(Object.keys(DOORS) as DoorKey[]).map((k) => (
+          <a href={href(lang, k)} aria-current={k === door ? 'page' : undefined}>{DOORS[k].title[lang]}</a>
+        ))}
+      </nav>
+      <nav class="meta">
+        <a href={href(other, door)} hreflang={other}>{other.toUpperCase()}</a>
+        <a href="/llms.txt">{UI.agents[lang]}</a>
+      </nav>
+    </header>
+    <main><slot /></main>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --paper: #f6f3ee; --ink: #1d1b19; --mute: #8a847b; --rule: #d9d3c9; --card: #fffdf9;
+    --life: #b5523b; --study: #3b6fb5; --work: #4a7d55; --research: #7a4fa3; --talks: #b08a2e; --art: #c0457d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #151412; --ink: #ece7df; --mute: #8f897f; --rule: #2e2b27; --card: #1c1a18; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--rule); }
+  .bar { max-width: 960px; margin: 0 auto; padding: 20px; display: flex; gap: 24px; align-items: baseline; flex-wrap: wrap; }
+  .name { font: 400 22px/1 Georgia, serif; text-decoration: none; }
+  .doors { display: flex; gap: 18px; flex-wrap: wrap; flex: 1; }
+  .doors a, .meta a { text-decoration: none; color: var(--mute); font-size: 15px; }
+  .doors a[aria-current='page'] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--ink); }
+  .meta { display: flex; gap: 14px; }
+  main { max-width: 960px; margin: 0 auto; padding: 24px 20px 96px; }
+  h1 { font: 400 48px/1.05 Georgia, "Iowan Old Style", serif; margin: 24px 0 12px; letter-spacing: -0.01em; }
+  h2 { font: 400 26px/1.2 Georgia, serif; margin: 48px 0 16px; padding-top: 16px; border-top: 1px solid var(--rule); }
+  .lede { color: var(--mute); max-width: 60ch; margin: 0; font-size: 18px; }
+  .s-life { --c: var(--life); } .s-study { --c: var(--study); } .s-work { --c: var(--work); }
+  .s-research { --c: var(--research); } .s-talks { --c: var(--talks); } .s-art { --c: var(--art); }
+  @media (max-width: 560px) { h1 { font-size: 36px; } .bar { gap: 12px; } }
+</style>

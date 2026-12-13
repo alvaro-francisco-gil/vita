@@ -1,4 +1,5 @@
 import { entries, formatDate } from '../lib/timeline';
+import { projects } from '../lib/site';
 
 export function GET() {
   const lines = entries.map(
@@ -9,7 +10,14 @@ export function GET() {
 > The life of Álvaro Francisco Gil (Varo Vita), born 2000, as one dated timeline. Research is
 > signed Álvaro Francisco Gil; songs, texts and books are signed Varo Vita. Same person.
 
-The full record as JSON, with sections, date precision and Spanish titles: /timeline.json
+The full record as JSON, with sections, date precision, projects and Spanish titles: /timeline.json
+
+Pages: /work/ (research, talks, roles, studies; alvaro.md lands here), /art/, /life/,
+/projects/, /timeline/. Spanish under /es/.
+
+## Projects
+
+${projects.map((p) => `- ${p.name} (${p.doors.join(', ')}${p.from ? `, from ${p.from}` : ''}${p.ongoing ? ', ongoing' : ''}): ${p.what.en}`).join('\n')}
 
 ## Timeline
 

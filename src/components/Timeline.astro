@@ -4,22 +4,14 @@ import { entries, byYear, formatDate, SECTIONS, BIRTH_YEAR, type Lang } from '..
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = {
-  en: { all: 'All', age: 'age', upcoming: 'upcoming', now: 'now', approx: 'approx.', other: 'Español', otherHref: '/es/', intro: 'A life, dated. Everything Álvaro Francisco Gil — Varo Vita — has lived and made, on one line, for people and for agents.', agents: 'For agents' },
-  es: { all: 'Todo', age: 'edad', upcoming: 'próximo', now: 'hoy', approx: 'aprox.', other: 'English', otherHref: '/', intro: 'Una vida, fechada. Todo lo que Álvaro Francisco Gil — Varo Vita — ha vivido y hecho, en una sola línea, para personas y para agentes.', agents: 'Para agentes' },
+  en: { all: 'All', age: 'age', upcoming: 'upcoming', now: 'now', approx: 'approx.', other: 'Español', otherHref: '/es/', intro: 'Everything, mixed, on one line: what was lived and what was made.', agents: 'For agents' },
+  es: { all: 'Todo', age: 'edad', upcoming: 'próximo', now: 'hoy', approx: 'aprox.', other: 'English', otherHref: '/', intro: 'Todo, mezclado, en una sola línea: lo vivido y lo hecho.', agents: 'Para agentes' },
 }[lang];
 const today = new Date().toISOString().slice(0, 10);
 const years = byYear(entries);
 ---
-<header class="top">
-  <div>
-    <h1>Varo Vita</h1>
-    <p class="intro">{t.intro}</p>
-  </div>
-  <nav class="meta">
-    <a href={t.otherHref} hreflang={lang === 'en' ? 'es' : 'en'}>{t.other}</a>
-    <a href="/llms.txt">{t.agents}</a>
-  </nav>
-</header>
+<h1>{lang === 'en' ? 'Timeline' : 'Línea de tiempo'}</h1>
+<p class="lede">{t.intro}</p>
 
 <div class="filters" role="group">
   <button class="chip on" data-filter="all">{t.all}</button>
@@ -70,3 +62,26 @@ const years = byYear(entries);
     }),
   );
 </script>
+
+<style is:global>
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 40px 0 28px; }
+  .chip { font: inherit; font-size: 14px; border: 1px solid var(--rule); background: none; color: var(--ink);
+    padding: 4px 12px; border-radius: 999px; cursor: pointer; }
+  .chip.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .years, .items { list-style: none; margin: 0; padding: 0; }
+  .year { display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid var(--rule); }
+  .year-head { display: flex; flex-direction: column; }
+  .num { font: 400 28px/1 Georgia, serif; }
+  .age { color: var(--mute); font-size: 13px; margin-top: 4px; }
+  .item { display: grid; grid-template-columns: 12px 1fr auto; column-gap: 10px; padding: 6px 0; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 8px; background: var(--c); grid-row: span 2; }
+  .when { color: var(--mute); font-size: 13px; }
+  .when em { font-style: normal; }
+  .soon { color: var(--talks); }
+  .what { grid-column: 2; }
+  .tag { grid-column: 3; grid-row: 1 / span 2; font-size: 12px; color: var(--c); align-self: center; }
+  @media (max-width: 560px) {
+    .year { grid-template-columns: 1fr; gap: 8px; } .year-head { flex-direction: row; gap: 10px; align-items: baseline; }
+    .tag { display: none; }
+  }
+</style>

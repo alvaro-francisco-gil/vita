@@ -106,5 +106,25 @@
   "life-2014-his-parents-separate": {
     "en": "His parents separate; he is 14",
     "es": "Sus padres se separan; tiene 14 años"
+  },
+  "project-ordago": {
+    "en": "A community app for mus players: finding games, tournaments, pairings",
+    "es": "Una app para la comunidad del mus: encontrar partidas, torneos, emparejamientos"
+  },
+  "project-cultuvilla": {
+    "en": "A platform for cultural events in depopulating Spanish villages, piloted in Matabuena",
+    "es": "Una plataforma de eventos culturales para los pueblos de la España vaciada, con piloto en Matabuena"
+  },
+  "project-reflexiones-entre-lineas": {
+    "en": "A podcast",
+    "es": "Un pódcast"
+  },
+  "project-powervaro": {
+    "en": "His YouTube channel",
+    "es": "Su canal de YouTube"
+  },
+  "project-sobremesa": {
+    "en": "His bilingual online literary magazine",
+    "es": "Su revista literaria bilingüe en línea"
   }
 }

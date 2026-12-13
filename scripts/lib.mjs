@@ -29,15 +29,15 @@ export function slug(text) {
     .slice(0, 60);
 }
 
-/** The rows of the first Markdown table under `## heading`, as objects keyed by header. */
+/** The rows of the first Markdown table under a heading of any level, as objects keyed by header. */
 export function table(markdown, heading) {
   const lines = markdown.split('\n');
-  const start = lines.findIndex((l) => l.trim() === `## ${heading}`);
+  const start = lines.findIndex((l) => new RegExp(`^#{1,6} ${heading}$`).test(l.trim()));
   if (start < 0) return [];
   const rows = [];
   let header = null;
   for (const line of lines.slice(start + 1)) {
-    if (/^##\s/.test(line)) break;
+    if (/^#{1,6}\s/.test(line)) break;
     if (!line.trim().startsWith('|')) {
       if (header) break; // the table ended
       continue;
@@ -122,4 +122,37 @@ export function applyOverrides(entries, overrides) {
       return { ...e, title: { en: o.en ?? e.title.en, es: o.es ?? o.en ?? e.title.en } };
     })
     .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+}
+
+/** varo-vita/identity/projects.md: one row per project; only Public = yes. Undated is fine. */
+export function fromProjects(md, source) {
+  return table(md, 'Projects')
+    .filter((r) => /^yes$/i.test(clean(r.Public)))
+    .map((r) => {
+      const name = clean(r.Project);
+      const from = parseDate(r.From);
+      const p = {
+        id: `project-${slug(name)}`,
+        name,
+        what: { en: clean(r.What) },
+        doors: clean(r.Doors).split(/,\s*/).filter(Boolean),
+        source,
+      };
+      if (from) p.from = from.date;
+      if (/present/i.test(r.To)) p.ongoing = true;
+      else if (parseDate(r.To)) p.to = parseDate(r.To).date;
+      if (/inferred/.test(r.From)) p.uncertain = true;
+      return p;
+    });
+}
+
+/** Overrides for projects: { "project-x": { en?, es?, hide? } } retitle the one-line `what`. */
+export function applyProjectOverrides(projects, overrides) {
+  return projects
+    .filter((p) => !overrides[p.id]?.hide)
+    .map((p) => {
+      const o = overrides[p.id] ?? {};
+      return { ...p, what: { en: o.en ?? p.what.en, es: o.es ?? o.en ?? p.what.en } };
+    })
+    .sort((a, b) => (b.from ?? '0').localeCompare(a.from ?? '0'));
 }

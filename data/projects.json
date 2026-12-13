@@ -1,0 +1,70 @@
+[
+  {
+    "id": "project-cultuvilla",
+    "name": "Cultuvilla",
+    "what": {
+      "en": "A platform for cultural events in depopulating Spanish villages, piloted in Matabuena",
+      "es": "Una plataforma de eventos culturales para los pueblos de la España vaciada, con piloto en Matabuena"
+    },
+    "doors": [
+      "work"
+    ],
+    "source": "varo-vita/identity/projects.md",
+    "from": "2026-01",
+    "ongoing": true
+  },
+  {
+    "id": "project-ordago",
+    "name": "Órdago",
+    "what": {
+      "en": "A community app for mus players: finding games, tournaments, pairings",
+      "es": "Una app para la comunidad del mus: encontrar partidas, torneos, emparejamientos"
+    },
+    "doors": [
+      "work"
+    ],
+    "source": "varo-vita/identity/projects.md",
+    "from": "2025-04",
+    "ongoing": true
+  },
+  {
+    "id": "project-reflexiones-entre-lineas",
+    "name": "Reflexiones entre líneas",
+    "what": {
+      "en": "A podcast",
+      "es": "Un pódcast"
+    },
+    "doors": [
+      "art"
+    ],
+    "source": "varo-vita/identity/projects.md",
+    "from": "2023-11",
+    "uncertain": true
+  },
+  {
+    "id": "project-powervaro",
+    "name": "PowerVaro",
+    "what": {
+      "en": "His YouTube channel",
+      "es": "Su canal de YouTube"
+    },
+    "doors": [
+      "art"
+    ],
+    "source": "varo-vita/identity/projects.md"
+  },
+  {
+    "id": "project-sobremesa",
+    "name": "Sobremesa",
+    "what": {
+      "en": "His bilingual online literary magazine",
+      "es": "Su revista literaria bilingüe en línea"
+    },
+    "doors": [
+      "art",
+      "work"
+    ],
+    "source": "varo-vita/identity/projects.md",
+    "ongoing": true
+  }
+]

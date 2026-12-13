@@ -62,3 +62,14 @@ test('overrides retitle, translate and hide', () => {
   const out = applyOverrides(es, { a: { en: 'A2', es: 'A es' }, b: { hide: true } });
   assert.deepEqual(out.map((e) => e.title), [{ en: 'A2', es: 'A es' }]);
 });
+
+import { fromProjects } from '../scripts/lib.mjs';
+
+test('projects: public rows only, several doors, undated allowed', () => {
+  const md = '# Projects\n\nintro\n\n| Project | What | Doors | From | To | Public | Evidence |\n|---|---|---|---|---|---|---|\n| Sobremesa | A magazine | art, work | `[unknown]` | present | yes | x |\n| Secret | Y | work | 2020 | 2021 | ask | y |\n';
+  const [p, ...rest] = fromProjects(md, 's');
+  assert.equal(rest.length, 0);
+  assert.deepEqual(p.doors, ['art', 'work']);
+  assert.equal(p.from, undefined);
+  assert.equal(p.ongoing, true);
+});

@@ -1,0 +1,31 @@
+---
+import type { Lang } from '../lib/timeline';
+import { DOORS, UI, href, type DoorKey } from '../lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<section class="hero">
+  <h1>Varo Vita</h1>
+  <p class="lede">{UI.intro[lang]}</p>
+</section>
+<ul class="door-grid">
+  {(Object.keys(DOORS) as DoorKey[]).map((k) => (
+    <li>
+      <a href={href(lang, k)}>
+        <span class="t">{DOORS[k].title[lang]}</span>
+        <span class="b">{DOORS[k].blurb[lang]}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+<style>
+  .hero { padding: 48px 0 32px; }
+  .hero h1 { font-size: 72px; }
+  .door-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .door-grid a { display: flex; flex-direction: column; gap: 6px; padding: 22px; min-height: 150px; text-decoration: none;
+    background: var(--card); border: 1px solid var(--rule); border-radius: 6px; }
+  .door-grid a:hover { border-color: var(--ink); }
+  .t { font: 400 26px/1.1 Georgia, serif; }
+  .b { color: var(--mute); }
+  @media (max-width: 560px) { .hero h1 { font-size: 52px; } }
+</style>

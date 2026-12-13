@@ -52,6 +52,9 @@ section's sources are.
 - **The figure's look is open.** A sculptural body (plaster or marble, tattoos as ink) is a
   starting point to explore with the designer, not a choice.
 
+- **Photos with other people only with their consent**; otherwise photos of him alone or
+  crops that leave them out. Links and images live with the sources; images in this repo,
+  resized, until size calls for object storage; video stays on YouTube.
 - **Sections first, the full timeline as one view** (Álvaro, 2026-12-13): the mixed
   timeline is good for checking everything and stays as a view, but people won't want
   everything, and the personal side should not share a page with work. Each category gets
@@ -88,6 +91,12 @@ section's sources are.
   `professional`'s roles, education, publications, talks and awards, `varo-vita`'s dated
   events and the life Moments table; `/timeline.json` and `/llms.txt` for agents. Not
   deployed yet: waits on the domain.
+- 2026-12-13: the site split into doors (Álvaro's go): home, Work & research (alvaro.md's
+  landing), Art, Life, Projects, Timeline. **Projects are their own thing**, recorded in
+  `varo-vita/identity/projects.md` with the doors each belongs to, because a project often
+  sits between art, work and research (Álvaro): it shows in every door it touches and in
+  Projects. Next, in order: links (YouTube, Spotify, DOIs, LinkedIn), images, then candidate
+  moments from To Do.
 
 ## Open questions
 

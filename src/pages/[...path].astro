@@ -1,0 +1,27 @@
+---
+import Layout from '../components/Layout.astro';
+import Home from '../components/Home.astro';
+import Door from '../components/Door.astro';
+import Timeline from '../components/Timeline.astro';
+import { DOORS, UI, type DoorKey } from '../lib/site';
+import type { Lang } from '../lib/timeline';
+
+export function getStaticPaths() {
+  const doors: (DoorKey | '')[] = ['', ...(Object.keys(DOORS) as DoorKey[])];
+  return (['en', 'es'] as Lang[]).flatMap((lang) =>
+    doors.map((door) => ({
+      params: { path: [lang === 'es' ? 'es' : '', door].filter(Boolean).join('/') || undefined },
+      props: { lang, door },
+    })),
+  );
+}
+
+const { lang, door } = Astro.props as { lang: Lang; door: DoorKey | '' };
+const title = door ? `${DOORS[door].title[lang]} · Varo Vita` : 'Varo Vita';
+const description = door ? DOORS[door].blurb[lang] : UI.intro[lang];
+---
+<Layout lang={lang} door={door || undefined} title={title} description={description}>
+  {door === '' && <Home lang={lang} />}
+  {door === 'timeline' && <Timeline lang={lang} />}
+  {door && door !== 'timeline' && <Door lang={lang} door={door} />}
+</Layout>

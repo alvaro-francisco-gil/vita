@@ -1,0 +1,60 @@
+---
+import { formatDate, type Lang } from '../lib/timeline';
+import { DOORS, SECTION_TITLES, UI, entriesFor, projectsFor, type DoorKey } from '../lib/site';
+interface Props { lang: Lang; door: DoorKey }
+const { lang, door } = Astro.props;
+const d = DOORS[door];
+const projects = projectsFor(door);
+const today = new Date().toISOString().slice(0, 10);
+const span = (from?: string, to?: string, ongoing?: boolean) =>
+  from ? `${formatDate(from, lang)}${to ? ` – ${formatDate(to, lang)}` : ongoing ? ` – ${UI.now[lang]}` : ''}` : UI.undated[lang];
+---
+<h1>{d.title[lang]}</h1>
+<p class="lede">{d.blurb[lang]}</p>
+
+{projects.length > 0 && (
+  <section>
+    <h2>{UI.projects[lang]}</h2>
+    <ul class="cards">
+      {projects.map((p) => (
+        <li class="card project">
+          <span class="when">{span(p.from, p.to, p.ongoing)}{p.uncertain && ` ${UI.approx[lang]}`}</span>
+          <span class="title">{p.name}</span>
+          <span class="what">{p.what[lang]}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+{d.sections.map((s) => {
+  const list = entriesFor(s);
+  return list.length > 0 && (
+    <section class={`s-${s}`}>
+      <h2>{d.sections.length > 1 || projects.length ? SECTION_TITLES[s][lang] : ''}</h2>
+      <ul class="cards">
+        {list.map((e) => (
+          <li class="card">
+            <span class="when">
+              {span(e.date, e.end, e.ongoing)}
+              {e.uncertain && ` ${UI.approx[lang]}`}
+              {e.date > today && <em> {UI.upcoming[lang]}</em>}
+            </span>
+            <span class="title">{e.title[lang]}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+})}
+
+<style>
+  .cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .card { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; background: var(--card);
+    border: 1px solid var(--rule); border-left: 3px solid var(--c, var(--ink)); border-radius: 6px; }
+  .when { color: var(--mute); font-size: 13px; }
+  .when em { font-style: normal; color: var(--talks); }
+  .title { font-size: 17px; }
+  .project .title { font: 400 22px/1.2 Georgia, serif; }
+  .what { color: var(--mute); }
+</style>

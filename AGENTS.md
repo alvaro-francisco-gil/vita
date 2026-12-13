@@ -27,8 +27,10 @@ ahead: `docs/plans/ongoing/varovita-site.md`.
 - `scripts/gather.mjs`, `scripts/lib.mjs`: the only code that reads the private repos.
 - `data/publish.json`: which sources and sections may go public.
 - `data/overrides.json`: curated English and Spanish titles per entry id, or `hide`.
-- `data/timeline.json`: generated and committed; **committing it publishes it**.
-- `src/`: the Astro site. `src/pages/llms.txt.ts` and `src/pages/timeline.json.ts` serve agents.
+- `data/timeline.json`, `data/projects.json`: generated and committed; **committing them publishes them**.
+- `src/`: the Astro site. `src/lib/site.ts` defines the doors (work & research, art, life,
+  projects, timeline): which sections and which projects each shows. `src/pages/[...path].astro`
+  builds every door in both languages. `src/pages/llms.txt.ts` and `src/pages/timeline.json.ts` serve agents.
 
 ## Rules
 
@@ -51,7 +53,8 @@ ahead: `docs/plans/ongoing/varovita-site.md`.
 Family `personal`, under `~/githubs`. Read them for facts; edit one only under its own
 `AGENTS.md`, in its own commit.
 
-- `../varo-vita`: the Varo Vita artist record; songs, texts, books, its dated history.
+- `../varo-vita`: the Varo Vita artist record; songs, texts, books, its dated history, and
+  `identity/projects.md`, every project with the doors it belongs to.
 - `../professional`: the Álvaro Francisco Gil record; roles, studies, papers, talks. Private
   and candid: only the sections the publish gate names come out.
 - `../personal-data`: what apps recorded about him (To Do, Notion, Goodreads, Loop, Spotify),
