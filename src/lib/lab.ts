@@ -77,3 +77,6 @@ export function labItems(): Item[] {
 }
 
 export const NOW_YEAR = NOW;
+
+/** The lanes that have something in them. */
+export const lanesIn = (items: Item[]) => LANES.filter((l) => items.some((i) => i.lane === l.key));

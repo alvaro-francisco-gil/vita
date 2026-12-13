@@ -3,7 +3,7 @@
 interface Props { current: string; dark?: boolean }
 const { current, dark = false } = Astro.props;
 const designs = [
-  ['lanes', 'A · Lanes'], ['metro', 'B · Metro'], ['focus', 'C · Overview + detail'], ['spine', 'D · Spine 2.0'],
+  ['lanes', 'A · Lanes'], ['metro', 'B · Metro'], ['focus', 'C · Overview + detail'], ['spine', 'D · Spine 2.0'], ['hybrid', 'E · Spine + Metro'],
 ];
 ---
 <nav class:list={['labnav', { dark }]}>

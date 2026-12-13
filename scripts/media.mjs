@@ -28,6 +28,7 @@ export async function youtubeFeed(channelId) {
     id: (/<yt:videoId>([^<]+)/.exec(e) ?? [])[1],
     title: (/<title>([^<]+)/.exec(e) ?? [])[1]?.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'"),
     published: (/<published>([^<]+)/.exec(e) ?? [])[1]?.slice(0, 10),
+    short: /href="https:\/\/www\.youtube\.com\/shorts\//.test(e),
   }));
 }
 

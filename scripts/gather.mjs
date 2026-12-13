@@ -49,7 +49,8 @@ if (on('youtube')) {
   for (const channel of publish.youtube ?? []) {
     for (const v of await youtubeFeed(channel)) {
       if (!v.id) continue;
-      if (!entries.some((e) => e.youtube === v.id)) {
+      // Shorts are clips of a talk already on the timeline (Álvaro, 2026-12-13): the talk is enough.
+      if (!v.short && !entries.some((e) => e.youtube === v.id)) {
         entries.push({ id: `videos-${v.published}-${slug(v.title)}`, date: v.published, precision: 'day', section: 'videos',
           title: { en: v.title }, youtube: v.id, links: [{ kind: 'youtube', url: `https://youtu.be/${v.id}` }], source: `youtube:${channel}` });
       }

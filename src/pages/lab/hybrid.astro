@@ -1,0 +1,215 @@
+---
+// Prototype E · Spine + Metro: D's dark reading column, sticky years and scrubber, with B's
+// lines: every role, degree and project its own coloured line, branching off the trunk when
+// it starts and rejoining it when it ends. Hover a line to light it up, click it to go to its start.
+import LabNav from '../../components/LabNav.astro';
+import { labItems, lanesIn, NOW_YEAR } from '../../lib/lab';
+const items = labItems();
+const data = { items, lanes: lanesIn(items), now: NOW_YEAR };
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex" />
+  <title>E · Spine + Metro · Timeline designs</title>
+</head>
+<body>
+  <header>
+    <span class="eyebrow">Work & research</span><h1>Álvaro Francisco Gil</h1>
+    <nav class="chips" id="chips"></nav>
+  </header>
+  <div class="wrap" id="wrap"><svg id="rails"></svg><main id="feed"></main></div>
+  <aside id="scrub" aria-label="Jump to a year"><div id="ticks"></div><div id="thumb"></div></aside>
+  <div id="tag" hidden></div>
+  <LabNav current="hybrid" />
+  <script type="application/json" id="data" set:html={JSON.stringify(data)} />
+  <script>
+    const { items, lanes, now } = JSON.parse(document.getElementById('data')!.textContent!);
+    const color: Record<string, string> = Object.fromEntries(lanes.map((l: any) => [l.key, l.color]));
+    const laneName: Record<string, string> = Object.fromEntries(lanes.map((l: any) => [l.key, l.en]));
+    // Filters pick: click a kind to see only it, click more to add them, click again to drop it.
+    // Nothing picked shows everything.
+    const sel = new Set<string>(); const on = { has: (k: string) => !sel.size || sel.has(k) };
+    const sync = () => document.querySelectorAll<HTMLElement>('#chips .chip').forEach((c) =>
+      c.classList.toggle('on', c.dataset.k ? on.has(c.dataset.k) : !sel.size));
+    const pick = (k: string) => { sel.has(k) ? sel.delete(k) : sel.add(k); sync(); };
+    queueMicrotask(() => { const a = document.createElement('button'); a.className = 'chip all on'; a.textContent = 'All';
+      a.onclick = () => { sel.clear(); sync(); render(); }; document.getElementById('chips')!.prepend(a); });
+    const feed = document.getElementById('feed')!, rails = document.getElementById('rails') as unknown as SVGSVGElement, tag = document.getElementById('tag')!;
+    const NS = 'http://www.w3.org/2000/svg';
+    const TRUNK = 22, COL = 15;
+    // Every line its own colour, bright enough for a dark page.
+    const PALETTE = ['#ff5a5f', '#4f8cff', '#2ec4b6', '#ffd23f', '#b07cff', '#5fd068', '#ff7ac6', '#38d0ff', '#ff9f1c', '#c3e88d', '#8d99ae', '#e07a5f'];
+    const spans = items.filter((i: any) => i.end).sort((a: any, b: any) => a.start - b.start);
+    // A line never shares a colour with a line running at the same time.
+    const lineColor = new Map<string, string>(); let next = 0;
+    for (const s of spans) {
+      const busy = new Set(spans.filter((o: any) => lineColor.has(o.id) && o.start < s.end && o.end > s.start).map((o: any) => lineColor.get(o.id)));
+      let k = 0; while (k < PALETTE.length && busy.has(PALETTE[(next + k) % PALETTE.length])) k++;
+      lineColor.set(s.id, PALETTE[(next + k) % PALETTE.length]); next = (next + k + 1) % PALETTE.length;
+    }
+
+    document.getElementById('chips')!.append(...lanes.map((l: any) => { const b = document.createElement('button'); b.className = 'chip on'; b.dataset.k = l.key;
+      b.style.setProperty('--c', l.color); b.innerHTML = `<i></i>${l.en}`;
+      b.onclick = () => { pick(l.key);
+        const go = () => render(); (document as any).startViewTransition ? (document as any).startViewTransition(go) : go(); }; return b; }));
+
+    function card(i: any) {
+      const link = i.links[0]?.url ?? i.url;
+      const media = i.youtube ? `<button class="yt" data-yt="${i.youtube}"><img src="${i.image}" loading="lazy"><span></span></button>` : i.image ? `<img class="pic" src="${i.image}" loading="lazy">` : '';
+      const lc = lineColor.get(i.id);
+      return `<article class="card ${i.end ? 'chapter' : ''}" data-id="${i.id}" style="--c:${color[i.lane]};${lc ? `--line:${lc};` : ''}view-transition-name:v${i.id.replace(/[^a-z0-9]/gi, '')}">
+        <div><small><em>${laneName[i.lane]}</em>${i.date}</small>
+        <h3>${link ? `<a href="${link}" target="_blank" rel="noopener">${i.title}</a>` : i.title}</h3>${i.body ? `<p>${i.body}</p>` : ''}</div>${media}</article>`;
+    }
+    let shown: any[] = [];
+    const short = (t: string) => t.replace(/^(Degree|Master) in /, '$1 · ').split(',')[0].replace('Co-founds ', '');
+    function render() {
+      shown = items.filter((i: any) => on.has(i.lane)).sort((a: any, b: any) => b.start - a.start);
+      // Columns for the lines that are showing: one is reused once its line has ended.
+      const colEnd: number[] = []; const col = new Map();
+      for (const s of shown.filter((i) => i.end).sort((a, b) => a.start - b.start)) {
+        let c = colEnd.findIndex((e) => e < s.start - 0.1); if (c < 0) { c = colEnd.length; colEnd.push(0); } colEnd[c] = s.end; col.set(s.id, c + 1); }
+      feed.style.setProperty('--gut', TRUNK + (colEnd.length + 1) * COL + 26 + 'px');
+      // A line that has ended gets its own row at the date it ended, so every line stops somewhere you can read.
+      const rows = [...shown.map((i) => ({ t: i.start, i })), ...shown.filter((i) => i.end && !i.ongoing).map((i) => ({ t: i.end - 0.001, end: i }))]
+        .sort((a, b) => b.t - a.t);
+      let html = '', yr = 0, today = false;
+      for (const r of rows) {
+        if (!today && r.t <= now) { html += `<div class="today"><span>Today</span></div>`; today = true; }
+        const y = Math.floor(r.t);
+        if (y !== yr) { yr = y;
+          // Under each year, the lines that ran during it: what he was doing that year.
+          const active = shown.filter((s) => s.end && s.start < y + 1 && s.end > y).sort((a, b) => a.start - b.start);
+          html += `<h2 class="yr"><b>${y}</b><small>age ${y - 2000}</small><span class="active">${active.map((s) =>
+            `<span style="--line:${lineColor.get(s.id)}">${short(s.title)}</span>`).join('')}</span></h2>`; }
+        html += r.i ? card(r.i) : `<div class="endrow" data-of="${r.end.id}" style="--line:${lineColor.get(r.end.id)}"><span>Ends</span> ${short(r.end.title)} <small>${r.end.date.split(' – ')[1]}</small></div>`;
+      }
+      feed.innerHTML = html; requestAnimationFrame(() => { draw(col); ticks(); });
+    }
+    const el = (t: string, a: Record<string, any>, p: Element = rails) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, String(a[k])); p.appendChild(e); return e; };
+    function draw(col: Map<string, number>) {
+      rails.innerHTML = ''; const H = feed.offsetHeight + feed.offsetTop; rails.setAttribute('height', String(H));
+      const cards = [...feed.querySelectorAll<HTMLElement>('.card')]; const byId = new Map(cards.map((c) => [c.dataset.id!, c]));
+      const gut = parseFloat(getComputedStyle(feed).getPropertyValue('--gut'));
+      const top = cards[0]?.offsetTop ?? 0;
+      // Where a time falls: just above the first card that is older than it.
+      const yAt = (t: number): number => { const c = cards.find((c) => shown.find((s) => s.id === c.dataset.id).start <= t); return c ? c.offsetTop - 10 : H; };
+      el('line', { x1: TRUNK, x2: TRUNK, y1: top - 30, y2: H - 20, class: 'trunk' });
+      for (const s of shown.filter((i) => i.end)) {
+        const c = byId.get(s.id)!, x = TRUNK + col.get(s.id)! * COL, lc = lineColor.get(s.id)!;
+        const endRow = feed.querySelector<HTMLElement>(`.endrow[data-of="${s.id}"]`);
+        const y0 = c.offsetTop + 26, y1 = s.ongoing ? top - 26 : endRow ? endRow.offsetTop + endRow.offsetHeight / 2 + 24 : Math.min(yAt(s.end), y0 - 40);
+        const ye = y1 - 24; // the end row's middle
+        const d = `M${TRUNK},${y0 + 24} C${TRUNK},${y0 + 8} ${x},${y0 + 14} ${x},${y0} L${x},${s.ongoing ? y1 : ye}` + (s.ongoing ? '' : ` C${x},${ye - 14} ${TRUNK},${ye - 8} ${TRUNK},${ye - 24}`);
+        const g = el('g', { class: 'line', 'data-id': s.id, tabindex: 0 });
+        el('path', { d, class: 'hit' }, g);
+        el('path', { d, class: 'stroke', stroke: lc }, g);
+        if (s.ongoing) el('path', { d: `M${x - 5},${y1 + 5} L${x},${y1 - 2} L${x + 5},${y1 + 5}`, class: 'arrow', stroke: lc }, g);
+        el('line', { x1: x + 8, x2: gut - 6, y1: y0, y2: y0, class: 'conn', stroke: lc }, g);
+        el('circle', { cx: x, cy: y0, r: 6, class: 'station', stroke: lc }, g);
+        if (endRow) { const ye = endRow.offsetTop + endRow.offsetHeight / 2; el('line', { x1: x + 6, x2: gut - 6, y1: ye, y2: ye, class: 'conn', stroke: lc }, g); el('circle', { cx: x, cy: ye, r: 4, class: 'endst', fill: lc }, g); }
+        g.addEventListener('mouseenter', (e) => light(s.id, e as MouseEvent)); g.addEventListener('mousemove', (e) => moveTag(e as MouseEvent));
+        g.addEventListener('mouseleave', () => light(null)); g.addEventListener('click', () => c.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+      }
+      for (const p of shown.filter((i) => !i.end)) {
+        const y = byId.get(p.id)!.offsetTop + 26;
+        el('line', { x1: TRUNK + 8, x2: gut - 6, y1: y, y2: y, class: 'conn faint' });
+        el('circle', { cx: TRUNK, cy: y, r: p.lane === 'research' || p.lane === 'talks' ? 5.5 : 4, class: 'dot', fill: color[p.lane] });
+      }
+      cards.forEach((c) => { if (c.classList.contains('chapter')) { c.onmouseenter = () => light(c.dataset.id!); c.onmouseleave = () => light(null); } });
+    }
+    function light(id: string | null, e?: MouseEvent) {
+      rails.classList.toggle('focus', !!id);
+      rails.querySelectorAll<SVGGElement>('.line').forEach((g) => g.classList.toggle('lit', g.dataset.id === id));
+      feed.querySelectorAll<HTMLElement>('.card.chapter').forEach((c) => c.classList.toggle('lit', c.dataset.id === id));
+      const s = id && items.find((i: any) => i.id === id);
+      if (s && e) { tag.innerHTML = `<i style="background:${lineColor.get(s.id)}"></i><b>${s.title}</b><small>${s.date}</small>`; tag.hidden = false; moveTag(e); } else tag.hidden = true;
+    }
+    const moveTag = (e: MouseEvent) => { tag.style.left = e.clientX + 16 + 'px'; tag.style.top = e.clientY - 10 + 'px'; };
+
+    // The scrubber: a notch per month with something in it; drag it to travel.
+    const scrub = document.getElementById('scrub')!, tk = document.getElementById('ticks')!, thumb = document.getElementById('thumb')!;
+    const MIN = 2018.5, MAX = now + 0.3; const pos = (t: number) => ((MAX - t) / (MAX - MIN)) * 100;
+    function ticks() {
+      const m = new Map<number, string>(); for (const i of shown) m.set(Math.floor(i.start * 12), lineColor.get(i.id) ?? color[i.lane]);
+      tk.innerHTML = [...m].map(([k, c]) => `<i style="top:${pos((k + .5) / 12)}%;background:${c}"></i>`).join('') +
+        Array.from({ length: 9 }, (_, k) => 2019 + k).filter((y) => y < MAX).map((y) => `<b style="top:${pos(y)}%">${y}</b>`).join('');
+    }
+    function syncThumb() {
+      const cs = [...feed.querySelectorAll<HTMLElement>('.card')]; const mid = scrollY + innerHeight / 2;
+      const c = cs.find((h) => h.getBoundingClientRect().top + scrollY > mid) ?? cs[cs.length - 1]; if (!c) return;
+      thumb.style.top = pos(items.find((i: any) => i.id === c.dataset.id).start) + '%';
+    }
+    let dragging = false;
+    const jump = (e: PointerEvent) => { const r = scrub.getBoundingClientRect(); const t = MAX - ((e.clientY - r.top) / r.height) * (MAX - MIN);
+      const c = [...feed.querySelectorAll<HTMLElement>('.card')].find((c) => items.find((i: any) => i.id === c.dataset.id).start <= t);
+      if (c) scrollTo({ top: c.getBoundingClientRect().top + scrollY - innerHeight / 3, behavior: dragging ? 'instant' as ScrollBehavior : 'smooth' }); };
+    scrub.addEventListener('pointerdown', (e) => { dragging = true; scrub.setPointerCapture(e.pointerId); jump(e); });
+    scrub.addEventListener('pointermove', (e) => dragging && jump(e));
+    scrub.addEventListener('pointerup', () => dragging = false);
+    addEventListener('scroll', syncThumb, { passive: true });
+    document.addEventListener('click', (ev) => { const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('button.yt');
+      if (b && !b.querySelector('iframe')) b.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`; });
+    let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(render, 120) as unknown as number; });
+    addEventListener('load', render); render();
+  </script>
+  <style is:global>
+    body { margin: 0; background: #0f1012; color: #ecebe7; font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    header { max-width: 820px; margin: 0 auto; padding: 56px 24px 10px; }
+    .eyebrow { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #77756f; }
+    h1 { margin: 6px 0 22px; font: 500 44px/1 ui-serif, Georgia, serif; letter-spacing: -.03em; }
+    .chips { position: sticky; top: 0; z-index: 3; display: flex; gap: 6px; flex-wrap: wrap; padding: 10px 0; }
+    .chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; border: 1px solid #26272b; background: rgba(15,16,18,.8); backdrop-filter: blur(10px); color: #77756f; font: inherit; font-size: 12.5px; cursor: pointer; }
+    .chip i { width: 7px; height: 7px; border-radius: 50%; background: #333; } .chip.on { color: #ecebe7; } .chip.on i { background: var(--c); }
+    .wrap { position: relative; max-width: 820px; margin: 0 auto; padding: 0 24px 120px; }
+    #rails { position: absolute; left: 24px; top: 0; width: 200px; overflow: visible; z-index: 1; }
+    .trunk { stroke: #2b2c31; stroke-width: 2; }
+    .line { cursor: pointer; outline: none; } .line .hit { fill: none; stroke: transparent; stroke-width: 14; }
+    .line .stroke { fill: none; stroke-width: 4; stroke-linecap: round; transition: opacity .2s, stroke-width .2s; }
+    .line .arrow { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .station { fill: #0f1012; stroke-width: 3; transition: r .2s; }
+    .conn { stroke-width: 1; stroke-dasharray: 1 4; opacity: .6; } .conn.faint { stroke: #3a3b40; }
+    .dot { stroke: #0f1012; stroke-width: 3; }
+    #rails.focus .line:not(.lit) { opacity: .18; } #rails.focus .dot, #rails.focus .conn.faint { opacity: .3; }
+    .line.lit .stroke { stroke-width: 6; } .line.lit .station { r: 8; }
+    main { padding-left: var(--gut, 120px); }
+    .yr { position: sticky; top: 52px; z-index: 2; display: flex; align-items: baseline; gap: 12px; margin: 48px 0 8px; padding: 6px 0;
+      background: linear-gradient(#0f1012 72%, transparent); font-weight: 400; pointer-events: none; }
+    .yr b { font: 500 34px/1 ui-serif, Georgia, serif; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .yr small { color: #77756f; font-size: 13px; }
+    .today { margin: 30px 0 0; border-top: 1px dashed #3a3b40; } .today span { position: relative; top: -10px; padding-right: 10px; background: #0f1012; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #a8a6a0; }
+    .card { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 18px; padding: 14px 0 18px; border-bottom: 1px solid #1c1d21; transition: opacity .2s;
+      animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    @keyframes rise { from { opacity: 0; transform: translateY(24px) scale(.98); } }
+    .card small { color: #77756f; font-variant-numeric: tabular-nums; font-size: 12.5px; } .card em { font-style: normal; font-weight: 600; color: var(--c); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; margin-right: 8px; }
+    .card h3 { margin: 2px 0 4px; font: 500 18px/1.3 ui-serif, Georgia, serif; }
+    .card.chapter h3 { font-size: 23px; letter-spacing: -.01em; }
+    .card.chapter h3::before { content: ''; display: inline-block; width: 18px; height: 5px; border-radius: 3px; background: var(--line); margin-right: 10px; vertical-align: middle; }
+    .card.chapter.lit h3 { color: var(--line); }
+    .card h3 a { color: inherit; text-decoration: none; } .card h3 a:hover { color: var(--line, var(--c)); }
+    .card p { margin: 0; color: #a8a6a0; font-size: 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .card .pic { width: 220px; aspect-ratio: 1200/630; object-fit: cover; border-radius: 8px; }
+    .yt { position: relative; display: block; width: 240px; aspect-ratio: 16/9; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: #000; cursor: pointer; }
+    .yt img { width: 100%; height: 100%; object-fit: cover; } .yt iframe { width: 100%; height: 100%; border: 0; }
+    .card:has(iframe) { grid-template-columns: 1fr; } .card:has(iframe) .yt { width: 100%; }
+    .yt span { position: absolute; inset: 0; margin: auto; width: 50px; height: 34px; border-radius: 10px; background: rgba(0,0,0,.7); }
+    .yt span::after { content: ''; position: absolute; left: 20px; top: 9px; border: solid transparent; border-width: 8px 0 8px 13px; border-left-color: #fff; }
+    @media (max-width: 640px) { .card { grid-template-columns: 1fr; } .yt, .card .pic { width: 100%; } }
+    #tag { position: fixed; z-index: 10; display: flex; align-items: center; gap: 8px; padding: 7px 11px; border-radius: 9px; background: #222328; box-shadow: 0 8px 30px rgba(0,0,0,.5); pointer-events: none; font-size: 13px; }
+    #tag i { width: 14px; height: 5px; border-radius: 3px; } #tag small { color: #77756f; }
+    #scrub { position: fixed; right: 22px; top: 14vh; bottom: 14vh; width: 44px; cursor: ns-resize; touch-action: none; z-index: 4; }
+    #ticks i { position: absolute; right: 0; width: 10px; height: 2px; border-radius: 1px; opacity: .85; }
+    #ticks b { position: absolute; right: 16px; transform: translateY(-50%); font-size: 10px; font-weight: 500; color: #55545a; font-variant-numeric: tabular-nums; }
+    #thumb { position: absolute; right: -4px; width: 18px; height: 3px; border-radius: 2px; background: #ecebe7; transition: top .15s; box-shadow: 0 0 10px rgba(255,255,255,.4); }
+    @media (max-width: 900px) { #scrub { display: none; } }
+    .yr { flex-wrap: wrap; } .active { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; }
+    .active span { font-size: 12px; color: #a8a6a0; white-space: nowrap; } .active span::before { content: ''; display: inline-block; width: 12px; height: 4px; border-radius: 2px; background: var(--line); margin-right: 6px; vertical-align: middle; }
+    .endrow { padding: 10px 0; border-bottom: 1px solid #1c1d21; color: #8d8b85; font-size: 13.5px; }
+    .endrow span { font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--line); margin-right: 6px; }
+    .endrow small { color: #5d5c58; margin-left: 6px; font-variant-numeric: tabular-nums; }
+    .endst { stroke: #0f1012; stroke-width: 2; }
+    .ongoing-note { font-size: 11px; }
+    .chip.all { font-weight: 600; }
+  </style>
+</body>
+</html>

@@ -2,8 +2,9 @@
 // Prototype C · Overview + detail: a strip of the whole career on top, brush a stretch of it,
 // and the cards below show only that stretch.
 import LabNav from '../../components/LabNav.astro';
-import { labItems, LANES, NOW_YEAR } from '../../lib/lab';
-const data = { items: labItems(), lanes: LANES, now: NOW_YEAR };
+import { labItems, lanesIn, NOW_YEAR } from '../../lib/lab';
+const items = labItems();
+const data = { items, lanes: lanesIn(items), now: NOW_YEAR };
 ---
 <!doctype html>
 <html lang="en">
@@ -24,9 +25,16 @@ const data = { items: labItems(), lanes: LANES, now: NOW_YEAR };
     const { items, lanes, now } = JSON.parse(document.getElementById('data')!.textContent!);
     const color: Record<string, string> = Object.fromEntries(lanes.map((l: any) => [l.key, l.color]));
     const laneName: Record<string, string> = Object.fromEntries(lanes.map((l: any) => [l.key, l.en]));
-    const on = new Set(lanes.map((l: any) => l.key));
+    // Filters pick: click a kind to see only it, click more to add them, click again to drop it.
+    // Nothing picked shows everything.
+    const sel = new Set<string>(); const on = { has: (k: string) => !sel.size || sel.has(k) };
+    const sync = () => document.querySelectorAll<HTMLElement>('#chips .chip').forEach((c) =>
+      c.classList.toggle('on', c.dataset.k ? on.has(c.dataset.k) : !sel.size));
+    const pick = (k: string) => { sel.has(k) ? sel.delete(k) : sel.add(k); sync(); };
+    queueMicrotask(() => { const a = document.createElement('button'); a.className = 'chip all on'; a.textContent = 'All';
+      a.onclick = () => { sel.clear(); sync(); update(); }; document.getElementById('chips')!.prepend(a); });
     const MIN = 2018.5, MAX = 2027.2, PAD = 32;
-    let sel: [number, number] = [2018.5, 2027.2];
+    let range: [number, number] = [2018.5, 2027.2];
     const strip = document.getElementById('strip') as unknown as SVGSVGElement, NS = 'http://www.w3.org/2000/svg';
     const el = (t: string, a: Record<string, any>, p: Element = strip) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
     const x = (t: number) => PAD + ((t - MIN) / (MAX - MIN)) * (strip.clientWidth - 2 * PAD);
@@ -34,10 +42,10 @@ const data = { items: labItems(), lanes: LANES, now: NOW_YEAR };
     const fmt = (t: number) => `${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Math.min(11, Math.floor((t % 1) * 12))]} ${Math.floor(t)}`;
 
     const chips = document.getElementById('chips')!;
-    for (const l of lanes) { const b = document.createElement('button'); b.className = 'chip on'; b.style.setProperty('--c', l.color); b.dataset.k = l.key;
-      b.innerHTML = `<i></i>${l.en} <small></small>`; b.onclick = () => { on.has(l.key) ? on.delete(l.key) : on.add(l.key); b.classList.toggle('on'); update(); }; chips.appendChild(b); }
+    for (const l of lanes) { const b = document.createElement('button'); b.className = 'chip on'; b.dataset.k = l.key; b.style.setProperty('--c', l.color); b.dataset.k = l.key;
+      b.innerHTML = `<i></i>${l.en} <small></small>`; b.onclick = () => { pick(l.key); update(); }; chips.appendChild(b); }
     const years = document.getElementById('years')!;
-    const yb = (label: string, a: number, z: number) => { const b = document.createElement('button'); b.textContent = label; b.onclick = () => { sel = [a, z]; update(); }; years.appendChild(b); };
+    const yb = (label: string, a: number, z: number) => { const b = document.createElement('button'); b.textContent = label; b.onclick = () => { range = [a, z]; update(); }; years.appendChild(b); };
     yb('All', MIN, MAX); for (let y = 2019; y <= 2027; y++) yb(String(y), y, y + 1);
 
     function drawStrip() {
@@ -54,26 +62,26 @@ const data = { items: labItems(), lanes: LANES, now: NOW_YEAR };
         el('rect', { x: x(s.start), y: 92 + r * 6, width: x(s.end) - x(s.start), height: 4, rx: 2, fill: color[s.lane], class: inSel(s) ? 'd' : 'd out' });
       }
       el('line', { x1: x(now), x2: x(now), y1: 6, y2: H - 18, class: 'now' });
-      if (sel[0] > MIN || sel[1] < MAX) {
-        el('rect', { x: PAD, y: 0, width: x(sel[0]) - PAD, height: H, class: 'shade' });
-        el('rect', { x: x(sel[1]), y: 0, width: strip.clientWidth - PAD - x(sel[1]), height: H, class: 'shade' });
-        el('rect', { x: x(sel[0]), y: 0, width: x(sel[1]) - x(sel[0]), height: H, class: 'sel' });
+      if (range[0] > MIN || range[1] < MAX) {
+        el('rect', { x: PAD, y: 0, width: x(range[0]) - PAD, height: H, class: 'shade' });
+        el('rect', { x: x(range[1]), y: 0, width: strip.clientWidth - PAD - x(range[1]), height: H, class: 'shade' });
+        el('rect', { x: x(range[0]), y: 0, width: x(range[1]) - x(range[0]), height: H, class: 'sel' });
       }
     }
-    const inSel = (i: any) => (i.end ?? i.start) >= sel[0] && i.start <= sel[1];
+    const inSel = (i: any) => (i.end ?? i.start) >= range[0] && i.start <= range[1];
 
     // Drag across the strip to pick a stretch; a click picks that year.
     let a0: number | null = null;
     strip.addEventListener('pointerdown', (e) => { a0 = tOf(e.offsetX); strip.setPointerCapture(e.pointerId); });
     strip.addEventListener('pointermove', (e) => { if (a0 === null) return; const t = tOf(e.offsetX); if (Math.abs(t - a0) < 0.05) return;
-      sel = [Math.max(MIN, Math.min(a0, t)), Math.min(MAX, Math.max(a0, t))]; drawStrip(); });
-    strip.addEventListener('pointerup', (e) => { const t = tOf(e.offsetX); if (a0 !== null && Math.abs(t - a0) < 0.05) { const y = Math.floor(t); sel = [y, y + 1]; } a0 = null; update(); });
+      range = [Math.max(MIN, Math.min(a0, t)), Math.min(MAX, Math.max(a0, t))]; drawStrip(); });
+    strip.addEventListener('pointerup', (e) => { const t = tOf(e.offsetX); if (a0 !== null && Math.abs(t - a0) < 0.05) { const y = Math.floor(t); range = [y, y + 1]; } a0 = null; update(); });
 
     function update() {
       drawStrip();
       const shown = items.filter((i: any) => on.has(i.lane) && inSel(i)).sort((a: any, b: any) => (b.end ?? b.start) - (a.end ?? a.start));
       document.querySelectorAll<HTMLElement>('.chip').forEach((c) => c.querySelector('small')!.textContent = String(items.filter((i: any) => i.lane === c.dataset.k && inSel(i)).length));
-      document.getElementById('count')!.textContent = `${shown.length} things · ${sel[0] <= MIN && sel[1] >= MAX ? 'everything' : fmt(sel[0]) + ' – ' + fmt(sel[1] - 0.001)}`;
+      document.getElementById('count')!.textContent = `${shown.length} things · ${range[0] <= MIN && range[1] >= MAX ? 'everything' : fmt(range[0]) + ' – ' + fmt(range[1] - 0.001)}`;
       const render = () => { document.getElementById('grid')!.innerHTML = shown.map(card).join(''); };
       (document as any).startViewTransition ? (document as any).startViewTransition(render) : render();
     }
@@ -123,6 +131,7 @@ const data = { items: labItems(), lanes: LANES, now: NOW_YEAR };
     .strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 8px; }
     .strip .yt { width: 100%; aspect-ratio: 9/16; border-radius: 8px; margin: 0; }
     .strip .yt span { width: 34px; height: 24px; } .strip .yt span::after { left: 13px; top: 6px; border-width: 6px 0 6px 10px; }
+    .chip.all { font-weight: 600; }
   </style>
 </body>
 </html>

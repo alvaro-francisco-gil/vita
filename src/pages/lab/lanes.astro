@@ -1,8 +1,9 @@
 ---
 // Prototype A · Lanes: one horizontal row per kind of work, zoomable like a map.
 import LabNav from '../../components/LabNav.astro';
-import { labItems, LANES, NOW_YEAR } from '../../lib/lab';
-const data = { items: labItems(), lanes: LANES, now: NOW_YEAR };
+import { labItems, lanesIn, NOW_YEAR } from '../../lib/lab';
+const items = labItems();
+const data = { items, lanes: lanesIn(items), now: NOW_YEAR };
 ---
 <!doctype html>
 <html lang="en">
@@ -35,7 +36,14 @@ const data = { items: labItems(), lanes: LANES, now: NOW_YEAR };
     const NS = 'http://www.w3.org/2000/svg';
     const LABEL = 128, MIN = 2018.4, MAX = 2027.3;
     let lo = 2018.4, hi = 2027.3;
-    const on = new Set(lanes.map((l: any) => l.key));
+    // Filters pick: click a kind to see only it, click more to add them, click again to drop it.
+    // Nothing picked shows everything.
+    const sel = new Set<string>(); const on = { has: (k: string) => !sel.size || sel.has(k) };
+    const sync = () => document.querySelectorAll<HTMLElement>('#chips .chip').forEach((c) =>
+      c.classList.toggle('on', c.dataset.k ? on.has(c.dataset.k) : !sel.size));
+    const pick = (k: string) => { sel.has(k) ? sel.delete(k) : sel.add(k); sync(); };
+    queueMicrotask(() => { const a = document.createElement('button'); a.className = 'chip all on'; a.textContent = 'All';
+      a.onclick = () => { sel.clear(); sync(); render(); }; document.getElementById('chips')!.prepend(a); });
     const color = Object.fromEntries(lanes.map((l: any) => [l.key, l.color]));
     const el = (tag: string, attrs: Record<string, any>, parent: Element) => {
       const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e;
@@ -46,8 +54,8 @@ const data = { items: labItems(), lanes: LANES, now: NOW_YEAR };
     for (const l of lanes) {
       const n = items.filter((i: any) => i.lane === l.key).length;
       const b = document.createElement('button');
-      b.className = 'chip on'; b.style.setProperty('--c', l.color); b.innerHTML = `<i></i>${l.en}<small>${n}</small>`;
-      b.onclick = () => { on.has(l.key) ? on.delete(l.key) : on.add(l.key); b.classList.toggle('on'); render(); };
+      b.className = 'chip on'; b.dataset.k = l.key; b.style.setProperty('--c', l.color); b.innerHTML = `<i></i>${l.en}<small>${n}</small>`;
+      b.onclick = () => { pick(l.key); render(); };
       chips.appendChild(b);
     }
     document.querySelectorAll<HTMLButtonElement>('#presets button').forEach((b) => b.onclick = () => {
@@ -230,6 +238,7 @@ const data = { items: labItems(), lanes: LANES, now: NOW_YEAR };
     .strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 8px; }
     .strip .yt { width: 100%; aspect-ratio: 9/16; border-radius: 8px; margin: 0; }
     .strip .yt span { width: 34px; height: 24px; } .strip .yt span::after { left: 13px; top: 6px; border-width: 6px 0 6px 10px; }
+    .chip.all { font-weight: 600; }
   </style>
 </body>
 </html>

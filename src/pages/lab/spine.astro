@@ -3,8 +3,9 @@
 // roles and projects as rails beside them (like a git graph), a scrubber on the right
 // that shows where the busy years are.
 import LabNav from '../../components/LabNav.astro';
-import { labItems, LANES, NOW_YEAR } from '../../lib/lab';
-const data = { items: labItems(), lanes: LANES, now: NOW_YEAR };
+import { labItems, lanesIn, NOW_YEAR } from '../../lib/lab';
+const items = labItems();
+const data = { items, lanes: lanesIn(items), now: NOW_YEAR };
 ---
 <!doctype html>
 <html lang="en">
@@ -25,16 +26,23 @@ const data = { items: labItems(), lanes: LANES, now: NOW_YEAR };
     const { items, lanes, now } = JSON.parse(document.getElementById('data')!.textContent!);
     const color: Record<string, string> = Object.fromEntries(lanes.map((l: any) => [l.key, l.color]));
     const laneName: Record<string, string> = Object.fromEntries(lanes.map((l: any) => [l.key, l.en]));
-    const on = new Set(lanes.map((l: any) => l.key));
+    // Filters pick: click a kind to see only it, click more to add them, click again to drop it.
+    // Nothing picked shows everything.
+    const sel = new Set<string>(); const on = { has: (k: string) => !sel.size || sel.has(k) };
+    const sync = () => document.querySelectorAll<HTMLElement>('#chips .chip').forEach((c) =>
+      c.classList.toggle('on', c.dataset.k ? on.has(c.dataset.k) : !sel.size));
+    const pick = (k: string) => { sel.has(k) ? sel.delete(k) : sel.add(k); sync(); };
+    queueMicrotask(() => { const a = document.createElement('button'); a.className = 'chip all on'; a.textContent = 'All';
+      a.onclick = () => { sel.clear(); sync(); render(); }; document.getElementById('chips')!.prepend(a); });
     const feed = document.getElementById('feed')!, rails = document.getElementById('rails') as unknown as SVGSVGElement;
     const NS = 'http://www.w3.org/2000/svg';
     const spans = items.filter((i: any) => i.end).sort((a: any, b: any) => a.start - b.start);
     const colEnd: number[] = [], col = new Map();
     for (const s of spans) { let c = colEnd.findIndex((e) => e < s.start - 0.1); if (c < 0) { c = colEnd.length; colEnd.push(0); } colEnd[c] = s.end; col.set(s.id, c); }
 
-    document.getElementById('chips')!.append(...lanes.map((l: any) => { const b = document.createElement('button'); b.className = 'chip on';
+    document.getElementById('chips')!.append(...lanes.map((l: any) => { const b = document.createElement('button'); b.className = 'chip on'; b.dataset.k = l.key;
       b.style.setProperty('--c', l.color); b.innerHTML = `<i></i>${l.en}`;
-      b.onclick = () => { on.has(l.key) ? on.delete(l.key) : on.add(l.key); b.classList.toggle('on');
+      b.onclick = () => { pick(l.key);
         const go = () => render(); (document as any).startViewTransition ? (document as any).startViewTransition(go) : go(); }; return b; }));
 
     function card(i: any) {
@@ -130,6 +138,7 @@ const data = { items: labItems(), lanes: LANES, now: NOW_YEAR };
     .strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 8px; }
     .strip .yt { width: 100%; aspect-ratio: 9/16; border-radius: 8px; margin: 0; }
     .strip .yt span { width: 34px; height: 24px; } .strip .yt span::after { left: 13px; top: 6px; border-width: 6px 0 6px 10px; }
+    .chip.all { font-weight: 600; }
   </style>
 </body>
 </html>

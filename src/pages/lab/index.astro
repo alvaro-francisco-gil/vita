@@ -5,6 +5,7 @@ const designs = [
   ['lanes', 'A · Lanes', 'One row per kind of work, on a horizontal time axis you zoom and pan like a map. Bars for roles and degrees, dots for papers, talks and posts. Best for seeing what ran in parallel.'],
   ['metro', 'B · Metro', 'Roles and projects are coloured lines that branch off a trunk and rejoin it; everything else is a station. Vertical, newest on top, scroll down to go back. The most personal and distinctive.'],
   ['focus', 'C · Overview + detail', 'The whole career as a strip of dots on top; drag across any stretch and the cards below show only that stretch, with videos and pictures large. Best for exploring.'],
+  ['hybrid', 'E · Spine + Metro', 'D’s dark reading column, sticky years and scrubber, with B’s lines: every role, degree and project its own colour, branching off the trunk and rejoining it. Hover a line to light it up, click it to jump to where it starts.'],
   ['spine', 'D · Spine 2.0', 'What you liked, grown up: a reading column with sticky years, roles as rails beside it, cards that rise in as you scroll, and a scrubber on the right that shows the busy months.'],
 ];
 ---
@@ -12,8 +13,8 @@ const designs = [
 <html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex" /><title>Timeline designs</title></head>
 <body>
   <main>
-    <span>Varo Vita · lab</span><h1>Four timelines for Work & research</h1>
-    <p class="lede">Same data in each: 59 entries and the projects. Every one filters by kind; the chips are the filter.</p>
+    <span>Varo Vita · lab</span><h1>Five timelines for Work & research</h1>
+    <p class="lede">Same data in each: every Work & research entry and the projects. Every one filters by kind; the chips are the filter.</p>
     {designs.map(([k, t, d]) => <a class="d" href={`/lab/${k}/`}><h2>{t}</h2><p>{d}</p></a>)}
   </main>
   <LabNav current="" />
