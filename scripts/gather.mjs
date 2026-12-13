@@ -6,7 +6,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { homedir } from 'node:os';
 import {
-  fromProfessionalHistory, fromVaroVitaHistory, fromLifeMoments, fromProjects, fromProfiles,
+  fromProfessionalHistory, fromVaroVitaHistory, fromWork, fromLifeMoments, fromProjects, fromProfiles,
   fromLinkedInPost, fromBooks, fromCandidates, applyOverrides, applyProjectOverrides, foldByOrg, slug,
 } from './lib.mjs';
 import { download, youtubeFeed, ogImage, screenshot, siteIcon } from './media.mjs';
@@ -26,6 +26,13 @@ const write = (name, data) => {
 let entries = [];
 if (on('professional-history')) entries.push(...fromProfessionalHistory(read('professional', 'identity/history.md'), 'professional/identity/history.md'));
 if (on('varo-vita-history')) entries.push(...fromVaroVitaHistory(read('varo-vita', 'identity/history.md'), 'varo-vita/identity/history.md'));
+if (on('varo-vita-catalogue')) {
+  const dir = resolve(githubs, 'varo-vita/catalogue');
+  for (const f of readdirSync(dir, { recursive: true }).filter((f) => f.endsWith('.md')).sort()) {
+    const e = fromWork(readFileSync(resolve(dir, f), 'utf8'), `varo-vita/catalogue/${f}`);
+    if (e) entries.push(e);
+  }
+}
 if (on('life-moments')) entries.push(...fromLifeMoments(read('personal-data', 'life/timeline.md'), 'personal-data/life/timeline.md'));
 if (on('linkedin-posts')) {
   const dir = resolve(githubs, 'professional/posts/linkedin');
@@ -61,9 +68,13 @@ if (on('youtube')) {
 entries = entries.filter((e) => publish.sections.includes(e.section));
 let timeline = applyOverrides(entries, overrides);
 
-// Images: YouTube thumbnails and book covers, cached under public/media.
+// Images: song covers, YouTube thumbnails and book covers, cached under public/media.
 for (const e of timeline) {
-  if (e.youtube && await download(`https://i.ytimg.com/vi/${e.youtube}/hqdefault.jpg`, resolve(media, `yt/${e.youtube}.jpg`))) e.image = `/media/yt/${e.youtube}.jpg`;
+  if (e.cover) {
+    const file = resolve(media, `covers/${slug(e.title.en)}.jpg`);
+    if (await download(e.cover, file)) e.image = `/media/covers/${slug(e.title.en)}.jpg`;
+    delete e.cover;
+  } else if (e.youtube && await download(`https://i.ytimg.com/vi/${e.youtube}/hqdefault.jpg`, resolve(media, `yt/${e.youtube}.jpg`))) e.image = `/media/yt/${e.youtube}.jpg`;
   if (e.isbn) {
     const file = resolve(media, `books/${e.isbn}.jpg`);
     if (await download(`https://covers.openlibrary.org/b/isbn/${e.isbn}-M.jpg?default=false`, file)) e.image = `/media/books/${e.isbn}.jpg`;
@@ -102,7 +113,8 @@ write('timeline', timeline);
 
 if (on('projects')) {
   for (const p of projects) {
-    if (!p.url) continue;
+    // noImage: the project's picture shows someone who has not agreed to appear.
+    if (!p.url || overrides[p.id]?.noImage) continue;
     const file = resolve(media, `projects/${p.id}.jpg`);
     const og = existsSync(file) ? null : await ogImage(p.url);
     const ok = og ? await download(og, file) : existsSync(file);

@@ -54,6 +54,7 @@ export function table(markdown, heading) {
 const LINK_KINDS = [
   ['youtube', /youtube\.com|youtu\.be/],
   ['spotify', /open\.spotify\.com/],
+  ['applemusic', /music\.apple\.com/],
   ['doi', /doi\.org/],
   ['arxiv', /arxiv\.org/],
   ['linkedin', /linkedin\.com/],
@@ -138,6 +139,24 @@ export function fromVaroVitaHistory(md, source) {
   return out.filter(Boolean);
 }
 
+/**
+ * varo-vita/catalogue/<kind>/<slug>.md: one released work or public book, from its `| Key | Value |`
+ * table; only Public = yes. Credits stay in the record: other people are not named here.
+ */
+export function fromWork(md, source) {
+  const row = (key) => (new RegExp(`^\\| ${key} \\| (.*) \\|$`, 'm').exec(md) ?? [])[1] ?? '';
+  if (!/^yes$/i.test(clean(row('Public')))) return null;
+  const e = entry({ section: 'art', dateText: row('Released') || row('Begun'), endText: /being written/i.test(row('Status')) ? 'present' : '',
+    title: clean((/^# (.+)$/m.exec(md) ?? [])[1]), source, raw: row('Links') });
+  if (!e) return null;
+  e.kind = clean(row('Kind')).toLowerCase();
+  const about = clean(row('What') || row('Genre'));
+  if (about) e.body = { en: about };
+  const cover = clean(row('Cover'));
+  if (/^https:/.test(cover)) e.cover = cover;
+  return e;
+}
+
 /** personal-data/life/timeline.md: the ## Moments table; only rows with Public = yes. */
 export function fromLifeMoments(md, source) {
   return table(md, 'Moments')
@@ -206,6 +225,7 @@ export function fromProjects(md, source) {
       const p = {
         id: `project-${slug(name)}`,
         name,
+        kind: clean(r.Kind),
         what: { en: clean(r.What) },
         doors: clean(r.Doors).split(/,\s*/).filter(Boolean),
         source,

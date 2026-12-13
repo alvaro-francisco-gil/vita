@@ -2,10 +2,13 @@ import projectsData from '../../data/projects.json';
 import profilesData from '../../data/profiles.json';
 import { entries, type Entry, type Lang } from './timeline';
 
-export type Project = { id: string; name: string; what: Record<Lang, string>; doors: string[]; from?: string; to?: string; ongoing?: boolean; uncertain?: boolean; url?: string; image?: string; logo?: string; links?: { kind: string; url: string }[] };
+export type Project = { id: string; name: string; kind: string; what: Record<Lang, string>; doors: string[]; from?: string; to?: string; ongoing?: boolean; uncertain?: boolean; url?: string; image?: string; logo?: string; links?: { kind: string; url: string }[] };
 export const projects = projectsData as unknown as Project[];
 
 export const profiles = profilesData as { network: string; name: string; url: string; doors: string[] }[];
+
+/** Each door is a room of the same house: its own colours (Layout.astro), one structure. */
+export const ROOM: Partial<Record<DoorKey, string>> = { work: 'night', art: 'wine' };
 
 export type DoorKey = 'work' | 'art' | 'life' | 'projects' | 'timeline';
 
@@ -19,7 +22,7 @@ export const DOORS: Record<DoorKey, { title: Record<Lang, string>; blurb: Record
   },
   art: {
     title: { en: 'Art', es: 'Arte' },
-    blurb: { en: 'Songs, texts, books, podcasts and channels, signed Varo Vita.', es: 'Canciones, textos, libros, pódcasts y canales, firmados Varo Vita.' },
+    blurb: { en: 'Songs, books, podcasts and channels, signed Varo Vita.', es: 'Canciones, libros, pódcasts y canales, firmados Varo Vita.' },
     sections: ['art'],
     projectDoors: ['art'],
   },
@@ -83,3 +86,6 @@ export function projectsFor(door: DoorKey): Project[] {
   const wanted = DOORS[door].projectDoors;
   return projects.filter((p) => p.doors.some((d) => wanted.includes(d)));
 }
+
+/** A project's own address as a link, with the icon of where it lives. */
+export const homeLink = (url: string) => ({ kind: url.includes('open.spotify.com') ? 'spotify' : 'web', url });

@@ -102,3 +102,14 @@ test('roles at one organisation fold into one entry, with the gap between them k
   assert.equal(out[1].roles[0].title.en, 'Researcher, Boston');
   assert.equal(out[1].end, '2024-03');
 });
+
+import { fromWork } from '../scripts/lib.mjs';
+
+test('catalogue works: public only, and credits never come out', () => {
+  const md = (pub) => `# a song\n\n| | |\n|---|---|\n| Kind | Song |\n| Released | 2023-12-13 |\n| Genre | Techno |\n| Credits | Varo Vita and Someone Else |\n| Public | ${pub} |\n| Links | https://youtu.be/PsBJG0a9Kzs https://music.apple.com/es/album/x/1?i=2 |\n`;
+  const e = fromWork(md('yes'), 's');
+  assert.equal(e.kind, 'song'); assert.equal(e.date, '2023-12-13'); assert.equal(e.youtube, 'PsBJG0a9Kzs');
+  assert.deepEqual(e.links.map((l) => l.kind), ['youtube', 'applemusic']);
+  assert.ok(!JSON.stringify(e).includes('Someone'));
+  assert.equal(fromWork(md('no'), 's'), null);
+});

@@ -89,7 +89,7 @@
     "en": "Platform architecture consultant, Zeitgeist Labs",
     "es": "Consultor de arquitectura de plataforma, Zeitgeist Labs"
   },
-  "art-2026-12-12-recorded-a-song-with-adri": {
+  "art-2026-12-12-recorded-a-new-song": {
     "en": "Records a new song",
     "es": "Graba una canción nueva"
   },
@@ -116,10 +116,6 @@
   "project-cultuvilla": {
     "en": "A platform for cultural events in depopulating Spanish villages, piloted in Matabuena",
     "es": "Una plataforma de eventos culturales para los pueblos de la España vaciada, con piloto en Matabuena"
-  },
-  "project-reflexiones-entre-lineas": {
-    "en": "A podcast",
-    "es": "Un pódcast"
   },
   "project-powervaro": {
     "en": "His YouTube channel",
@@ -338,12 +334,32 @@
     "es": "Un pódcast planeado con un amigo"
   },
   "project-ecos-del-azar": {
-    "es": "Un pódcast grabado con un amigo; el primer episodio, en noviembre de 2023"
+    "es": "Un pódcast grabado con un amigo; el primer episodio, en noviembre de 2023",
+    "en": "A podcast recorded with a friend; the first episode, in November 2023"
   },
   "project-podcar": {
     "es": "Un pódcast con amigos"
   },
   "project-martir": {
-    "es": "Su alter ego para la música y los tatuajes; el EP A piece of M salió en noviembre de 2023"
+    "es": "Su alter ego para la música y los tatuajes; el EP A piece of M salió en noviembre de 2023",
+    "en": "His alter ego for music and tattoos; the EP A piece of M came out in November 2023"
+  },
+  "art-2023-12-13-flores-marchitas": {
+    "body": {
+      "en": "Indie rock",
+      "es": "Rock independiente"
+    }
+  },
+  "art-2021-10-how-many-cuantos-soy": {
+    "en": "How many? / ¿Cuántos soy?",
+    "es": "¿Cuántos soy? / How many?",
+    "body": {
+      "en": "A book he is writing: a conversation between his selves, each chapter written in a different state. Since December 2026 one of the voices is artificial.",
+      "es": "Un libro que está escribiendo: una conversación entre sus yoes, cada capítulo escrito en un estado distinto. Desde diciembre de 2026, una de las voces es artificial."
+    }
+  },
+  "project-entre-lineas": {
+    "es": "Dos amigos charlan sin filtro sobre los libros que leen; tres episodios",
+    "noImage": true
   }
 }

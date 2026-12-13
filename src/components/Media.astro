@@ -1,12 +1,13 @@
 ---
-// A YouTube thumbnail that becomes the player on click (nothing loads from YouTube before),
-// or a plain image.
-interface Props { image?: string; youtube?: string; alt: string; kind?: 'wide' | 'cover' | 'figure'; credit?: string }
-const { image, youtube, alt, kind = 'wide', credit } = Astro.props;
+// A thumbnail or cover that becomes the player on click (nothing loads from YouTube or Apple
+// Music before), or a plain image.
+interface Props { image?: string; youtube?: string; alt: string; kind?: 'wide' | 'cover' | 'figure' | 'square'; credit?: string; /** An Apple Music link, played there when there is no YouTube. */ music?: string }
+const { image, youtube, alt, kind = 'wide', credit, music } = Astro.props;
+const player = youtube ? `https://www.youtube-nocookie.com/embed/${youtube}?autoplay=1` : music?.replace('//music.', '//embed.music.');
 ---
-{youtube ? (
-  <button class="yt" data-yt={youtube} aria-label={`Play: ${alt}`}>
-    <img src={image ?? `https://i.ytimg.com/vi/${youtube}/hqdefault.jpg`} alt={alt} loading="lazy" />
+{player ? (
+  <button class:list={['yt', kind]} data-player={player} aria-label={`Play: ${alt}`}>
+    <img src={image} alt={alt} loading="lazy" />
     <span class="play" aria-hidden="true"></span>
   </button>
 ) : image ? (
@@ -16,6 +17,7 @@ const { image, youtube, alt, kind = 'wide', credit } = Astro.props;
 <style is:global>
   .yt { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 4px; overflow: hidden; cursor: pointer; background: #000; }
   .yt img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .92; }
+  .yt.square { aspect-ratio: 1; }
   .yt:hover img { opacity: 1; }
   .yt .play { position: absolute; inset: 0; margin: auto; width: 56px; height: 40px; border-radius: 10px; background: rgba(20,20,20,.75); }
   .yt .play::after { content: ''; position: absolute; left: 22px; top: 11px; border-style: solid; border-width: 9px 0 9px 15px; border-color: transparent transparent transparent #fff; }
@@ -23,12 +25,15 @@ const { image, youtube, alt, kind = 'wide', credit } = Astro.props;
   .img.wide { width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 4px; display: block; }
   .img.figure { width: 100%; max-height: 280px; object-fit: contain; background: #fff; padding: 8px; border-radius: 4px; display: block; }
   .credit { display: block; margin-top: 4px; font-size: 11.5px; color: var(--mute); }
+  .img.square { width: 100%; max-width: 260px; aspect-ratio: 1; object-fit: cover; border-radius: 4px; display: block; }
   .img.cover { width: 64px; height: 96px; object-fit: cover; border-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
 </style>
 <script>
   document.addEventListener('click', (ev) => {
     const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('button.yt');
     if (!b || b.querySelector('iframe')) return;
-    b.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="YouTube"></iframe>`;
+    const f = document.createElement('iframe');
+    f.src = b.dataset.player!; f.title = b.getAttribute('aria-label')!; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
+    b.replaceChildren(f);
   });
 </script>

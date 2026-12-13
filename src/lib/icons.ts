@@ -13,6 +13,7 @@ const web = {
 const BY_KIND: Record<string, { path: string; hex: string }> = {
   youtube: si.siYoutube,
   spotify: si.siSpotify,
+  applemusic: si.siApplemusic,
   github: si.siGithub,
   goodreads: si.siGoodreads,
   strava: si.siStrava,
@@ -38,6 +39,6 @@ export function icon(kindOrNetwork: string) {
 }
 
 export const LINK_LABEL: Record<string, string> = {
-  youtube: 'YouTube', spotify: 'Spotify', doi: 'DOI', arxiv: 'arXiv', linkedin: 'LinkedIn', github: 'GitHub',
+  youtube: 'YouTube', spotify: 'Spotify', applemusic: 'Apple Music', doi: 'DOI', arxiv: 'arXiv', linkedin: 'LinkedIn', github: 'GitHub',
   appstore: 'App Store', googleplay: 'Google Play', goodreads: 'Goodreads', web: 'Web',
 };

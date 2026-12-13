@@ -1,8 +1,9 @@
 {
-  "_comment": "What goes public. A source or section is added the first time Álvaro approves it (docs/decisions/publish-gate.md). 2026-12-13: Álvaro asked to add everything first and trim afterwards. Later the same day he took posts off: they are not that important.",
+  "_comment": "What goes public. A source or section is added the first time Álvaro approves it (docs/decisions/publish-gate.md). 2026-12-13: Álvaro asked to add everything first and trim afterwards. Later the same day he took posts off: they are not that important. 2026-12-14: the Varo Vita catalogue (released songs, public books), with his go for the Art page.",
   "sources": {
     "professional-history": true,
     "varo-vita-history": true,
+    "varo-vita-catalogue": true,
     "life-moments": true,
     "projects": true,
     "profiles": true,

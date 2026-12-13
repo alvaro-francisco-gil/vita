@@ -21,9 +21,9 @@ const { lang, door } = Astro.props as { lang: Lang; door: DoorKey | '' };
 const title = door ? `${DOORS[door].title[lang]} · Varo Vita` : 'Varo Vita';
 const description = door ? DOORS[door].blurb[lang] : UI.intro[lang];
 ---
-<Layout lang={lang} door={door || undefined} title={title} description={description} night={door === 'work'}>
+<Layout lang={lang} door={door || undefined} title={title} description={description}>
   {door === '' && <Home lang={lang} />}
   {door === 'timeline' && <Timeline lang={lang} />}
-  {door === 'work' && <Path lang={lang} />}
-  {door && door !== 'timeline' && door !== 'work' && <Door lang={lang} door={door} />}
+  {(door === 'work' || door === 'art') && <Path lang={lang} door={door} />}
+  {(door === 'life' || door === 'projects') && <Door lang={lang} door={door} />}
 </Layout>

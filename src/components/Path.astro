@@ -1,20 +1,21 @@
 ---
-// Work & research as a line down the middle (Álvaro, 2026-12-14). Left, chapters: studies,
-// organisations, projects. Right, moments: papers, talks, events. Each year opens with what
+// A door as a line down the middle (Álvaro, 2026-12-14). Left, chapters: what lasts. Right,
+// moments: what has one date. Each year opens with what
 // was still running from before. The filter shows one kind at a time, or all.
 import Media from './Media.astro';
 import Links from './Links.astro';
 import Icon from './Icon.astro';
-import { KINDS, kinds, length, thisYear, yearOf, years, type Chapter } from '../lib/path';
+import { KINDS, length, pathFor, thisYear, yearOf, type Chapter } from '../lib/path';
 import { BIRTH_YEAR, formatDate, formatSpan, type Lang } from '../lib/timeline';
-import { DOORS, UI, profiles } from '../lib/site';
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+import { DOORS, UI, profiles, type DoorKey } from '../lib/site';
+interface Props { lang: Lang; door: DoorKey }
+const { lang, door } = Astro.props;
+const { years, undated, kinds } = pathFor(door);
 const t = {
   en: { all: 'All', chapters: 'Chapters', moments: 'Moments', age: 'age', until: 'until', from: 'from', still: 'still going', allYear: 'all year', cofounder: 'Co-founder' },
   es: { all: 'Todo', chapters: 'Capítulos', moments: 'Momentos', age: 'edad', until: 'hasta', from: 'desde', still: 'en marcha', allYear: 'todo el año', cofounder: 'Cofundador' },
 }[lang];
-const mine = profiles.filter((p) => p.doors.includes('work'));
+const mine = profiles.filter((p) => p.doors.includes(door));
 const today = new Date().toISOString().slice(0, 10);
 const human = (m: number) => {
   const y = Math.floor(m / 12), r = m % 12;
@@ -30,10 +31,10 @@ const state = (s: { date: string; end?: string; ongoing?: boolean }, year: numbe
 const first = (c: { links?: { url: string }[] }) => c.links?.[0]?.url;
 const roles = (c: Chapter) => c.stints.filter((s) => s.title);
 ---
-<div class="path">
+<div class:list={['path', door]}>
   <header>
-    <span class="eyebrow">{DOORS.work.title[lang]}</span>
-    <h1>Álvaro Francisco Gil</h1>
+    <span class="eyebrow">{DOORS[door].title[lang]}</span>
+    <h1>{door === 'art' ? 'Varo Vita' : 'Álvaro Francisco Gil'}</h1>
     {mine.length > 0 && <p class="profiles">{mine.map((p) => <a href={p.url} rel="me noopener" target="_blank" title={p.network}><Icon kind={p.network} label={p.network} size={20} /></a>)}</p>}
   </header>
   <nav class="chips">
@@ -78,22 +79,22 @@ const roles = (c: Chapter) => c.stints.filter((s) => s.title);
                     {roles(c).map((r) => <li><b>{r.title![lang]}</b>{roles(c).length > 1 && <small>{formatSpan(r, lang)}</small>}{r.body && <p>{r.body[lang]}</p>}</li>)}
                   </ul>
                 )}
-                {(() => { const l = length(c); return (
+                {(c.end || c.ongoing) && (() => { const l = length(c); return (
                   <div class="len"><div class="track"><div style={`width:${l.share}%`}>{l.parts.map((p) => <i style={`left:${p.left}%;width:${p.width}%`}></i>)}</div></div><small>{human(l.months)}{c.ongoing && `, ${t.still}`}</small></div>
                 ); })()}
                 {c.body && <p>{c.body[lang]}</p>}
-                {c.image && <div class="media"><Media image={c.image} alt={c.title[lang]} /></div>}
+                {c.image && <div class="media"><Media image={c.image} alt={c.title[lang]} kind={c.kind === 'podcasts' ? 'square' : 'wide'} /></div>}
                 <Links links={c.links} />
               </article>
             ))}
           </div>
           <div class="right">
             {y.moments.map((m) => (
-              <article class="moment" data-kind={m.section} style={`--c:var(--${m.section})`}>
-                {(m.image || m.youtube) && <div class="media"><Media image={m.image} youtube={m.youtube} alt={m.title[lang]} credit={m.credit?.[lang]} /></div>}
+              <article class="moment" data-kind={m.kind} style={`--c:var(--${m.kind})`}>
+                {(m.image || m.youtube) && <div class="media"><Media image={m.image} youtube={m.youtube} alt={m.title[lang]} credit={m.credit?.[lang]} kind={m.kind === 'songs' ? 'square' : 'wide'} music={m.links?.find((l) => l.kind === 'applemusic')?.url} /></div>}
                 <div class="head">
                   {m.logo && <img class="logo sm" src={m.logo} alt={m.org ?? ''} title={m.org} />}
-                  <small><em>{KINDS[m.section][lang]}</em>{formatDate(m.date, lang)}{m.uncertain && ` ${UI.approx[lang]}`}{m.date > today && ` · ${UI.upcoming[lang]}`}</small>
+                  <small><em>{KINDS[m.kind][lang]}</em>{formatDate(m.date, lang)}{m.uncertain && ` ${UI.approx[lang]}`}{m.date > today && ` · ${UI.upcoming[lang]}`}</small>
                 </div>
                 <h3>{first(m) ? <a href={first(m)} target="_blank" rel="noopener">{m.title[lang]}</a> : m.title[lang]}</h3>
                 {m.body && <p>{m.body[lang] ?? m.body.en}</p>}
@@ -104,6 +105,18 @@ const roles = (c: Chapter) => c.stints.filter((s) => s.title);
         </div>
       </section>
     ))}
+    {undated.length > 0 && (
+      <section class="year">
+        <h2 class="marker undated"><span><small>{UI.undated[lang]}</small></span></h2>
+        <div class="cols"><div class="left">
+          {undated.map((p) => (
+            <article class="small" data-kind={p.kind} style={`--c:var(--${p.kind})`}>
+              <h3>{p.name}</h3><p>{p.what[lang]}</p>
+            </article>
+          ))}
+        </div></div>
+      </section>
+    )}
   </div>
 </div>
 <script>
@@ -151,6 +164,7 @@ const roles = (c: Chapter) => c.stints.filter((s) => s.title);
     article { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 50%; }
     @keyframes rise { from { opacity: 0; transform: translateY(20px); } }
   }
+  .art h1, .art h3 { font-style: italic; } .art .moment h3 { font-size: 22px; }
   .chapter { padding: 16px 18px; background: color-mix(in srgb, var(--card) 70%, var(--paper)); border: 1px solid color-mix(in srgb, var(--c) 40%, var(--rule)); }
   .moment { padding: 14px 16px; background: var(--card); border: 1px solid var(--rule); }
   .small { padding: 0 2px 0 14px; border-left: 2px solid color-mix(in srgb, var(--c) 60%, var(--rule)); border-radius: 0; }

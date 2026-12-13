@@ -4,7 +4,7 @@ import Media from './Media.astro';
 import Links from './Links.astro';
 import Icon from './Icon.astro';
 import { formatDate, type Lang } from '../lib/timeline';
-import { DOORS, SECTION_TITLES, UI, entriesFor, projectsFor, profiles, type DoorKey } from '../lib/site';
+import { DOORS, SECTION_TITLES, UI, entriesFor, homeLink, projectsFor, profiles, type DoorKey } from '../lib/site';
 interface Props { lang: Lang; door: DoorKey }
 const { lang, door } = Astro.props;
 const d = DOORS[door];
@@ -31,7 +31,7 @@ const span = (from?: string, to?: string, ongoing?: boolean) =>
           <span class="when">{span(p.from, p.to, p.ongoing)}{p.uncertain && ` ${UI.approx[lang]}`}</span>
           <span class="pname">{p.url ? <a href={p.url} target="_blank" rel="noopener">{p.name}</a> : p.name}</span>
           <span class="what">{p.what[lang]}</span>
-          <Links links={[...(p.url ? [{ kind: 'web', url: p.url }] : []), ...(p.links ?? [])]} />
+          <Links links={[...(p.url ? [homeLink(p.url)] : []), ...(p.links ?? [])]} />
         </article>
       ))}
     </div>

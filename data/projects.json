@@ -2,6 +2,7 @@
   {
     "id": "project-social-energy-lab",
     "name": "Social Energy Lab",
+    "kind": "research",
     "what": {
       "en": "Research software and data for a social-energy study",
       "es": "Software y datos de investigación para un estudio sobre la energía social"
@@ -17,6 +18,7 @@
   {
     "id": "project-ghostaff",
     "name": "Ghostaff",
+    "kind": "app",
     "what": {
       "en": "A team of AI agents for small companies, grouped into departments, that runs their routine work and brings people only their decisions",
       "es": "Un equipo de agentes de IA para pequeñas empresas, organizado en departamentos, que se ocupa del trabajo rutinario y solo lleva a las personas sus decisiones"
@@ -35,6 +37,7 @@
   {
     "id": "project-ecomania",
     "name": "Ecomanía",
+    "kind": "app",
     "what": {
       "en": "An idea for an ecology app with shareable profiles",
       "es": "Una idea para una app de ecología con perfiles que se pueden compartir"
@@ -46,8 +49,26 @@
     "from": "2026-05"
   },
   {
+    "id": "project-sobremesa",
+    "name": "Sobremesa",
+    "kind": "magazine",
+    "what": {
+      "en": "His bilingual online literary magazine",
+      "es": "Su revista literaria bilingüe en línea"
+    },
+    "doors": [
+      "art",
+      "work"
+    ],
+    "source": "varo-vita/identity/projects.md",
+    "from": "2026-04",
+    "ongoing": true,
+    "uncertain": true
+  },
+  {
     "id": "project-cultuvilla",
     "name": "Cultuvilla",
+    "kind": "app",
     "what": {
       "en": "A platform for cultural events in depopulating Spanish villages, piloted in Matabuena",
       "es": "Una plataforma de eventos culturales para los pueblos de la España vaciada, con piloto en Matabuena"
@@ -65,6 +86,7 @@
   {
     "id": "project-poweranchoas",
     "name": "PowerAnchoas",
+    "kind": "channel",
     "what": {
       "en": "Streaming Pokémon card pack openings on Twitch",
       "es": "Directos en Twitch abriendo sobres de cartas Pokémon"
@@ -79,6 +101,7 @@
   {
     "id": "project-lectoemocion",
     "name": "Lectoemoción",
+    "kind": "app",
     "what": {
       "en": "Reading games for children",
       "es": "Juegos de lectura para niños"
@@ -92,6 +115,7 @@
   {
     "id": "project-ordago",
     "name": "Órdago",
+    "kind": "app",
     "what": {
       "en": "A community app for mus players: finding games, tournaments, pairings",
       "es": "Una app para la comunidad del mus: encontrar partidas, torneos, emparejamientos"
@@ -119,6 +143,7 @@
   {
     "id": "project-wizards-academy",
     "name": "Wizards Academy",
+    "kind": "venture",
     "what": {
       "en": "A teaching venture with two friends",
       "es": "Un proyecto educativo con dos amigos"
@@ -132,6 +157,7 @@
   {
     "id": "project-opalo",
     "name": "Ópalo",
+    "kind": "podcast",
     "what": {
       "en": "A podcast planned with a friend",
       "es": "Un pódcast planeado con un amigo"
@@ -144,24 +170,26 @@
     "uncertain": true
   },
   {
-    "id": "project-reflexiones-entre-lineas",
-    "name": "Reflexiones entre líneas",
+    "id": "project-entre-lineas",
+    "name": "Entre Líneas",
+    "kind": "podcast",
     "what": {
-      "en": "A podcast",
-      "es": "Un pódcast"
+      "en": "Two friends talk without filter about the books they read; three episodes",
+      "es": "Dos amigos charlan sin filtro sobre los libros que leen; tres episodios"
     },
     "doors": [
       "art"
     ],
     "source": "varo-vita/identity/projects.md",
     "from": "2023-11",
-    "uncertain": true
+    "url": "https://open.spotify.com/show/72DkAWQFRPJrTqSBMpr683"
   },
   {
     "id": "project-ecos-del-azar",
     "name": "Ecos del azar",
+    "kind": "podcast",
     "what": {
-      "en": "A podcast recorded with a friend; first episode recorded 2023-11-22",
+      "en": "A podcast recorded with a friend; the first episode, in November 2023",
       "es": "Un pódcast grabado con un amigo; el primer episodio, en noviembre de 2023"
     },
     "doors": [
@@ -173,6 +201,7 @@
   {
     "id": "project-podcar",
     "name": "Podcar",
+    "kind": "podcast",
     "what": {
       "en": "A podcast with friends",
       "es": "Un pódcast con amigos"
@@ -186,8 +215,9 @@
   {
     "id": "project-martir",
     "name": "Mártir",
+    "kind": "music",
     "what": {
-      "en": "His alter ego for music and tattoos; the EP A piece of M came out in 2023-11",
+      "en": "His alter ego for music and tattoos; the EP A piece of M came out in November 2023",
       "es": "Su alter ego para la música y los tatuajes; el EP A piece of M salió en noviembre de 2023"
     },
     "doors": [
@@ -200,6 +230,7 @@
   {
     "id": "project-powervaro",
     "name": "PowerVaro",
+    "kind": "channel",
     "what": {
       "en": "His YouTube channel",
       "es": "Su canal de YouTube"
@@ -208,19 +239,5 @@
       "art"
     ],
     "source": "varo-vita/identity/projects.md"
-  },
-  {
-    "id": "project-sobremesa",
-    "name": "Sobremesa",
-    "what": {
-      "en": "His bilingual online literary magazine",
-      "es": "Su revista literaria bilingüe en línea"
-    },
-    "doors": [
-      "art",
-      "work"
-    ],
-    "source": "varo-vita/identity/projects.md",
-    "ongoing": true
   }
 ]

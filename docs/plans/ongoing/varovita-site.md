@@ -121,7 +121,12 @@ section's sources are.
     the work: talk videos, project sites, a figure from each open paper (`data/figures.json`);
   - projects with a public address get a full card, smaller ones one line;
   - La Anduela belongs to Life.
-- Next for the look: whether Art, Life and the mixed timeline take the same dark look.
+- 2026-12-14: **one house, different rooms** (Álvaro's go): every door gets the same centre line
+  in its own colours. Work is night, **Art is wine** and built: the three released songs with
+  covers and players, *How many?*, podcasts, channels, Sobremesa, Mártir, gathered from
+  `varo-vita`'s catalogue. Life is next, once he has reviewed the draft moments. Waiting on
+  him: whether the PowerVaro channel found is his, which unfinished books show, whether the
+  other musicians and the podcast's co-host may be named and shown.
 
 ## Open questions
 

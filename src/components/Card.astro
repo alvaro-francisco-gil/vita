@@ -9,7 +9,7 @@ const today = new Date().toISOString().slice(0, 10);
 const isBook = e.section === 'reading';
 ---
 <article class={`card s-${e.section} ${isBook ? 'book' : ''} ${e.draft ? 'draft' : ''}`}>
-  {!isBook && <Media image={e.image} youtube={e.youtube} alt={e.title[lang]} credit={e.credit?.[lang]} />}
+  {!isBook && <Media image={e.image} youtube={e.youtube} alt={e.title[lang]} credit={e.credit?.[lang]} kind={e.kind === 'song' ? 'square' : 'wide'} music={e.links?.find((l) => l.kind === 'applemusic')?.url} />}
   <div class="row">
     {isBook && e.image && <Media image={e.image} alt={e.title[lang]} kind="cover" />}
     <div class="txt">

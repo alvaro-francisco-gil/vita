@@ -38,11 +38,12 @@ ahead: `docs/plans/ongoing/varovita-site.md`.
   generated and committed; **committing them publishes them**. `data/drafts.json` is
   git-ignored and only ever local.
 - `scripts/media.mjs`: public feeds and images, cached in `public/media/`.
-- `src/components/`: `Path` (Work & research, the centre line; its data in `src/lib/path.ts`),
+- `src/components/`: `Path` (the centre line of Work & research and Art; its data in
+  `src/lib/path.ts`),
   `Timeline` (the scrolling spine), `Door`, `Card`, `Media` (YouTube loads
   only on click, from youtube-nocookie), `Icon` (Simple Icons; LinkedIn drawn locally).
 - `src/`: the Astro site. `src/lib/site.ts` defines the doors (work & research, art, life,
-  projects, timeline): which sections and which projects each shows. `src/pages/[...path].astro`
+  projects, timeline), their rooms (`ROOM`, colours in `Layout.astro`): which sections and which projects each shows. `src/pages/[...path].astro`
   builds every door in both languages. `src/pages/llms.txt.ts` and `src/pages/timeline.json.ts` serve agents.
 
 ## Rules

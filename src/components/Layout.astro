@@ -1,9 +1,9 @@
 ---
 import type { Lang } from '../lib/timeline';
 import Icon from './Icon.astro';
-import { DOORS, UI, href, profiles, type DoorKey } from '../lib/site';
-interface Props { lang: Lang; door?: DoorKey; title: string; description: string; night?: boolean }
-const { lang, door, title, description, night = false } = Astro.props;
+import { DOORS, ROOM, UI, href, profiles, type DoorKey } from '../lib/site';
+interface Props { lang: Lang; door?: DoorKey; title: string; description: string }
+const { lang, door, title, description } = Astro.props;
 const other: Lang = lang === 'en' ? 'es' : 'en';
 ---
 <!doctype html>
@@ -17,7 +17,7 @@ const other: Lang = lang === 'en' ? 'es' : 'en';
     <link rel="alternate" hreflang="es" href={href('es', door)} />
     <link rel="alternate" type="application/json" href="/timeline.json" title="Timeline (JSON)" />
   </head>
-  <body class={night ? 'night' : undefined}>
+  <body class={door && ROOM[door]}>
     <header class="bar">
       <a class="name" href={href(lang)}>Varo Vita</a>
       <nav class="doors">
@@ -45,8 +45,10 @@ const other: Lang = lang === 'en' ? 'es' : 'en';
   @media (prefers-color-scheme: dark) {
     :root { --paper: #151412; --ink: #ece7df; --mute: #8f897f; --rule: #2e2b27; --card: #1c1a18; }
   }
-  body.night { --paper: #0f1012; --ink: #ecebe7; --mute: #85837c; --rule: #25262a; --card: #15161a;
+  .night { --paper: #0f1012; --ink: #ecebe7; --mute: #85837c; --rule: #25262a; --card: #15161a;
     --study: #5b92d8; --work: #62a470; --projects: #3fb0a8; --research: #a27ccb; --talks: #d1ab4c; --videos: #d95b4e; --events: #dc8d5f; color-scheme: dark; }
+  .wine { --paper: #1a0b10; --ink: #f6e9e6; --mute: #a98088; --rule: #3a1d25; --card: #241117;
+    --songs: #f0877f; --books: #e8c07a; --podcasts: #c78fd0; --channels: #7fb6c9; --magazines: #a9c187; --music: #f0877f; --art: #d9a0ab; color-scheme: dark; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--paper); color: var(--ink);
     font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
