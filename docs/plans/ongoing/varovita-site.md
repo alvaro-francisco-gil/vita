@@ -52,6 +52,12 @@ section's sources are.
 - **The figure's look is open.** A sculptural body (plaster or marble, tattoos as ink) is a
   starting point to explore with the designer, not a choice.
 
+- **Sections first, the full timeline as one view** (Álvaro, 2026-12-13): the mixed
+  timeline is good for checking everything and stays as a view, but people won't want
+  everything, and the personal side should not share a page with work. Each category gets
+  its own emphasis, with images, and links out to everywhere the work lives: YouTube,
+  LinkedIn, Spotify, papers, "connect everything possible".
+
 ## Approach (proposed 2026-12-13; the parts under Decided are his)
 
 - **One dated record behind everything.** Every item, from a song or a paper to a tattoo or a

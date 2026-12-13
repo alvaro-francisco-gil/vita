@@ -11,6 +11,18 @@
     "source": "personal-data/life/timeline.md"
   },
   {
+    "id": "life-2014-his-parents-separate",
+    "date": "2014",
+    "precision": "year",
+    "section": "life",
+    "title": {
+      "en": "His parents separate; he is 14",
+      "es": "Sus padres se separan; tiene 14 años"
+    },
+    "source": "personal-data/life/timeline.md",
+    "uncertain": true
+  },
+  {
     "id": "study-2018-09-bachelor-s-degree-grado-software-engineering-universidad-pol",
     "date": "2018-09",
     "precision": "month",
