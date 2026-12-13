@@ -1,13 +1,13 @@
 # A public vita: as open as possible about himself, never about others
 
-**Summary:** varovita.md publishes as much of Álvaro's own life as he will allow, source by source, leaning open; nothing about other people without their consent
+**Summary:** varovita.art publishes as much of Álvaro's own life as he will allow, source by source, leaning open; nothing about other people without their consent
 **Binds:** data/publish.json, scripts/gather.mjs, data/timeline.json
 **Recheck:** 2027-06-13
 **Date:** 2026-12-13 (moved here from `varo-vita` the same day)
 
 ## Context
 
-Álvaro wants varovita.md to hold all his data, consumable by people and agents: his work,
+Álvaro wants varovita.art to hold all his data, consumable by people and agents: his work,
 his writing, his music, and the story of each day, what he listened to, his habits. The
 default privacy pick (publish only approved sources, delayed and summarised) was offered on
 2026-12-13; he answered that he wants to go as public as possible, because that openness is

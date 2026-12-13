@@ -1,8 +1,8 @@
-# varovita.md: a vita you can walk through, with a body that ages
+# varovita.art: a vita you can walk through, with a body that ages
 
 **Priority:** medium
 **Gate:** none
-**Next:** Álvaro: review everything on the local site (`pnpm review`), trim and confirm drafts, send the missing profile URLs, buy varovita.md
+**Next:** Álvaro: review everything on the local site (`pnpm review`), trim and confirm drafts, send the missing profile URLs
 
 ## What he wants (Álvaro, 2026-12-13)
 
@@ -21,7 +21,7 @@ proper tools and is willing to pay a designer.
   date he got it.
 
 **One site, two doors** (Álvaro, 2026-12-13): the Álvaro Francisco Gil side (research, work,
-the professional record) is a set of sections inside varovita.md, not a second site.
+the professional record) is a set of sections inside varovita.art, not a second site.
 `alvaro.md` opens those sections inside Varo Vita. The professional side was first planned in
 `professional` (`docs/plans/ideas/personal-website.md`), which now keeps only where that
 section's sources are.
@@ -122,4 +122,4 @@ section's sources are.
 - `[unknown: the year his parents separated]`
 - `[unknown: hosting; Cloudflare Pages is the pick, since alvaro.md's DNS moves there anyway]`
 - `[unknown: which designer or studio, and which scanning studio]`
-- varovita.md was free on 2026-12-13 (whois, nic.md); not yet bought.
+- The address is varovita.art, ordered at Netim on 2026-12-14 (it replaced varovita.md, never bought); `[unknown: whois shows it registered]`.

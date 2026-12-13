@@ -2,7 +2,7 @@
 
 ## What this repo is
 
-The website at **varovita.md** (`alvaro.md` opens its Álvaro Francisco Gil sections): the
+The website at **varovita.art** (`alvaro.md` opens its Álvaro Francisco Gil sections): the
 life of Álvaro Francisco Gil, Varo Vita, as one dated timeline, in English and Spanish,
 for people and for agents. **This repo is public.** It holds the site and the public data
 gathered for it, nothing else. The plan, with the 3D figure that ages and the tattoos still

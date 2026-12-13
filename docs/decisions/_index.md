@@ -7,5 +7,5 @@ open the file for the why. `decisions-index.js --for` lists the decisions a bran
 
 | Decision | Summary | Binds | Recheck |
 |---|---|---|---|
-| [public-vita](public-vita.md) | varovita.md publishes as much of Álvaro's own life as he will allow, source by source, leaning open; nothing about other people without their consent | `data/publish.json`, `scripts/gather.mjs`, `data/timeline.json` | 2027-06-13 |
+| [public-vita](public-vita.md) | varovita.art publishes as much of Álvaro's own life as he will allow, source by source, leaning open; nothing about other people without their consent | `data/publish.json`, `scripts/gather.mjs`, `data/timeline.json` | 2027-06-13 |
 | [publish-gate](publish-gate.md) | data reaches the site only through scripts/gather.mjs into the committed data/timeline.json; a source or section goes public the first time Álvaro approves it, and after that flows | `scripts/gather.mjs`, `scripts/lib.mjs`, `data/publish.json`, `data/overrides.json`, `data/timeline.json` | 2027-06-13 |

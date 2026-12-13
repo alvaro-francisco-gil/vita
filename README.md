@@ -1,6 +1,6 @@
 # vita
 
-The website at **varovita.md**: the life of Álvaro Francisco Gil, Varo Vita, as one dated
+The website at **varovita.art**: the life of Álvaro Francisco Gil, Varo Vita, as one dated
 timeline, for people and for agents. English at `/`, Spanish at `/es/`; agents read
 `/llms.txt` and `/timeline.json`.
 
