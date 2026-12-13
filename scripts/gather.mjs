@@ -113,8 +113,16 @@ write('timeline', timeline);
 
 if (on('projects')) {
   for (const p of projects) {
-    // noImage: the project's picture shows someone who has not agreed to appear.
-    if (!p.url || overrides[p.id]?.noImage) continue;
+    if (!p.url) continue;
+    // A channel's own videos stand for it, instead of a page preview.
+    const channel = /youtube\.com\/channel\/([\w-]+)/.exec(p.url)?.[1];
+    if (channel) {
+      p.videos = [];
+      for (const v of await youtubeFeed(channel)) {
+        if (await download(`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`, resolve(media, `yt/${v.id}.jpg`))) p.videos.push({ title: v.title, youtube: v.id, date: v.published, image: `/media/yt/${v.id}.jpg` });
+      }
+      continue;
+    }
     const file = resolve(media, `projects/${p.id}.jpg`);
     const og = existsSync(file) ? null : await ogImage(p.url);
     const ok = og ? await download(og, file) : existsSync(file);

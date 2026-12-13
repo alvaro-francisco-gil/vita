@@ -5,7 +5,7 @@ const entries = all.filter((e) => !e.draft);
 
 export function GET() {
   const lines = entries.map(
-    (e) => `- ${formatSpan(e, 'en')} [${e.section}] ${e.title.en}${e.roles ? `: ${e.roles.map((r) => `${r.title.en} (${formatSpan(r, 'en')})`).join('; ')}` : ''}`,
+    (e) => `- ${formatSpan(e, 'en')} [${e.section}] ${e.title.en}${e.with ? `, with ${e.with}` : ''}${e.roles ? `: ${e.roles.map((r) => `${r.title.en} (${formatSpan(r, 'en')})`).join('; ')}` : ''}`,
   );
   const body = `# Varo Vita
 

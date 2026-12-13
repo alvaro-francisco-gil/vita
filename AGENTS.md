@@ -53,7 +53,7 @@ ahead: `docs/plans/ongoing/varovita-site.md`.
   `data/timeline.json` diff before committing it.
 - **As public as possible about him, never about others**
   ([public-vita](docs/decisions/public-vita.md)): no one else is named or described without
-  their consent; family moments say only that they happened. Never money, contracts,
+  their consent, which his artistic collaborators have given; family moments say only that they happened. Never money, contracts,
   credentials, or where to find him in person.
 - **A wrong fact is fixed in its source repo, then gathered again.** Never edit
   `data/timeline.json` by hand.

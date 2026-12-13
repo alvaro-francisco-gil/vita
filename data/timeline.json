@@ -432,30 +432,6 @@
     "image": "/media/books/8437609704.jpg"
   },
   {
-    "id": "art-2021-10-how-many-cuantos-soy",
-    "date": "2021-10",
-    "precision": "month",
-    "section": "art",
-    "title": {
-      "en": "How many? / ¿Cuántos soy?",
-      "es": "¿Cuántos soy? / How many?"
-    },
-    "source": "varo-vita/catalogue/books/how-many.md",
-    "ongoing": true,
-    "uncertain": true,
-    "links": [
-      {
-        "kind": "github",
-        "url": "https://github.com/alvaro-francisco-gil/how-many"
-      }
-    ],
-    "kind": "book",
-    "body": {
-      "en": "A book he is writing: a conversation between his selves, each chapter written in a different state. Since December 2026 one of the voices is artificial.",
-      "es": "Un libro que está escribiendo: una conversación entre sus yoes, cada capítulo escrito en un estado distinto. Desde diciembre de 2026, una de las voces es artificial."
-    }
-  },
-  {
     "id": "reading-2021-10-04-manual-de-vida",
     "date": "2021-10-04",
     "precision": "day",
@@ -1432,6 +1408,7 @@
       "en": "Indie rock",
       "es": "Rock independiente"
     },
+    "with": "Héctor Martín",
     "image": "/media/covers/flores-marchitas.jpg"
   },
   {
@@ -2294,6 +2271,7 @@
       "en": "Techno",
       "es": "Techno"
     },
+    "with": "Héctor Martín",
     "image": "/media/covers/palo-santo.jpg"
   },
   {
@@ -2772,6 +2750,7 @@
       "en": "Techno",
       "es": "Techno"
     },
+    "with": "Janixxx",
     "image": "/media/covers/berlin.jpg"
   },
   {
@@ -2830,8 +2809,8 @@
     "precision": "day",
     "section": "art",
     "title": {
-      "en": "Records a new song",
-      "es": "Graba una canción nueva"
+      "en": "Records a new song with Adri",
+      "es": "Graba una canción nueva con Adri"
     },
     "source": "varo-vita/identity/history.md"
   },

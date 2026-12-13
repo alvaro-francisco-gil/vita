@@ -22,6 +22,10 @@ the value of the project.
    he marks private stays out. A moment of his life that involves family (his parents'
    separation) is public, said only as having happened, with nothing about them (Álvaro,
    2026-12-13). Collaborators are not named without their consent either.
+   **Artistic collaborators have given it** (Álvaro, 2026-12-14): the musicians, podcast
+   co-hosts and others he has made art with may be named and shown. It does not reach
+   friends, family or partners outside that work.
+   An unfinished work of his is not shown; it appears once it is finished (same day).
 3. **Never public, whatever the source:** credentials, money and tax details (`professional`
    owns them), exact home location and anything that lets a stranger find him in person in
    real time.

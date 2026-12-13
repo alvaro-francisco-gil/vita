@@ -123,10 +123,9 @@ section's sources are.
   - La Anduela belongs to Life.
 - 2026-12-14: **one house, different rooms** (Álvaro's go): every door gets the same centre line
   in its own colours. Work is night, **Art is wine** and built: the three released songs with
-  covers and players, *How many?*, podcasts, channels, Sobremesa, Mártir, gathered from
-  `varo-vita`'s catalogue. Life is next, once he has reviewed the draft moments. Waiting on
-  him: whether the PowerVaro channel found is his, which unfinished books show, whether the
-  other musicians and the podcast's co-host may be named and shown.
+  covers, players and who he made them with, podcasts, PowerVaro with its videos, Sobremesa,
+  Mártir, gathered from `varo-vita`. Books appear only when finished (Álvaro). Life is next,
+  once he has reviewed the draft moments.
 
 ## Open questions
 

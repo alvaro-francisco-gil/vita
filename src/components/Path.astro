@@ -84,6 +84,7 @@ const roles = (c: Chapter) => c.stints.filter((s) => s.title);
                 ); })()}
                 {c.body && <p>{c.body[lang]}</p>}
                 {c.image && <div class="media"><Media image={c.image} alt={c.title[lang]} kind={c.kind === 'podcasts' ? 'square' : 'wide'} /></div>}
+                {c.videos && <div class="videos">{c.videos.map((v) => <Media image={v.image} youtube={v.youtube} alt={v.title} />)}</div>}
                 <Links links={c.links} />
               </article>
             ))}
@@ -97,6 +98,7 @@ const roles = (c: Chapter) => c.stints.filter((s) => s.title);
                   <small><em>{KINDS[m.kind][lang]}</em>{formatDate(m.date, lang)}{m.uncertain && ` ${UI.approx[lang]}`}{m.date > today && ` · ${UI.upcoming[lang]}`}</small>
                 </div>
                 <h3>{first(m) ? <a href={first(m)} target="_blank" rel="noopener">{m.title[lang]}</a> : m.title[lang]}</h3>
+                {m.with && <p class="role">{UI.with[lang]} {m.with}</p>}
                 {m.body && <p>{m.body[lang] ?? m.body.en}</p>}
                 <Links links={m.links} />
               </article>
@@ -178,6 +180,7 @@ const roles = (c: Chapter) => c.stints.filter((s) => s.title);
   .track > div { position: relative; height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--c) 22%, transparent); } .track i { position: absolute; top: 0; bottom: 0; border-radius: 2px; background: var(--c); }
   article :global(.links) { margin-top: 10px; }
   .media { margin: 12px 0; } .moment .media { margin: 0 0 12px; }
+  .videos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 12px 0; } .videos :global(.yt .play) { transform: scale(.6); } .videos :global(.yt:has(iframe)) { grid-column: 1 / -1; }
   .logo { width: 44px; height: 44px; object-fit: contain; background: #fff; border-radius: 11px; padding: 5px; flex: none; }
   .logo.sm { width: 30px; height: 30px; border-radius: 8px; padding: 3px; } .logo.xs { width: 22px; height: 22px; border-radius: 999px; padding: 2px; }
   @media (max-width: 760px) {

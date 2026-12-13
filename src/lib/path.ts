@@ -32,6 +32,7 @@ export type Chapter = Span & {
   /** The stretches actually spent there: one per role, or the whole span. */
   stints: (Span & { title?: Text; body?: Text })[];
   cofounder?: boolean;
+  videos?: Project['videos'];
   /** A project with no public address: an idea or a small one, shown in one line. */
   small?: boolean;
 };
@@ -78,7 +79,7 @@ export function pathFor(door: DoorKey) {
       return {
         id: p.id, kind: projectKind(p, door), title: { en: p.name, es: p.name }, body: p.what, logo: p.logo, image: p.image,
         links: [...(p.url ? [homeLink(p.url)] : []), ...(p.links ?? [])],
-        ...span, uncertain: p.uncertain, stints: [span], cofounder: !!ventureRole(p.name), small: !p.url,
+        ...span, uncertain: p.uncertain, stints: [span], cofounder: !!ventureRole(p.name), small: !p.url, videos: p.videos,
       };
     }),
   ];

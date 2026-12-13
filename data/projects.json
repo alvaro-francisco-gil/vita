@@ -174,23 +174,24 @@
     "name": "Entre Líneas",
     "kind": "podcast",
     "what": {
-      "en": "Two friends talk without filter about the books they read; three episodes",
-      "es": "Dos amigos charlan sin filtro sobre los libros que leen; tres episodios"
+      "en": "With Jaime Rubio: two friends talk without filter about the books they read; three episodes",
+      "es": "Con Jaime Rubio: dos amigos charlan sin filtro sobre los libros que leen; tres episodios"
     },
     "doors": [
       "art"
     ],
     "source": "varo-vita/identity/projects.md",
     "from": "2023-11",
-    "url": "https://open.spotify.com/show/72DkAWQFRPJrTqSBMpr683"
+    "url": "https://open.spotify.com/show/72DkAWQFRPJrTqSBMpr683",
+    "image": "/media/projects/project-entre-lineas.jpg"
   },
   {
     "id": "project-ecos-del-azar",
     "name": "Ecos del azar",
     "kind": "podcast",
     "what": {
-      "en": "A podcast recorded with a friend; the first episode, in November 2023",
-      "es": "Un pódcast grabado con un amigo; el primer episodio, en noviembre de 2023"
+      "en": "A podcast recorded with Dani; the first episode, in November 2023",
+      "es": "Un pódcast grabado con Dani; el primer episodio, en noviembre de 2023"
     },
     "doors": [
       "art"
@@ -232,12 +233,89 @@
     "name": "PowerVaro",
     "kind": "channel",
     "what": {
-      "en": "His YouTube channel",
-      "es": "Su canal de YouTube"
+      "en": "His YouTube channel: League of Legends videos, at 14 and 15",
+      "es": "Su canal de YouTube: vídeos de League of Legends, con 14 y 15 años"
     },
     "doors": [
       "art"
     ],
-    "source": "varo-vita/identity/projects.md"
+    "source": "varo-vita/identity/projects.md",
+    "from": "2014-05",
+    "to": "2016-01",
+    "url": "https://www.youtube.com/channel/UCucIlIgf2jT8xs-psSIQt3w",
+    "videos": [
+      {
+        "title": "League OF Legends! ASSASSIN MONTAGE EP.1",
+        "youtube": "-Q2LrZiuu-I",
+        "date": "2016-01-24",
+        "image": "/media/yt/-Q2LrZiuu-I.jpg"
+      },
+      {
+        "title": "League Of Legends! EP.3 Carreando como ADC. SIVIR",
+        "youtube": "1xVWNoicZb4",
+        "date": "2015-12-13",
+        "image": "/media/yt/1xVWNoicZb4.jpg"
+      },
+      {
+        "title": "League of Legends! Jungle reported! EP.1 VI",
+        "youtube": "vImNgiNaA4o",
+        "date": "2015-10-26",
+        "image": "/media/yt/vImNgiNaA4o.jpg"
+      },
+      {
+        "title": "League OF Legends! The KSupport EP.1 BLITZCRANCK",
+        "youtube": "_XCssR3pzd8",
+        "date": "2015-10-25",
+        "image": "/media/yt/_XCssR3pzd8.jpg"
+      },
+      {
+        "title": "League Of Legends! TOP 5 Flash Jukes EP.2 + BONUS CLIP",
+        "youtube": "tk0uEts7J14",
+        "date": "2015-10-20",
+        "image": "/media/yt/tk0uEts7J14.jpg"
+      },
+      {
+        "title": "League of Legends! One For All. ELISE",
+        "youtube": "1m-hrbyxD5I",
+        "date": "2015-10-20",
+        "image": "/media/yt/1m-hrbyxD5I.jpg"
+      },
+      {
+        "title": "League of Legends! One For All. LUX",
+        "youtube": "8KR6OiK4soY",
+        "date": "2015-10-18",
+        "image": "/media/yt/8KR6OiK4soY.jpg"
+      },
+      {
+        "title": "League Of Legends! TOP 5 Flash jukes EP.1 + BONUS CLIP",
+        "youtube": "BvdJFKk0qbA",
+        "date": "2015-10-15",
+        "image": "/media/yt/BvdJFKk0qbA.jpg"
+      },
+      {
+        "title": "League Of Legends! EP.1 No0ob MID. VERGA",
+        "youtube": "BkJ9prMKs9s",
+        "date": "2015-10-15",
+        "image": "/media/yt/BkJ9prMKs9s.jpg"
+      },
+      {
+        "title": "League Of Legends! EP.2 Carreando como ADC. EZREAL",
+        "youtube": "DLmtSxjuHuI",
+        "date": "2015-10-13",
+        "image": "/media/yt/DLmtSxjuHuI.jpg"
+      },
+      {
+        "title": "League of Legends! EP.1 Carreando como ADC. JINX",
+        "youtube": "BehlfbikS_o",
+        "date": "2015-10-11",
+        "image": "/media/yt/BehlfbikS_o.jpg"
+      },
+      {
+        "title": "League of Legends. DÚO TOP! Las aventuras de Thresh y Blitzcrank.",
+        "youtube": "dktQD9YPgiY",
+        "date": "2015-06-26",
+        "image": "/media/yt/dktQD9YPgiY.jpg"
+      }
+    ]
   }
 ]

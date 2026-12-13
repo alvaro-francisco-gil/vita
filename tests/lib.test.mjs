@@ -105,11 +105,13 @@ test('roles at one organisation fold into one entry, with the gap between them k
 
 import { fromWork } from '../scripts/lib.mjs';
 
-test('catalogue works: public only, and credits never come out', () => {
-  const md = (pub) => `# a song\n\n| | |\n|---|---|\n| Kind | Song |\n| Released | 2023-12-13 |\n| Genre | Techno |\n| Credits | Varo Vita and Someone Else |\n| Public | ${pub} |\n| Links | https://youtu.be/PsBJG0a9Kzs https://music.apple.com/es/album/x/1?i=2 |\n`;
+test('catalogue works: only public and finished ones, with their collaborators', () => {
+  const md = (pub, status = '') => `# a song\n\n| | |\n|---|---|\n| Kind | Song |\n${status}| Released | 2023-12-13 |\n| Genre | Techno |\n| With | Someone Else |\n| Rights | secret terms |\n| Public | ${pub} |\n| Links | https://youtu.be/PsBJG0a9Kzs https://music.apple.com/es/album/x/1?i=2 |\n`;
   const e = fromWork(md('yes'), 's');
   assert.equal(e.kind, 'song'); assert.equal(e.date, '2023-12-13'); assert.equal(e.youtube, 'PsBJG0a9Kzs');
+  assert.equal(e.with, 'Someone Else');
   assert.deepEqual(e.links.map((l) => l.kind), ['youtube', 'applemusic']);
-  assert.ok(!JSON.stringify(e).includes('Someone'));
+  assert.ok(!JSON.stringify(e).includes('secret'));
   assert.equal(fromWork(md('no'), 's'), null);
+  assert.equal(fromWork(md('yes', '| Status | Being written |\n'), 's'), null);
 });

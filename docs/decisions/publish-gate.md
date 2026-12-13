@@ -30,7 +30,7 @@ candid notes that must never come out.
    approved his projects and profiles, events attended, his own LinkedIn posts (title, a
    curated summary and the link; never the full text), his YouTube videos and the books he
    finished on Goodreads with rating and review. 2026-12-14: the Varo Vita catalogue, only
-   works marked `Public: yes`, without their credits.
+   finished works marked `Public: yes`, with who he made them with.
 4. **Titles are curated in `data/overrides.json`**, by entry id: an English and a Spanish
    title, or `hide`. A source's raw wording is the fallback.
 6. **Agent-drafted moments never reach git here.** `pnpm review` shows them locally,

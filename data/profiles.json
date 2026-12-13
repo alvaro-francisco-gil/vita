@@ -30,5 +30,13 @@
     "doors": [
       "work"
     ]
+  },
+  {
+    "network": "YouTube (PowerVaro)",
+    "name": "PowerVaro",
+    "url": "https://www.youtube.com/channel/UCucIlIgf2jT8xs-psSIQt3w",
+    "doors": [
+      "art"
+    ]
   }
 ]

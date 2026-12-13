@@ -2,7 +2,7 @@ import projectsData from '../../data/projects.json';
 import profilesData from '../../data/profiles.json';
 import { entries, type Entry, type Lang } from './timeline';
 
-export type Project = { id: string; name: string; kind: string; what: Record<Lang, string>; doors: string[]; from?: string; to?: string; ongoing?: boolean; uncertain?: boolean; url?: string; image?: string; logo?: string; links?: { kind: string; url: string }[] };
+export type Project = { id: string; name: string; kind: string; what: Record<Lang, string>; doors: string[]; from?: string; to?: string; ongoing?: boolean; uncertain?: boolean; url?: string; image?: string; logo?: string; links?: { kind: string; url: string }[]; videos?: { title: string; youtube: string; date: string; image: string }[] };
 export const projects = projectsData as unknown as Project[];
 
 export const profiles = profilesData as { network: string; name: string; url: string; doors: string[] }[];
@@ -22,7 +22,7 @@ export const DOORS: Record<DoorKey, { title: Record<Lang, string>; blurb: Record
   },
   art: {
     title: { en: 'Art', es: 'Arte' },
-    blurb: { en: 'Songs, books, podcasts and channels, signed Varo Vita.', es: 'Canciones, libros, pódcasts y canales, firmados Varo Vita.' },
+    blurb: { en: 'Songs, podcasts and channels, signed Varo Vita.', es: 'Canciones, pódcasts y canales, firmados Varo Vita.' },
     sections: ['art'],
     projectDoors: ['art'],
   },
@@ -62,6 +62,7 @@ export const SECTION_TITLES: Record<string, Record<Lang, string>> = {
 export const UI: Record<string, Record<Lang, string>> = {
   projects: { en: 'Projects', es: 'Proyectos' },
   now: { en: 'now', es: 'hoy' },
+  with: { en: 'with', es: 'con' },
   approx: { en: 'approx.', es: 'aprox.' },
   upcoming: { en: 'upcoming', es: 'próximo' },
   undated: { en: 'date to come', es: 'fecha por llegar' },
@@ -88,4 +89,4 @@ export function projectsFor(door: DoorKey): Project[] {
 }
 
 /** A project's own address as a link, with the icon of where it lives. */
-export const homeLink = (url: string) => ({ kind: url.includes('open.spotify.com') ? 'spotify' : 'web', url });
+export const homeLink = (url: string) => ({ kind: url.includes('open.spotify.com') ? 'spotify' : url.includes('youtube.com') ? 'youtube' : 'web', url });

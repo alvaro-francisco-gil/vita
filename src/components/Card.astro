@@ -21,6 +21,7 @@ const isBook = e.section === 'reading';
         {e.rating && <span class="stars" aria-label={`${e.rating}/5`}>{'★'.repeat(e.rating)}{'☆'.repeat(5 - e.rating)}</span>}
       </span>
       <span class="title">{e.title[lang]}</span>
+      {e.with && <span class="body">{UI.with[lang]} {e.with}</span>}
       {e.roles && <ul class="roles">{e.roles.map((r) => <li>{r.title[lang]} <small>{formatSpan(r, lang)}</small></li>)}</ul>}
       {e.body && <p class="body">{e.body[lang] ?? e.body.en}</p>}
       <Links links={e.links} />

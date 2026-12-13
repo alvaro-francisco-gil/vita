@@ -12,6 +12,8 @@ export type Entry = {
   body?: { en: string; es?: string }; rating?: number; draft?: boolean;
   /** Within art: what the work is (song, book); none for a moment. */
   kind?: string;
+  /** Who he made it with. */
+  with?: string;
   logo?: string; org?: string; credit?: Record<Lang, string>;
   /** Roles held at one organisation, oldest first. */
   roles?: { title: Record<Lang, string>; date: string; end?: string; ongoing?: boolean; uncertain?: boolean; body?: Record<Lang, string> }[];

@@ -141,17 +141,18 @@ export function fromVaroVitaHistory(md, source) {
 
 /**
  * varo-vita/catalogue/<kind>/<slug>.md: one released work or public book, from its `| Key | Value |`
- * table; only Public = yes. Credits stay in the record: other people are not named here.
+ * table; only Public = yes and finished (Álvaro, 2026-12-14). `With` names the collaborators.
  */
 export function fromWork(md, source) {
   const row = (key) => (new RegExp(`^\\| ${key} \\| (.*) \\|$`, 'm').exec(md) ?? [])[1] ?? '';
-  if (!/^yes$/i.test(clean(row('Public')))) return null;
-  const e = entry({ section: 'art', dateText: row('Released') || row('Begun'), endText: /being written/i.test(row('Status')) ? 'present' : '',
+  if (!/^yes$/i.test(clean(row('Public'))) || /being written/i.test(row('Status'))) return null;
+  const e = entry({ section: 'art', dateText: row('Released'),
     title: clean((/^# (.+)$/m.exec(md) ?? [])[1]), source, raw: row('Links') });
   if (!e) return null;
   e.kind = clean(row('Kind')).toLowerCase();
   const about = clean(row('What') || row('Genre'));
   if (about) e.body = { en: about };
+  if (clean(row('With'))) e.with = clean(row('With'));
   const cover = clean(row('Cover'));
   if (/^https:/.test(cover)) e.cover = cover;
   return e;
