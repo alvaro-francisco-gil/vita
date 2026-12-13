@@ -1,0 +1,64 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { parseDate, clean, table, fromProfessionalHistory, fromVaroVitaHistory, fromLifeMoments, applyOverrides } from '../scripts/lib.mjs';
+
+test('parseDate keeps only the precision that is written', () => {
+  assert.deepEqual(parseDate('2023-08 [inferred]'), { date: '2023-08', precision: 'month' });
+  assert.deepEqual(parseDate('2024'), { date: '2024', precision: 'year' });
+  assert.deepEqual(parseDate('2026-01-26'), { date: '2026-01-26', precision: 'day' });
+  assert.equal(parseDate('`[unknown: year]`'), null);
+});
+
+test('clean strips links, markers and emphasis', () => {
+  assert.equal(clean('**Born** in [Madrid](x.md) `[inferred]`'), 'Born in Madrid');
+});
+
+test('table reads the first table under a heading and stops at the next', () => {
+  const md = '## A\n\n| X | Y |\n|---|---|\n| 1 | 2 |\n\n## B\n| X |\n|---|\n| 9 |\n';
+  assert.deepEqual(table(md, 'A'), [{ X: '1', Y: '2' }]);
+});
+
+const professional = `## Roles
+
+| From | To | Role | Organisation | Where |
+|---|---|---|---|---|
+| 2023-08 | 2024-03 | Deep Learning Researcher | MIT | Cambridge |
+| 2026-01 | present | Co-Founder | Cultuvilla | Spain |
+
+## Business
+
+| Date | Event |
+|---|---|
+| 2026-10-01 | Start, mandate (€6,500/month) |
+`;
+
+test('professional history: roles become work entries, Business is never read', () => {
+  const out = fromProfessionalHistory(professional, 'p');
+  assert.equal(out.length, 2);
+  assert.equal(out[0].title.en, 'Deep Learning Researcher, MIT');
+  assert.equal(out[0].end, '2024-03');
+  assert.equal(out[1].ongoing, true);
+  assert.ok(!JSON.stringify(out).includes('6,500'));
+});
+
+test('varo-vita history: dated bold bullets under Events', () => {
+  const md = '## Eras\n\n- **Old era**\n\n## Events\n\n- **2023-12-20: Varo Vita set up on Spotify**, while at MIT.\n';
+  const [e] = fromVaroVitaHistory(md, 'v');
+  assert.equal(e.date, '2023-12-20');
+  assert.equal(e.title.en, 'Varo Vita set up on Spotify');
+});
+
+test('life moments: only Public = yes, and undated rows are skipped', () => {
+  const md = '## Moments\n\n| Date | To | Moment | Public |\n|---|---|---|---|\n| 2000-07 | | Born | yes |\n| `[unknown: year]` | | X | yes |\n| 2010 | | Private thing | no |\n';
+  const out = fromLifeMoments(md, 'l');
+  assert.deepEqual(out.map((e) => e.title.en), ['Born']);
+});
+
+test('overrides retitle, translate and hide', () => {
+  const es = [
+    { id: 'a', date: '2001', title: { en: 'A' } },
+    { id: 'b', date: '2000', title: { en: 'B' } },
+  ];
+  const out = applyOverrides(es, { a: { en: 'A2', es: 'A es' }, b: { hide: true } });
+  assert.deepEqual(out.map((e) => e.title), [{ en: 'A2', es: 'A es' }]);
+});

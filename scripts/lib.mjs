@@ -1,0 +1,125 @@
+// Pure helpers for gather.mjs: read Markdown sources, return timeline entries.
+// An entry: { id, date, end?, precision, section, title: {en, es?}, uncertain?, source }
+
+const DATE = /(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/;
+
+export function parseDate(text) {
+  const m = DATE.exec(text ?? '');
+  if (!m) return null;
+  const [, y, mo, d] = m;
+  return { date: [y, mo, d].filter(Boolean).join('-'), precision: d ? 'day' : mo ? 'month' : 'year' };
+}
+
+export function clean(text) {
+  return (text ?? '')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1') // links -> their text
+    .replace(/`\[[^\]]*\]`/g, '') // `[inferred]`, `[unknown: …]` markers
+    .replace(/\*\*|__|\*|`/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function slug(text) {
+  return text
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 60);
+}
+
+/** The rows of the first Markdown table under `## heading`, as objects keyed by header. */
+export function table(markdown, heading) {
+  const lines = markdown.split('\n');
+  const start = lines.findIndex((l) => l.trim() === `## ${heading}`);
+  if (start < 0) return [];
+  const rows = [];
+  let header = null;
+  for (const line of lines.slice(start + 1)) {
+    if (/^##\s/.test(line)) break;
+    if (!line.trim().startsWith('|')) {
+      if (header) break; // the table ended
+      continue;
+    }
+    const cells = line.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+    if (!header) header = cells;
+    else if (!cells.every((c) => /^:?-+:?$/.test(c))) {
+      rows.push(Object.fromEntries(header.map((h, i) => [h, cells[i] ?? ''])));
+    }
+  }
+  return rows;
+}
+
+export function entry({ section, dateText, endText, title, source }) {
+  const start = parseDate(dateText);
+  if (!start || !title) return null;
+  const e = {
+    id: `${section}-${start.date}-${slug(title)}`,
+    date: start.date,
+    precision: start.precision,
+    section,
+    title: { en: title },
+    source,
+  };
+  const end = endText && !/present/i.test(endText) ? parseDate(endText) : null;
+  if (end) e.end = end.date;
+  if (/present/i.test(endText ?? '')) e.ongoing = true;
+  if (/inferred/.test(`${dateText} ${endText ?? ''}`)) e.uncertain = true;
+  return e;
+}
+
+/** professional/identity/history.md: roles, education, publications, talks, awards. Never Business. */
+export function fromProfessionalHistory(md, source) {
+  const out = [];
+  for (const r of table(md, 'Roles')) {
+    out.push(entry({ section: 'work', dateText: r.From, endText: r.To,
+      title: `${clean(r.Role).split(/ — |\(/)[0].trim()}, ${clean(r.Organisation)}`, source }));
+  }
+  for (const r of table(md, 'Education')) {
+    out.push(entry({ section: 'study', dateText: r.From, endText: r.To,
+      title: `${clean(r.Qualification)}, ${clean(r.Institution)}`, source }));
+  }
+  for (const r of table(md, 'Publications')) {
+    out.push(entry({ section: 'research', dateText: r.Date,
+      title: clean(r.Title).split(' — ')[0], source }));
+  }
+  for (const r of table(md, 'Talks')) {
+    out.push(entry({ section: 'talks', dateText: r.Date, title: clean(r.Event).split(' — ')[0], source }));
+  }
+  for (const r of table(md, 'Awards')) {
+    const [from, to] = clean(r.Year).split('..');
+    out.push(entry({ section: 'research', dateText: from, endText: to,
+      title: clean(r.Award).split(' — ')[0], source }));
+  }
+  return out.filter(Boolean);
+}
+
+/** varo-vita/identity/history.md: the "- **YYYY-MM-DD: text.**" lines under ## Events. */
+export function fromVaroVitaHistory(md, source) {
+  const events = md.split(/^## Events$/m)[1] ?? '';
+  const out = [];
+  for (const m of events.matchAll(/^- \*\*(\d{4}(?:-\d{2}){0,2}): ([^*]+?)\.?\*\*/gm)) {
+    out.push(entry({ section: 'art', dateText: m[1], title: clean(m[2]), source }));
+  }
+  return out.filter(Boolean);
+}
+
+/** personal-data/life/timeline.md: the ## Moments table; only rows with Public = yes. */
+export function fromLifeMoments(md, source) {
+  return table(md, 'Moments')
+    .filter((r) => /^yes$/i.test(clean(r.Public)))
+    .map((r) => entry({ section: 'life', dateText: r.Date, endText: r.To, title: clean(r.Moment), source }))
+    .filter(Boolean);
+}
+
+/** Apply data/overrides.json: { id: { en?, es?, hide? } }. Hidden entries are dropped. */
+export function applyOverrides(entries, overrides) {
+  return entries
+    .filter((e) => !overrides[e.id]?.hide)
+    .map((e) => {
+      const o = overrides[e.id] ?? {};
+      return { ...e, title: { en: o.en ?? e.title.en, es: o.es ?? o.en ?? e.title.en } };
+    })
+    .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+}

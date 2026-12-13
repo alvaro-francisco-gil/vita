@@ -1,0 +1,72 @@
+---
+import { entries, byYear, formatDate, SECTIONS, BIRTH_YEAR, type Lang } from '../lib/timeline';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = {
+  en: { all: 'All', age: 'age', upcoming: 'upcoming', now: 'now', approx: 'approx.', other: 'Español', otherHref: '/es/', intro: 'A life, dated. Everything Álvaro Francisco Gil — Varo Vita — has lived and made, on one line, for people and for agents.', agents: 'For agents' },
+  es: { all: 'Todo', age: 'edad', upcoming: 'próximo', now: 'hoy', approx: 'aprox.', other: 'English', otherHref: '/', intro: 'Una vida, fechada. Todo lo que Álvaro Francisco Gil — Varo Vita — ha vivido y hecho, en una sola línea, para personas y para agentes.', agents: 'Para agentes' },
+}[lang];
+const today = new Date().toISOString().slice(0, 10);
+const years = byYear(entries);
+---
+<header class="top">
+  <div>
+    <h1>Varo Vita</h1>
+    <p class="intro">{t.intro}</p>
+  </div>
+  <nav class="meta">
+    <a href={t.otherHref} hreflang={lang === 'en' ? 'es' : 'en'}>{t.other}</a>
+    <a href="/llms.txt">{t.agents}</a>
+  </nav>
+</header>
+
+<div class="filters" role="group">
+  <button class="chip on" data-filter="all">{t.all}</button>
+  {Object.entries(SECTIONS).map(([key, label]) => (
+    <button class={`chip s-${key}`} data-filter={key}>{label[lang]}</button>
+  ))}
+</div>
+
+<ol class="years">
+  {years.map(([year, list]) => (
+    <li class="year" data-year={year}>
+      <div class="year-head">
+        <span class="num">{year}</span>
+        <span class="age">{t.age} {Math.max(0, year - BIRTH_YEAR)}</span>
+      </div>
+      <ol class="items">
+        {list.slice().reverse().map((e) => (
+          <li class={`item s-${e.section}`} data-section={e.section}>
+            <span class="dot" aria-hidden="true"></span>
+            <span class="when">
+              {formatDate(e.date, lang)}
+              {e.end && <> – {formatDate(e.end, lang)}</>}
+              {e.ongoing && <> – {t.now}</>}
+              {e.uncertain && <em> {t.approx}</em>}
+              {e.date > today && <em class="soon"> {t.upcoming}</em>}
+            </span>
+            <span class="what">{e.title[lang]}</span>
+            <span class="tag">{SECTIONS[e.section][lang]}</span>
+          </li>
+        ))}
+      </ol>
+    </li>
+  ))}
+</ol>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('.chip');
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      const f = chip.dataset.filter;
+      chips.forEach((c) => c.classList.toggle('on', c === chip));
+      document.querySelectorAll<HTMLElement>('.item').forEach((i) => {
+        i.hidden = f !== 'all' && i.dataset.section !== f;
+      });
+      document.querySelectorAll<HTMLElement>('.year').forEach((y) => {
+        y.hidden = !y.querySelector('.item:not([hidden])');
+      });
+    }),
+  );
+</script>

@@ -1,0 +1,394 @@
+[
+  {
+    "id": "life-2000-07-born",
+    "date": "2000-07",
+    "precision": "month",
+    "section": "life",
+    "title": {
+      "en": "Born",
+      "es": "Nace"
+    },
+    "source": "personal-data/life/timeline.md"
+  },
+  {
+    "id": "study-2018-09-bachelor-s-degree-grado-software-engineering-universidad-pol",
+    "date": "2018-09",
+    "precision": "month",
+    "section": "study",
+    "title": {
+      "en": "Degree in Software Engineering, Universidad Politécnica de Madrid",
+      "es": "Grado en Ingeniería del Software, Universidad Politécnica de Madrid"
+    },
+    "source": "professional/identity/history.md",
+    "end": "2024-07"
+  },
+  {
+    "id": "study-2020-09-computer-science-erasmus-politechnika-krakowska",
+    "date": "2020-09",
+    "precision": "month",
+    "section": "study",
+    "title": {
+      "en": "Erasmus year in Kraków, Politechnika Krakowska",
+      "es": "Erasmus en Cracovia, Politechnika Krakowska"
+    },
+    "source": "professional/identity/history.md",
+    "end": "2021-03"
+  },
+  {
+    "id": "research-2022-eelisa-communities-grant",
+    "date": "2022",
+    "precision": "year",
+    "section": "research",
+    "title": {
+      "en": "EELISA Communities grant",
+      "es": "Beca EELISA Communities"
+    },
+    "source": "professional/identity/history.md"
+  },
+  {
+    "id": "research-2022-industrial-design-hackathon",
+    "date": "2022",
+    "precision": "year",
+    "section": "research",
+    "title": {
+      "en": "Industrial Design Hackathon",
+      "es": "Hackathon de Diseño Industrial"
+    },
+    "source": "professional/identity/history.md"
+  },
+  {
+    "id": "work-2022-06-computational-analyst-universidad-politecnica-de-madrid",
+    "date": "2022-06",
+    "precision": "month",
+    "section": "work",
+    "title": {
+      "en": "Computational Analyst, Universidad Politécnica de Madrid",
+      "es": "Analista computacional, Universidad Politécnica de Madrid"
+    },
+    "source": "professional/identity/history.md",
+    "end": "2023-06"
+  },
+  {
+    "id": "work-2023-03-machine-learning-engineer-habber-tec-espana",
+    "date": "2023-03",
+    "precision": "month",
+    "section": "work",
+    "title": {
+      "en": "Machine Learning Engineer, Habber Tec España",
+      "es": "Ingeniero de Machine Learning, Habber Tec España"
+    },
+    "source": "professional/identity/history.md",
+    "end": "2023-08"
+  },
+  {
+    "id": "research-2023-06-being-a-good-person-might-be-bad-for-you-ethical-values-vs-b",
+    "date": "2023-06",
+    "precision": "month",
+    "section": "research",
+    "title": {
+      "en": "Being a Good Person Might Be Bad for You: Ethical Values vs. Business Performance",
+      "es": "Being a Good Person Might Be Bad for You: Ethical Values vs. Business Performance"
+    },
+    "source": "professional/identity/history.md"
+  },
+  {
+    "id": "life-2023-08-lives-in-cambridge-massachusetts-for-the-mit-stay",
+    "date": "2023-08",
+    "precision": "month",
+    "section": "life",
+    "title": {
+      "en": "Lives in Cambridge, Massachusetts, for the MIT stay",
+      "es": "Vive en Cambridge (Massachusetts) durante la estancia en el MIT"
+    },
+    "source": "personal-data/life/timeline.md",
+    "end": "2024-03"
+  },
+  {
+    "id": "research-2023-08-mit-research-fellowship-awarded-by-upm",
+    "date": "2023-08",
+    "precision": "month",
+    "section": "research",
+    "title": {
+      "en": "MIT Research Fellowship, awarded by UPM",
+      "es": "Beca de investigación en el MIT, concedida por la UPM"
+    },
+    "source": "professional/identity/history.md",
+    "end": "2024"
+  },
+  {
+    "id": "work-2023-08-deep-learning-researcher-massachusetts-institute-of-technolo",
+    "date": "2023-08",
+    "precision": "month",
+    "section": "work",
+    "title": {
+      "en": "Deep Learning Researcher at MIT, Cambridge MA",
+      "es": "Investigador en Deep Learning en el MIT, Cambridge (EE. UU.)"
+    },
+    "source": "professional/identity/history.md",
+    "end": "2024-03"
+  },
+  {
+    "id": "talks-2023-12-rcc-harvard-upm-made-in-the-upm-series",
+    "date": "2023-12",
+    "precision": "month",
+    "section": "talks",
+    "title": {
+      "en": "Talk at RCC Harvard: plant electrical responses to eurythmy",
+      "es": "Charla en RCC Harvard: respuestas eléctricas de las plantas a la euritmia"
+    },
+    "source": "professional/identity/history.md",
+    "uncertain": true
+  },
+  {
+    "id": "art-2023-12-20-varo-vita-set-up-on-spotify",
+    "date": "2023-12-20",
+    "precision": "day",
+    "section": "art",
+    "title": {
+      "en": "Varo Vita begins, on Spotify",
+      "es": "Nace Varo Vita, en Spotify"
+    },
+    "source": "varo-vita/identity/history.md"
+  },
+  {
+    "id": "talks-2024-aerospace-centre-of-excellence-university-of-strathclyde-gla",
+    "date": "2024",
+    "precision": "year",
+    "section": "talks",
+    "title": {
+      "en": "Talk on generative astrodynamics, University of Strathclyde, Glasgow",
+      "es": "Charla sobre astrodinámica generativa, Universidad de Strathclyde, Glasgow"
+    },
+    "source": "professional/identity/history.md",
+    "uncertain": true
+  },
+  {
+    "id": "work-2024-03-generative-ai-engineer-universidad-politecnica-de-madrid",
+    "date": "2024-03",
+    "precision": "month",
+    "section": "work",
+    "title": {
+      "en": "Generative AI Engineer, Universidad Politécnica de Madrid",
+      "es": "Ingeniero de IA generativa, Universidad Politécnica de Madrid"
+    },
+    "source": "professional/identity/history.md",
+    "end": "2025-04"
+  },
+  {
+    "id": "research-2024-05-can-plants-perceive-human-gestures-tracking-eurythmic-human-",
+    "date": "2024-05",
+    "precision": "month",
+    "section": "research",
+    "title": {
+      "en": "Can Plants Perceive Human Gestures? Tracking Eurythmic Human–Plant Interaction",
+      "es": "Can Plants Perceive Human Gestures? Tracking Eurythmic Human–Plant Interaction"
+    },
+    "source": "professional/identity/history.md"
+  },
+  {
+    "id": "research-2024-09-generative-design-of-periodic-orbits-in-the-restricted-three",
+    "date": "2024-09",
+    "precision": "month",
+    "section": "research",
+    "title": {
+      "en": "Generative Design of Periodic Orbits in the Restricted Three-Body Problem",
+      "es": "Generative Design of Periodic Orbits in the Restricted Three-Body Problem"
+    },
+    "source": "professional/identity/history.md"
+  },
+  {
+    "id": "study-2024-09-master-in-language-technologies-uned",
+    "date": "2024-09",
+    "precision": "month",
+    "section": "study",
+    "title": {
+      "en": "Master in Language Technologies, UNED",
+      "es": "Máster en Tecnologías del Lenguaje, UNED"
+    },
+    "source": "professional/identity/history.md",
+    "end": "2025-09"
+  },
+  {
+    "id": "talks-2024-11-26-universidad-complutense-de-madrid-seminario-complutense-de-g",
+    "date": "2024-11-26",
+    "precision": "day",
+    "section": "talks",
+    "title": {
+      "en": "Lecture “Is ChatGPT conscious?”, Universidad Complutense de Madrid",
+      "es": "Conferencia «¿Es ChatGPT consciente?», Universidad Complutense de Madrid"
+    },
+    "source": "professional/identity/history.md"
+  },
+  {
+    "id": "research-2025-01-generative-astrodynamics-trajectory-analysis-and-design-in-t",
+    "date": "2025-01",
+    "precision": "month",
+    "section": "research",
+    "title": {
+      "en": "Generative Astrodynamics: Trajectory Analysis and Design in the R3BP",
+      "es": "Generative Astrodynamics: Trajectory Analysis and Design in the R3BP"
+    },
+    "source": "professional/identity/history.md"
+  },
+  {
+    "id": "work-2025-04-co-founder-ordago",
+    "date": "2025-04",
+    "precision": "month",
+    "section": "work",
+    "title": {
+      "en": "Co-founds Órdago",
+      "es": "Cofunda Órdago"
+    },
+    "source": "professional/identity/history.md",
+    "ongoing": true
+  },
+  {
+    "id": "work-2025-05-chatbot-engineer-northstar-earth-space",
+    "date": "2025-05",
+    "precision": "month",
+    "section": "work",
+    "title": {
+      "en": "Chatbot Engineer, NorthStar Earth & Space, Luxembourg",
+      "es": "Ingeniero de chatbots, NorthStar Earth & Space, Luxemburgo"
+    },
+    "source": "professional/identity/history.md",
+    "end": "2025-08"
+  },
+  {
+    "id": "work-2025-09-treasurer-s-work-asociacion-cultural-la-anduela",
+    "date": "2025-09",
+    "precision": "month",
+    "section": "work",
+    "title": {
+      "en": "Volunteer treasurer's work, Asociación Cultural La Anduela",
+      "es": "Tesorería voluntaria, Asociación Cultural La Anduela"
+    },
+    "source": "professional/identity/history.md",
+    "ongoing": true,
+    "uncertain": true
+  },
+  {
+    "id": "research-2025-12-human-ants-are-beneficial-for-team-performance",
+    "date": "2025-12",
+    "precision": "month",
+    "section": "research",
+    "title": {
+      "en": "Human Ants are Beneficial for Team Performance",
+      "es": "Human Ants are Beneficial for Team Performance"
+    },
+    "source": "professional/identity/history.md"
+  },
+  {
+    "id": "work-2026-01-co-founder-cultuvilla",
+    "date": "2026-01",
+    "precision": "month",
+    "section": "work",
+    "title": {
+      "en": "Co-founds Cultuvilla",
+      "es": "Cofunda Cultuvilla"
+    },
+    "source": "professional/identity/history.md",
+    "ongoing": true
+  },
+  {
+    "id": "work-2026-01-product-engineer-northstar-earth-space",
+    "date": "2026-01",
+    "precision": "month",
+    "section": "work",
+    "title": {
+      "en": "Product Engineer, NorthStar Earth & Space",
+      "es": "Ingeniero de producto, NorthStar Earth & Space"
+    },
+    "source": "professional/identity/history.md",
+    "ongoing": true
+  },
+  {
+    "id": "talks-2026-01-26-ateneo-de-madrid-seccion-de-ciencia-y-tecnologia",
+    "date": "2026-01-26",
+    "precision": "day",
+    "section": "talks",
+    "title": {
+      "en": "Round table on large language models, Ateneo de Madrid",
+      "es": "Mesa redonda sobre grandes modelos de lenguaje, Ateneo de Madrid"
+    },
+    "source": "professional/identity/history.md"
+  },
+  {
+    "id": "research-2026-03-behavioural-patterns-of-white-faced-capuchins-under-ecotouri",
+    "date": "2026-03",
+    "precision": "month",
+    "section": "research",
+    "title": {
+      "en": "Behavioural Patterns of White-Faced Capuchins Under Ecotourism Pressures",
+      "es": "Behavioural Patterns of White-Faced Capuchins Under Ecotourism Pressures"
+    },
+    "source": "professional/identity/history.md"
+  },
+  {
+    "id": "research-2026-06-generation-of-periodic-orbits-in-the-restricted-three-body-p",
+    "date": "2026-06",
+    "precision": "month",
+    "section": "research",
+    "title": {
+      "en": "Generation of Periodic Orbits in the Restricted Three-Body Problem with a VAE",
+      "es": "Generation of Periodic Orbits in the Restricted Three-Body Problem with a VAE"
+    },
+    "source": "professional/identity/history.md"
+  },
+  {
+    "id": "talks-2026-07-23-universidad-politecnica-de-madrid-summer-camp",
+    "date": "2026-07-23",
+    "precision": "day",
+    "section": "talks",
+    "title": {
+      "en": "Talk “From Prompt to Product”, UPM summer camp",
+      "es": "Charla «From Prompt to Product», campus de verano de la UPM"
+    },
+    "source": "professional/identity/history.md"
+  },
+  {
+    "id": "work-2026-09-consultant-zeitgeist-labs",
+    "date": "2026-09",
+    "precision": "month",
+    "section": "work",
+    "title": {
+      "en": "Platform architecture consultant, Zeitgeist Labs",
+      "es": "Consultor de arquitectura de plataforma, Zeitgeist Labs"
+    },
+    "source": "professional/identity/history.md",
+    "ongoing": true
+  },
+  {
+    "id": "art-2026-12-12-recorded-a-song-with-adri",
+    "date": "2026-12-12",
+    "precision": "day",
+    "section": "art",
+    "title": {
+      "en": "Records a new song",
+      "es": "Graba una canción nueva"
+    },
+    "source": "varo-vita/identity/history.md"
+  },
+  {
+    "id": "research-2027-01-from-catalogs-to-cognition-trustworthy-llm-systems-for-ssa",
+    "date": "2027-01",
+    "precision": "month",
+    "section": "research",
+    "title": {
+      "en": "From Catalogs to Cognition: Trustworthy LLM Systems for SSA",
+      "es": "From Catalogs to Cognition: Trustworthy LLM Systems for SSA"
+    },
+    "source": "professional/identity/history.md"
+  },
+  {
+    "id": "talks-2027-01-11-aiaa-scitech-forum-2027-is-02-large-language-models-and-ai-a",
+    "date": "2027-01-11",
+    "precision": "day",
+    "section": "talks",
+    "title": {
+      "en": "Talk at AIAA SciTech Forum 2027, LLMs and AI agents for space systems",
+      "es": "Charla en AIAA SciTech Forum 2027, LLMs y agentes de IA para sistemas espaciales"
+    },
+    "source": "professional/identity/history.md"
+  }
+]

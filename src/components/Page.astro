@@ -1,0 +1,60 @@
+---
+import type { Lang } from '../lib/timeline';
+interface Props { lang: Lang; title: string; description: string }
+const { lang, title, description } = Astro.props;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="alternate" hreflang="en" href="/" />
+    <link rel="alternate" hreflang="es" href="/es/" />
+    <link rel="alternate" type="application/json" href="/timeline.json" title="Timeline (JSON)" />
+  </head>
+  <body><main><slot /></main></body>
+</html>
+
+<style is:global>
+  :root {
+    --paper: #f6f3ee; --ink: #1d1b19; --mute: #8a847b; --rule: #d9d3c9;
+    --life: #b5523b; --study: #3b6fb5; --work: #4a7d55; --research: #7a4fa3; --talks: #b08a2e; --art: #c0457d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #151412; --ink: #ece7df; --mute: #8f897f; --rule: #2e2b27; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 20px 96px; }
+  .top { display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; }
+  h1 { font: 400 52px/1 Georgia, "Iowan Old Style", serif; margin: 0 0 12px; letter-spacing: -0.01em; }
+  .intro { color: var(--mute); max-width: 52ch; margin: 0; }
+  .meta { display: flex; flex-direction: column; gap: 4px; text-align: right; white-space: nowrap; }
+  a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--rule); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 40px 0 28px; }
+  .chip { font: inherit; font-size: 14px; border: 1px solid var(--rule); background: none; color: var(--ink);
+    padding: 4px 12px; border-radius: 999px; cursor: pointer; }
+  .chip.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .years, .items { list-style: none; margin: 0; padding: 0; }
+  .year { display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid var(--rule); }
+  .year-head { display: flex; flex-direction: column; }
+  .num { font: 400 28px/1 Georgia, serif; }
+  .age { color: var(--mute); font-size: 13px; margin-top: 4px; }
+  .item { display: grid; grid-template-columns: 12px 1fr auto; column-gap: 10px; padding: 6px 0; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 8px; background: var(--c); grid-row: span 2; }
+  .when { color: var(--mute); font-size: 13px; }
+  .when em { font-style: normal; }
+  .soon { color: var(--talks); }
+  .what { grid-column: 2; }
+  .tag { grid-column: 3; grid-row: 1 / span 2; font-size: 12px; color: var(--c); align-self: center; }
+  .s-life { --c: var(--life); } .s-study { --c: var(--study); } .s-work { --c: var(--work); }
+  .s-research { --c: var(--research); } .s-talks { --c: var(--talks); } .s-art { --c: var(--art); }
+  @media (max-width: 560px) {
+    h1 { font-size: 40px; } .top { flex-direction: column; } .meta { flex-direction: row; gap: 16px; }
+    .year { grid-template-columns: 1fr; gap: 8px; } .year-head { flex-direction: row; gap: 10px; align-items: baseline; }
+    .tag { display: none; }
+  }
+</style>
