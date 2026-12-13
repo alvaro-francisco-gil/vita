@@ -2,7 +2,7 @@
 // The strip at the bottom of every timeline prototype: which design this is, and the others.
 interface Props { current: string; dark?: boolean }
 const { current } = Astro.props;
-const designs = [['spine', '1 · Spine'], ['centre', '2 · Centre line'], ['panel', '3 · Life panel'], ['list', '4 · Changelog']];
+const designs = [['spine', '1 · Spine'], ['centre', '2 · Centre line'], ['split', '2b · Centre, split']];
 ---
 <nav class="labnav">
   <a href="/lab/">Timeline designs</a>

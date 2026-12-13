@@ -80,3 +80,8 @@ test('profiles: public rows with a real URL only', () => {
   const md = '# Profiles\n\n| Network | Name | URL | Doors | Public | Note |\n|---|---|---|---|---|---|\n| GitHub | x | https://github.com/x | work | yes | |\n| Strava | y | `[unknown: URL]` | life | yes | |\n| TikTok | z | https://tiktok.com/@z | art | ask | |\n';
   assert.deepEqual(fromProfiles(md).map((p) => p.network), ['GitHub']);
 });
+
+test('overrides can show an entry from another date or under another section', () => {
+  const [e] = applyOverrides([{ id: 'a', date: '2026-01', section: 'work', title: { en: 'X' } }], { a: { date: '2025-05', section: 'life' } });
+  assert.equal(e.date, '2025-05'); assert.equal(e.section, 'life');
+});

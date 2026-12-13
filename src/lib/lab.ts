@@ -11,12 +11,11 @@ export const LANES = [
   { key: 'talks', en: 'Talks', es: 'Charlas', color: '#b08a2e' },
   { key: 'videos', en: 'Videos', es: 'Vídeos', color: '#c0392b' },
   { key: 'events', en: 'Events', es: 'Eventos', color: '#d07a3a' },
-  { key: 'posts', en: 'Posts', es: 'Publicaciones', color: '#6b7684' },
 ];
 
 export type Item = {
   id: string; lane: string; title: string; date: string; start: number; end?: number;
-  ongoing?: boolean; body?: string; image?: string; youtube?: string; url?: string;
+  ongoing?: boolean; body?: string; image?: string; youtube?: string; url?: string; logo?: string; org?: string;
   links: { kind: string; url: string }[];
   /** Several videos published within days of each other, shown as one series. */
   group?: { title: string; youtube: string; image?: string }[];
@@ -41,14 +40,14 @@ export function labItems(): Item[] {
       start: e.end || e.ongoing ? year(e.date) - (e.date.length === 7 ? 0.5 / 12 : 0) : year(e.date),
       end: e.end ? year(e.end, true) : e.ongoing ? NOW : undefined,
       ongoing: e.ongoing, body: e.body?.en, image: e.image, youtube: e.youtube,
-      url: e.links?.[0]?.url, links: e.links ?? [],
+      url: e.links?.[0]?.url, links: e.links ?? [], logo: (e as any).logo, org: (e as any).org,
     }));
   // A venture listed as a role (Co-founds Órdago) moves to the projects lane.
   for (const i of out) if (i.lane === 'work' && projects.some((p) => i.title.includes(p.name))) i.lane = 'projects';
   for (const p of projects.filter((p) => p.doors.some((d) => DOORS.work.projectDoors.includes(d)))) {
     if (!p.from || out.some((i) => i.lane === 'projects' && i.title.includes(p.name))) continue;
     out.push({
-      id: p.id, lane: 'projects', title: p.name, body: p.what.en, image: p.image, url: p.url, links: p.links ?? [],
+      id: p.id, lane: 'projects', title: p.name, body: p.what.en, image: p.image, url: p.url, links: p.links ?? [], logo: (p as any).logo,
       date: formatDate(p.from, 'en') + (p.to ? ' – ' + formatDate(p.to, 'en') : ' – now'),
       start: year(p.from) - 0.5 / 12, end: p.to ? year(p.to, true) : NOW, ongoing: !p.to,
     });

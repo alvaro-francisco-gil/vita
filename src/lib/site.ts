@@ -14,7 +14,7 @@ export const DOORS: Record<DoorKey, { title: Record<Lang, string>; blurb: Record
   work: {
     title: { en: 'Work & research', es: 'Trabajo e investigación' },
     blurb: { en: 'Research, talks, ventures and studies, signed Álvaro Francisco Gil.', es: 'Investigación, charlas, proyectos y estudios, firmados Álvaro Francisco Gil.' },
-    sections: ['research', 'talks', 'videos', 'work', 'study', 'events', 'posts'],
+    sections: ['research', 'talks', 'videos', 'work', 'study', 'events'],
     projectDoors: ['work', 'research'],
   },
   art: {

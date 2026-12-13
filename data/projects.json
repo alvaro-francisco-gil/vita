@@ -1,5 +1,51 @@
 [
   {
+    "id": "project-social-energy-lab",
+    "name": "Social Energy Lab",
+    "what": {
+      "en": "Research software and data for a social-energy study",
+      "es": "Research software and data for a social-energy study"
+    },
+    "doors": [
+      "research"
+    ],
+    "source": "varo-vita/identity/projects.md",
+    "from": "2026-09",
+    "ongoing": true,
+    "uncertain": true
+  },
+  {
+    "id": "project-ghostaff",
+    "name": "Ghostaff",
+    "what": {
+      "en": "A team of AI agents for small companies, grouped into departments, that runs their routine work and brings people only their decisions",
+      "es": "A team of AI agents for small companies, grouped into departments, that runs their routine work and brings people only their decisions"
+    },
+    "doors": [
+      "work"
+    ],
+    "source": "varo-vita/identity/projects.md",
+    "from": "2026-09",
+    "ongoing": true,
+    "uncertain": true,
+    "url": "https://ghostaff.ai",
+    "image": "/media/projects/project-ghostaff.jpg",
+    "logo": "/media/logos/ghostaff.ico"
+  },
+  {
+    "id": "project-ecomania",
+    "name": "Ecomanía",
+    "what": {
+      "en": "An idea for an ecology app with shareable profiles",
+      "es": "An idea for an ecology app with shareable profiles"
+    },
+    "doors": [
+      "work"
+    ],
+    "source": "varo-vita/identity/projects.md",
+    "from": "2026-05"
+  },
+  {
     "id": "project-cultuvilla",
     "name": "Cultuvilla",
     "what": {
@@ -13,7 +59,35 @@
     "from": "2026-01",
     "ongoing": true,
     "url": "https://cultuvilla.es",
-    "image": "/media/projects/project-cultuvilla.png"
+    "image": "/media/projects/project-cultuvilla.png",
+    "logo": "/media/logos/cultuvilla.png"
+  },
+  {
+    "id": "project-poweranchoas",
+    "name": "PowerAnchoas",
+    "what": {
+      "en": "Streaming Pokémon card pack openings on Twitch",
+      "es": "Streaming Pokémon card pack openings on Twitch"
+    },
+    "doors": [
+      "art"
+    ],
+    "source": "varo-vita/identity/projects.md",
+    "from": "2025-08",
+    "to": "2025-09"
+  },
+  {
+    "id": "project-lectoemocion",
+    "name": "Lectoemoción",
+    "what": {
+      "en": "Reading games for children",
+      "es": "Reading games for children"
+    },
+    "doors": [
+      "work"
+    ],
+    "source": "varo-vita/identity/projects.md",
+    "from": "2025-05"
   },
   {
     "id": "project-ordago",
@@ -39,7 +113,35 @@
         "url": "https://play.google.com/store/apps/details?id=com.ordago.app"
       }
     ],
-    "image": "/media/projects/project-ordago.jpg"
+    "image": "/media/projects/project-ordago.jpg",
+    "logo": "/media/logos/ordago.png"
+  },
+  {
+    "id": "project-wizards-academy",
+    "name": "Wizards Academy",
+    "what": {
+      "en": "A teaching venture with two friends",
+      "es": "A teaching venture with two friends"
+    },
+    "doors": [
+      "work"
+    ],
+    "source": "varo-vita/identity/projects.md",
+    "from": "2025-02"
+  },
+  {
+    "id": "project-opalo",
+    "name": "Ópalo",
+    "what": {
+      "en": "A podcast planned with a friend",
+      "es": "A podcast planned with a friend"
+    },
+    "doors": [
+      "art"
+    ],
+    "source": "varo-vita/identity/projects.md",
+    "from": "2024-02",
+    "uncertain": true
   },
   {
     "id": "project-reflexiones-entre-lineas",
@@ -53,6 +155,46 @@
     ],
     "source": "varo-vita/identity/projects.md",
     "from": "2023-11",
+    "uncertain": true
+  },
+  {
+    "id": "project-ecos-del-azar",
+    "name": "Ecos del azar",
+    "what": {
+      "en": "A podcast recorded with a friend; first episode recorded 2023-11-22",
+      "es": "A podcast recorded with a friend; first episode recorded 2023-11-22"
+    },
+    "doors": [
+      "art"
+    ],
+    "source": "varo-vita/identity/projects.md",
+    "from": "2023-11"
+  },
+  {
+    "id": "project-podcar",
+    "name": "Podcar",
+    "what": {
+      "en": "A podcast with friends",
+      "es": "A podcast with friends"
+    },
+    "doors": [
+      "art"
+    ],
+    "source": "varo-vita/identity/projects.md",
+    "from": "2022-10"
+  },
+  {
+    "id": "project-martir",
+    "name": "Mártir",
+    "what": {
+      "en": "His alter ego for music and tattoos; the EP A piece of M came out in 2023-11",
+      "es": "His alter ego for music and tattoos; the EP A piece of M came out in 2023-11"
+    },
+    "doors": [
+      "art"
+    ],
+    "source": "varo-vita/identity/projects.md",
+    "from": "2020-01",
     "uncertain": true
   },
   {

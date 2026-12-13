@@ -113,6 +113,7 @@ section's sources are.
 - 2026-12-13: four timeline designs for Work & research built as prototypes at `/lab/` (A lanes, B metro, C overview + detail, D spine 2.0), all on real data, all filterable by kind. Álvaro picks one (or a mix); the rest is deleted.
 - 2026-12-13: Álvaro leans to D, explored as E (spine + metro lines, an "Ends" row per ended line, each year listing its lines). Filters pick (show only what is clicked), never hide. YouTube Shorts stay off the timeline: they are clips of a talk already there.
 - 2026-12-13: Álvaro prefers D (spine) to the metro look and drops the horizontal designs. The lab now holds four vertical variants: 1 spine, 2 centre line, 3 life panel, 4 changelog. Filters pick one kind at a time; only All shows everything.
+- 2026-12-13: Álvaro now leans to the centre line (2), explored as 2b split (left: what he was; right: what he did). Posts are off. Logos for every organisation named (data/orgs.json). NorthStar shows as one span; La Anduela moves to Life. Whether roles show at all is still open.
 
 ## Open questions
 

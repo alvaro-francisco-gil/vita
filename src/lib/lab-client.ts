@@ -30,3 +30,6 @@ export function playOnClick() {
 
 export const vtName = (id: string) => 'v' + id.replace(/[^a-z0-9]/gi, '');
 export const link = (i: any): string | undefined => i.links?.[0]?.url ?? i.url;
+
+/** The logo of the organisation or project an entry names, on a light tile. */
+export const logo = (i: any, cls = ''): string => i.logo ? `<img class="logo ${cls}" src="${i.logo}" alt="${i.org ?? ''}" title="${i.org ?? ''}" loading="lazy">` : '';

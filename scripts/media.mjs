@@ -57,3 +57,19 @@ export function screenshot(url, file) {
   }
   return false;
 }
+
+/** The biggest icon a site declares (apple-touch-icon first), or its /favicon.ico. */
+export async function siteIcon(url) {
+  try {
+    const html = await (await fetch(url, { headers: UA, redirect: 'follow' })).text();
+    const links = [...html.matchAll(/<link[^>]+>/gi)].map(([tag]) => ({
+      rel: (/rel=["']([^"']+)/i.exec(tag) ?? [])[1]?.toLowerCase() ?? '',
+      href: (/href=["']([^"']+)/i.exec(tag) ?? [])[1],
+      size: Number((/sizes=["'](\d+)/i.exec(tag) ?? [])[1] ?? 0),
+    })).filter((l) => l.href && /icon/.test(l.rel));
+    links.sort((a, b) => (b.rel.includes('apple') - a.rel.includes('apple')) || b.size - a.size);
+    return new URL(links[0]?.href ?? '/favicon.ico', url).href;
+  } catch {
+    return null;
+  }
+}

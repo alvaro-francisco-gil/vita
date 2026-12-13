@@ -1,0 +1,75 @@
+{
+  "_comment": "Organisations named in entries, and where their logo comes from: a Wikimedia Commons file (from the organisation's Wikidata logo) or the icon its own site declares. gather.mjs gives an entry the logo of the first organisation its title names.",
+  "orgs": [
+    {
+      "name": "Universidad Politécnica de Madrid",
+      "match": "Universidad Politécnica de Madrid|\\bUPM\\b",
+      "commons": "Logo Universidad Politécnica de Madrid.svg"
+    },
+    {
+      "name": "Politechnika Krakowska",
+      "match": "Politechnika Krakowska",
+      "commons": "Logo SYGNET.png"
+    },
+    {
+      "name": "MIT",
+      "match": "\\bMIT\\b",
+      "commons": "MIT 2023 red logo.svg"
+    },
+    {
+      "name": "Real Colegio Complutense at Harvard",
+      "match": "RCC Harvard",
+      "commons": "LOGO RCCHU.jpg"
+    },
+    {
+      "name": "University of Strathclyde",
+      "match": "Strathclyde",
+      "site": "https://www.strath.ac.uk/"
+    },
+    {
+      "name": "UNED",
+      "match": "\\bUNED\\b",
+      "commons": "LogoUNED.jpg"
+    },
+    {
+      "name": "Universidad Complutense de Madrid",
+      "match": "Complutense de Madrid",
+      "commons": "Escudo de la Universidad Complutense de Madrid.svg"
+    },
+    {
+      "name": "NorthStar Earth & Space",
+      "match": "NorthStar",
+      "site": "https://northstar-data.com/"
+    },
+    {
+      "name": "Habber Tec",
+      "match": "Habber",
+      "site": "https://habber.com/"
+    },
+    {
+      "name": "Ateneo de Madrid",
+      "match": "Ateneo de Madrid",
+      "site": "https://www.ateneodemadrid.com/"
+    },
+    {
+      "name": "AIAA",
+      "match": "\\bAIAA\\b",
+      "commons": "AIAA Logo mit Tagline.svg"
+    },
+    {
+      "name": "Órdago",
+      "match": "Órdago",
+      "site": "https://www.ordago.club/"
+    },
+    {
+      "name": "Cultuvilla",
+      "match": "Cultuvilla",
+      "site": "https://cultuvilla.es/"
+    },
+    {
+      "name": "Ghostaff",
+      "match": "Ghostaff",
+      "site": "https://ghostaff.ai/"
+    }
+  ]
+}

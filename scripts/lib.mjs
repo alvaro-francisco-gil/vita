@@ -155,6 +155,10 @@ export function applyOverrides(entries, overrides) {
       if (o.body) out.body = o.body;
       else if (out.body) out.body = { en: out.body.en, es: out.body.es ?? out.body.en };
       if (o.youtube) out.youtube = o.youtube;
+      // Presentation only: a span shown from another date (two roles at one place, as one),
+      // or an entry shown under another section. The fact itself is fixed at its source.
+      if (o.date) out.date = o.date;
+      if (o.section) out.section = o.section;
       if (o.links) out.links = [...(out.links ?? []), ...o.links];
       return out;
     })

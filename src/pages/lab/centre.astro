@@ -19,7 +19,7 @@ const data = { items, lanes: lanesIn(items), now: NOW_YEAR };
   <LabNav current="centre" />
   <script type="application/json" id="data" set:html={JSON.stringify(data)} />
   <script>
-    import { chips, media, playOnClick, vtName, link } from '../../lib/lab-client';
+    import { chips, media, playOnClick, vtName, link, logo } from '../../lib/lab-client';
     const { items, lanes, now } = JSON.parse(document.getElementById('data')!.textContent!);
     const color: Record<string, string> = Object.fromEntries(lanes.map((l: any) => [l.key, l.color]));
     const name: Record<string, string> = Object.fromEntries(lanes.map((l: any) => [l.key, l.en]));
@@ -32,9 +32,9 @@ const data = { items, lanes: lanesIn(items), now: NOW_YEAR };
         if (!today && i.start <= now) { html += `<div class="marker today"><span>Today</span></div>`; today = true; }
         const y = Math.floor(i.start); if (y !== yr) { yr = y; html += `<div class="marker"><span>${y}<small>age ${y - 2000}</small></span></div>`; }
         const l = link(i), t = l ? `<a href="${l}" target="_blank" rel="noopener">${i.title}</a>` : i.title;
-        if (i.end) { html += `<article class="chapter" style="--c:${color[i.lane]};view-transition-name:${vtName(i.id)}"><small><em class="tag">${name[i.lane]}</em>${i.date}</small><h3>${t}</h3>${i.body ? `<p>${i.body}</p>` : ''}${i.image && !i.youtube ? `<img class="pic" src="${i.image}" loading="lazy" alt="">` : ''}</article>`; continue; }
+        if (i.end) { html += `<article class="chapter" style="--c:${color[i.lane]};view-transition-name:${vtName(i.id)}">${logo(i, 'big')}<small><em class="tag">${name[i.lane]}</em>${i.date}</small><h3>${t}</h3>${i.body ? `<p>${i.body}</p>` : ''}${i.image && !i.youtube ? `<img class="pic" src="${i.image}" loading="lazy" alt="">` : ''}</article>`; continue; }
         html += `<article class="card ${side++ % 2 ? 'r' : 'l'}" style="--c:${color[i.lane]};view-transition-name:${vtName(i.id)}"><span class="dot"></span>
-          <div class="box">${media(i)}<small><em class="tag">${name[i.lane]}</em>${i.date}</small><h3>${t}</h3>${i.body ? `<p>${i.body}</p>` : ''}</div></article>`;
+          <div class="box">${media(i)}<div class="meta">${logo(i, 'sm')}<small><em class="tag">${name[i.lane]}</em>${i.date}</small></div><h3>${t}</h3>${i.body ? `<p>${i.body}</p>` : ''}</div></article>`;
       }
       feed.innerHTML = html;
     }
@@ -65,6 +65,8 @@ const data = { items, lanes: lanesIn(items), now: NOW_YEAR };
     @keyframes rise { from { opacity: 0; scale: .96; } }
     .chapter h3 { margin: 4px 0 6px; font: 500 25px/1.2 ui-serif, Georgia, serif; letter-spacing: -.01em; }
     .chapter .pic { margin-top: 14px; }
+    .chapter .logo.big { width: 56px; height: 56px; margin: 0 auto 10px; display: block; border-radius: 14px; }
+    .meta { display: flex; align-items: center; gap: 10px; } .card.l .meta { flex-direction: row-reverse; }
     @media (max-width: 760px) { .line { left: 30px; } .card, .card.r { width: auto; margin-left: 0; padding: 0 0 0 52px; } .card.l { justify-content: flex-start; padding-right: 0; } .card.l .box { text-align: left; }
       .card .dot, .card.l .dot, .card.r .dot { left: 25px; right: auto; } .marker { justify-content: flex-start; } }
   </style>

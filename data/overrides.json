@@ -57,19 +57,26 @@
   },
   "work-2025-05-chatbot-engineer-northstar-earth-space": {
     "en": "Chatbot Engineer, NorthStar Earth & Space, Luxembourg",
-    "es": "Ingeniero de chatbots, NorthStar Earth & Space, Luxemburgo"
+    "es": "Ingeniero de chatbots, NorthStar Earth & Space, Luxemburgo",
+    "hide": true
   },
   "work-2025-09-treasurer-s-work-asociacion-cultural-la-anduela": {
-    "en": "Volunteer treasurer's work, Asociación Cultural La Anduela",
-    "es": "Tesorería voluntaria, Asociación Cultural La Anduela"
+    "en": "Volunteer treasurer of the Asociación Cultural La Anduela",
+    "es": "Tesorero voluntario de la Asociación Cultural La Anduela",
+    "section": "life"
   },
   "work-2026-01-co-founder-cultuvilla": {
     "en": "Co-founds Cultuvilla",
     "es": "Cofunda Cultuvilla"
   },
   "work-2026-01-product-engineer-northstar-earth-space": {
-    "en": "Product Engineer, NorthStar Earth & Space",
-    "es": "Ingeniero de producto, NorthStar Earth & Space"
+    "en": "NorthStar Earth & Space",
+    "es": "NorthStar Earth & Space",
+    "date": "2025-05",
+    "body": {
+      "en": "Chatbot Engineer in Luxembourg from May to August 2025, then Product Engineer since January 2026.",
+      "es": "Ingeniero de chatbots en Luxemburgo de mayo a agosto de 2025, y desde enero de 2026 ingeniero de producto."
+    }
   },
   "talks-2026-01-26-ateneo-de-madrid-seccion-de-ciencia-y-tecnologia": {
     "en": "Round table on large language models, Ateneo de Madrid",

@@ -9,7 +9,7 @@ import {
   fromProfessionalHistory, fromVaroVitaHistory, fromLifeMoments, fromProjects, fromProfiles,
   fromLinkedInPost, fromBooks, fromCandidates, applyOverrides, applyProjectOverrides, youtubeId, slug,
 } from './lib.mjs';
-import { download, youtubeFeed, ogImage, screenshot } from './media.mjs';
+import { download, youtubeFeed, ogImage, screenshot, siteIcon } from './media.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const githubs = resolve(root, '..');
@@ -70,6 +70,23 @@ for (const e of timeline) {
     delete e.isbn;
   }
 }
+// Logos: each organisation named in a title (data/orgs.json), cached under public/media/logos.
+const orgs = JSON.parse(readFileSync(resolve(root, 'data/orgs.json'), 'utf8')).orgs;
+for (const o of orgs) {
+  const base = resolve(media, `logos/${slug(o.name)}`);
+  const have = ['png', 'jpg', 'svg', 'ico', 'webp'].find((x) => existsSync(`${base}.${x}`));
+  if (have) { o.logo = `/media/logos/${slug(o.name)}.${have}`; continue; }
+  const url = o.commons ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(o.commons)}?width=256` : await siteIcon(o.site);
+  const ext = o.commons ? (/\.jpe?g$/i.test(o.commons) ? 'jpg' : 'png') : (/\.(png|jpg|svg|ico|webp)(\?|$)/i.exec(url ?? '')?.[1] ?? 'png');
+  if (url && await download(url, `${base}.${ext}`)) o.logo = `/media/logos/${slug(o.name)}.${ext}`;
+  else console.warn(`no logo for ${o.name}`);
+}
+/** The logo of the organisation named first in a text. */
+function logoFor(text) {
+  const hits = orgs.filter((o) => o.logo).map((o) => ({ o, at: text.search(new RegExp(o.match)) })).filter((h) => h.at >= 0);
+  return hits.sort((a, b) => a.at - b.at)[0]?.o;
+}
+for (const e of timeline) { const o = logoFor(e.title.en); if (o) { e.logo = o.logo; e.org = o.name; } }
 write('timeline', timeline);
 
 if (on('projects')) {
@@ -83,6 +100,7 @@ if (on('projects')) {
     if (ok) p.image = `/media/projects/${p.id}.jpg`;
     else if (screenshot(p.url, png)) p.image = `/media/projects/${p.id}.png`;
   }
+  for (const p of projects) { const o = logoFor(p.name); if (o) p.logo = o.logo; }
   write('projects', projects);
 }
 

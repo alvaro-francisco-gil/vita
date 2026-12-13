@@ -4,15 +4,14 @@ import LabNav from '../../components/LabNav.astro';
 const designs = [
   ['spine', '1 · Spine', 'The one you liked: a reading column with sticky years, roles as thin rails beside it, cards that rise in as you scroll, and a scrubber on the right.'],
   ['centre', '2 · Centre line', 'One line down the middle that fills as you scroll. Papers, talks and posts alternate left and right; roles and degrees sit across the line as glowing chapter cards.'],
-  ['panel', '3 · Life panel', 'The column on the right; on the left a panel that stays put: the year in big, his age, what he was doing then with how far along, and the place for the 3D figure.'],
-  ['list', '4 · Changelog', 'Everything as a dense list, one line each, the year pinned on the left. Open a line for its text, video or picture. For scanning a lot at once.'],
+  ['split', '2b · Centre, split', 'The centre line, with a rule for each side: on the left what he was (studies, roles, projects), on the right what he did (papers, talks, events). Each year starts by listing the chapters still running through it.'],
 ];
 ---
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex" /><title>Timeline designs</title></head>
 <body>
   <main>
-    <span>Varo Vita · lab</span><h1>Four vertical timelines for Work & research</h1>
+    <span>Varo Vita · lab</span><h1>Vertical timelines for Work & research</h1>
     <p class="lede">Same data in each: every Work & research entry and the projects. Click a kind to see only it; All shows everything.</p>
     {designs.map(([k, t, d]) => <a class="d" href={`/lab/${k}/`}><h2>{t}</h2><p>{d}</p></a>)}
   </main>
