@@ -59,6 +59,7 @@ Family `personal`, under `~/githubs`. Read them for facts; edit one only under i
 - `../writing`: the workshop for his texts.
 - `../belongings`: the physical things he owns.
 - `../agent-mail`, `../agent-telegram`: his mail and Telegram, read and draft only.
+- `../homelab`: his machines and this workstation's setup.
 
 ## Long-term repo health
 
