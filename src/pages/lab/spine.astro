@@ -1,0 +1,135 @@
+---
+// Prototype D · Spine 2.0: the current scrolling timeline, grown up. Cards in the middle,
+// roles and projects as rails beside them (like a git graph), a scrubber on the right
+// that shows where the busy years are.
+import LabNav from '../../components/LabNav.astro';
+import { labItems, LANES, NOW_YEAR } from '../../lib/lab';
+const data = { items: labItems(), lanes: LANES, now: NOW_YEAR };
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex" />
+  <title>D · Spine 2.0 · Timeline designs</title>
+</head>
+<body>
+  <header>
+    <span class="eyebrow">Work & research</span><h1>Álvaro Francisco Gil</h1>
+    <nav class="chips" id="chips"></nav>
+  </header>
+  <div class="wrap"><svg id="rails"></svg><main id="feed"></main></div>
+  <aside id="scrub" aria-label="Jump to a year"><div id="ticks"></div><div id="thumb"></div></aside>
+  <LabNav current="spine" />
+  <script type="application/json" id="data" set:html={JSON.stringify(data)} />
+  <script>
+    const { items, lanes, now } = JSON.parse(document.getElementById('data')!.textContent!);
+    const color: Record<string, string> = Object.fromEntries(lanes.map((l: any) => [l.key, l.color]));
+    const laneName: Record<string, string> = Object.fromEntries(lanes.map((l: any) => [l.key, l.en]));
+    const on = new Set(lanes.map((l: any) => l.key));
+    const feed = document.getElementById('feed')!, rails = document.getElementById('rails') as unknown as SVGSVGElement;
+    const NS = 'http://www.w3.org/2000/svg';
+    const spans = items.filter((i: any) => i.end).sort((a: any, b: any) => a.start - b.start);
+    const colEnd: number[] = [], col = new Map();
+    for (const s of spans) { let c = colEnd.findIndex((e) => e < s.start - 0.1); if (c < 0) { c = colEnd.length; colEnd.push(0); } colEnd[c] = s.end; col.set(s.id, c); }
+
+    document.getElementById('chips')!.append(...lanes.map((l: any) => { const b = document.createElement('button'); b.className = 'chip on';
+      b.style.setProperty('--c', l.color); b.innerHTML = `<i></i>${l.en}`;
+      b.onclick = () => { on.has(l.key) ? on.delete(l.key) : on.add(l.key); b.classList.toggle('on');
+        const go = () => render(); (document as any).startViewTransition ? (document as any).startViewTransition(go) : go(); }; return b; }));
+
+    function card(i: any) {
+      const link = i.links[0]?.url ?? i.url;
+      const media = i.group ? `<div class="strip">${i.group.map((g: any) => `<button class="yt" data-yt="${g.youtube}" title="${g.title}"><img src="${g.image}" loading="lazy"><span></span></button>`).join('')}</div>` : i.youtube ? `<button class="yt" data-yt="${i.youtube}"><img src="${i.image}" loading="lazy"><span></span></button>` : i.image ? `<img class="pic" src="${i.image}" loading="lazy">` : '';
+      return `<article class="card ${i.end ? 'chapter' : ''}" data-id="${i.id}" style="--c:${color[i.lane]};view-transition-name:v${i.id.replace(/[^a-z0-9]/gi, '')}">
+        <span class="dot"></span><div><small><em>${laneName[i.lane]}</em>${i.date}</small>
+        <h3>${link ? `<a href="${link}" target="_blank" rel="noopener">${i.title}</a>` : i.title}</h3>${i.body ? `<p>${i.body}</p>` : ''}</div>${media}</article>`;
+    }
+    function render() {
+      const shown = items.filter((i: any) => on.has(i.lane)).sort((a: any, b: any) => b.start - a.start);
+      let html = '', yr = 0; const nowShown = { done: false };
+      for (const i of shown) {
+        if (!nowShown.done && i.start <= now) { html += `<div class="today"><span>Today</span></div>`; nowShown.done = true; }
+        const y = Math.floor(i.start); if (y !== yr) { yr = y; html += `<h2 class="yr" data-y="${y}" id="y${y}"><b>${y}</b><small>age ${y - 2000}</small></h2>`; }
+        html += card(i);
+      }
+      feed.innerHTML = html; requestAnimationFrame(() => { drawRails(shown); ticks(shown); });
+    }
+    function drawRails(shown: any[]) {
+      rails.innerHTML = ''; const H = feed.offsetHeight; rails.setAttribute('height', String(H));
+      const cards = [...feed.querySelectorAll<HTMLElement>('.card')]; const byId = new Map(cards.map((c) => [c.dataset.id, c]));
+      const yAt = (t: number) => { const c = cards.find((c) => { const i = shown.find((s: any) => s.id === c.dataset.id); return i.start <= t; }); return c ? c.offsetTop : H; };
+      for (const s of shown.filter((i) => i.end)) {
+        const c = byId.get(s.id)!; const y0 = c.offsetTop + 22, y1 = s.ongoing ? 0 : yAt(s.end) - 6; const x = 12 + col.get(s.id) * 10;
+        const p = document.createElementNS(NS, 'path'); p.setAttribute('d', `M78,${y0} C${x + 24},${y0} ${x},${y0 - 8} ${x},${y0 - 24} L${x},${y1}`);
+        p.setAttribute('stroke', color[s.lane]); p.setAttribute('class', s.ongoing ? 'rail ongoing' : 'rail'); rails.appendChild(p);
+      }
+    }
+    // The scrubber: one notch per month with something in it, drag to travel.
+    const scrub = document.getElementById('scrub')!, tk = document.getElementById('ticks')!, thumb = document.getElementById('thumb')!;
+    const MIN = 2018.5, MAX = now + 0.3; const pos = (t: number) => ((MAX - t) / (MAX - MIN)) * 100;
+    function ticks(shown: any[]) {
+      const m = new Map<number, string>(); for (const i of shown) m.set(Math.floor(i.start * 12), color[i.lane]);
+      tk.innerHTML = [...m].map(([k, c]) => `<i style="top:${pos((k + .5) / 12)}%;background:${c}"></i>`).join('') +
+        Array.from({ length: 9 }, (_, k) => 2019 + k).filter((y) => y < MAX).map((y) => `<b style="top:${pos(y)}%">${y}</b>`).join('');
+    }
+    function syncThumb() {
+      const hs = [...feed.querySelectorAll<HTMLElement>('.card')]; const mid = scrollY + innerHeight / 2;
+      const c = hs.find((h) => h.getBoundingClientRect().top + scrollY > mid) ?? hs[hs.length - 1]; if (!c) return;
+      const i = items.find((i: any) => i.id === c.dataset.id); thumb.style.top = pos(i.start) + '%';
+    }
+    let dragging = false;
+    const jump = (e: PointerEvent) => { const r = scrub.getBoundingClientRect(); const t = MAX - ((e.clientY - r.top) / r.height) * (MAX - MIN);
+      const cards = [...feed.querySelectorAll<HTMLElement>('.card')]; const c = cards.find((c) => items.find((i: any) => i.id === c.dataset.id).start <= t);
+      if (c) scrollTo({ top: c.getBoundingClientRect().top + scrollY - innerHeight / 3, behavior: dragging ? 'instant' as ScrollBehavior : 'smooth' }); };
+    scrub.addEventListener('pointerdown', (e) => { dragging = true; scrub.setPointerCapture(e.pointerId); jump(e); });
+    scrub.addEventListener('pointermove', (e) => dragging && jump(e));
+    scrub.addEventListener('pointerup', () => dragging = false);
+    addEventListener('scroll', syncThumb, { passive: true });
+    document.addEventListener('click', (ev) => { const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('button.yt');
+      if (b && !b.querySelector('iframe')) b.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`; });
+    addEventListener('resize', () => render()); addEventListener('load', () => render()); render();
+  </script>
+  <style is:global>
+    body { margin: 0; background: #0f1012; color: #ecebe7; font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    header { max-width: 760px; margin: 0 auto; padding: 56px 24px 10px; }
+    .eyebrow { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #77756f; }
+    h1 { margin: 6px 0 22px; font: 500 44px/1 ui-serif, Georgia, serif; letter-spacing: -.03em; }
+    .chips { position: sticky; top: 0; z-index: 3; display: flex; gap: 6px; flex-wrap: wrap; padding: 10px 0; }
+    .chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; border: 1px solid #26272b; background: rgba(15,16,18,.8); backdrop-filter: blur(10px); color: #77756f; font: inherit; font-size: 12.5px; cursor: pointer; }
+    .chip i { width: 7px; height: 7px; border-radius: 50%; background: #333; } .chip.on { color: #ecebe7; } .chip.on i { background: var(--c); box-shadow: 0 0 10px var(--c); }
+    .wrap { position: relative; max-width: 760px; margin: 0 auto; padding: 0 24px 120px; }
+    #rails { position: absolute; left: 0; top: 0; width: 120px; overflow: visible; pointer-events: none; }
+    .rail { fill: none; stroke-width: 3; stroke-linecap: round; opacity: .85; } .rail.ongoing { stroke-dasharray: none; }
+    main { padding-left: 76px; }
+    .yr { position: sticky; top: 52px; z-index: 2; display: flex; align-items: baseline; gap: 12px; margin: 48px 0 8px -76px; padding: 6px 0 6px 76px;
+      background: linear-gradient(#0f1012 70%, transparent); font-weight: 400; }
+    .yr b { font: 500 34px/1 ui-serif, Georgia, serif; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .yr small { color: #77756f; font-size: 13px; }
+    .today { margin: 30px 0 0 -16px; border-top: 1px dashed #3a3b40; } .today span { position: relative; top: -10px; padding-right: 10px; background: #0f1012; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #a8a6a0; }
+    .card { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 18px; padding: 14px 0 18px; border-bottom: 1px solid #1c1d21;
+      animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    @keyframes rise { from { opacity: 0; transform: translateY(24px) scale(.98); } }
+    .card .dot { position: absolute; left: -22px; top: 23px; width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px #0f1012, 0 0 14px var(--c); }
+    .card.chapter .dot { width: 13px; height: 13px; left: -24px; top: 21px; background: #0f1012; border: 3px solid var(--c); box-sizing: border-box; }
+    .card small { color: #77756f; font-variant-numeric: tabular-nums; font-size: 12.5px; } .card em { font-style: normal; font-weight: 600; color: var(--c); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; margin-right: 8px; }
+    .card h3 { margin: 2px 0 4px; font: 500 18px/1.3 ui-serif, Georgia, serif; } .card.chapter h3 { font-size: 23px; letter-spacing: -.01em; }
+    .card h3 a { color: inherit; text-decoration: none; } .card h3 a:hover { color: var(--c); }
+    .card p { margin: 0; color: #a8a6a0; font-size: 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .card .pic { width: 220px; aspect-ratio: 1200/630; object-fit: cover; border-radius: 8px; }
+    .yt { position: relative; display: block; width: 240px; aspect-ratio: 16/9; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: #000; cursor: pointer; }
+    .yt img { width: 100%; height: 100%; object-fit: cover; } .yt iframe { width: 100%; height: 100%; border: 0; }
+    .card:has(iframe) { grid-template-columns: 1fr; } .card:has(iframe) .yt { width: 100%; }
+    .yt span { position: absolute; inset: 0; margin: auto; width: 50px; height: 34px; border-radius: 10px; background: rgba(0,0,0,.7); }
+    .yt span::after { content: ''; position: absolute; left: 20px; top: 9px; border: solid transparent; border-width: 8px 0 8px 13px; border-left-color: #fff; }
+    @media (max-width: 640px) { .card { grid-template-columns: 1fr; } .yt, .card .pic { width: 100%; } }
+    #scrub { position: fixed; right: 22px; top: 14vh; bottom: 14vh; width: 44px; cursor: ns-resize; touch-action: none; z-index: 4; }
+    #ticks i { position: absolute; right: 0; width: 10px; height: 2px; border-radius: 1px; opacity: .8; }
+    #ticks b { position: absolute; right: 16px; transform: translateY(-50%); font-size: 10px; font-weight: 500; color: #55545a; font-variant-numeric: tabular-nums; }
+    #thumb { position: absolute; right: -4px; width: 18px; height: 3px; border-radius: 2px; background: #ecebe7; transition: top .15s; box-shadow: 0 0 10px rgba(255,255,255,.4); }
+    @media (max-width: 900px) { #scrub { display: none; } }
+    .card:has(.strip) { grid-template-columns: 1fr; } .card .strip { max-width: 560px; }
+    .strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 8px; }
+    .strip .yt { width: 100%; aspect-ratio: 9/16; border-radius: 8px; margin: 0; }
+    .strip .yt span { width: 34px; height: 24px; } .strip .yt span::after { left: 13px; top: 6px; border-width: 6px 0 6px 10px; }
+  </style>
+</body>
+</html>

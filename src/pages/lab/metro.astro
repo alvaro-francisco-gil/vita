@@ -1,0 +1,164 @@
+---
+// Prototype B · Metro: roles and projects are lines that branch off and rejoin a trunk;
+// papers, talks and posts are stations. Newest at the top; scroll down to go back.
+import LabNav from '../../components/LabNav.astro';
+import { labItems, LANES, NOW_YEAR } from '../../lib/lab';
+const data = { items: labItems(), lanes: LANES, now: NOW_YEAR };
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex" />
+  <title>B · Metro · Timeline designs</title>
+</head>
+<body>
+  <header>
+    <span class="eyebrow">Work & research</span>
+    <h1>Álvaro Francisco Gil</h1>
+    <div class="chips" id="chips"></div>
+  </header>
+  <div class="year" id="year" aria-hidden="true"><b>2026</b><small>age 26</small></div>
+  <section id="map"><svg id="lines"></svg><div id="cards"></div></section>
+  <LabNav current="metro" />
+  <script type="application/json" id="data" set:html={JSON.stringify(data)} />
+  <script>
+    const { items, lanes, now } = JSON.parse(document.getElementById('data')!.textContent!);
+    const color: Record<string, string> = Object.fromEntries(lanes.map((l: any) => [l.key, l.color]));
+    const laneName: Record<string, string> = Object.fromEntries(lanes.map((l: any) => [l.key, l.en]));
+    const on = new Set(lanes.map((l: any) => l.key));
+    const map = document.getElementById('map')!, cards = document.getElementById('cards')!;
+    const svg = document.getElementById('lines') as unknown as SVGSVGElement;
+    const NS = 'http://www.w3.org/2000/svg';
+    const TRUNK = 96, COL = 24, K = 260, TOP = now + 0.15;
+
+    // Columns for the lines: a line reuses a column once the previous one has ended.
+    const spans = items.filter((i: any) => i.end).sort((a: any, b: any) => a.start - b.start);
+    const colEnd: number[] = []; const col = new Map();
+    for (const s of spans) { let c = colEnd.findIndex((e) => e < s.start - 0.15); if (c < 0) { c = colEnd.length; colEnd.push(0); } colEnd[c] = s.end; col.set(s.id, c + 1); }
+    // Every line its own colour, as on a transit map.
+    const PALETTE = ['#e4572e', '#3b6fb5', '#2a8c86', '#f2a541', '#7a4fa3', '#4a7d55', '#c0457d', '#1b998b', '#8a5a44', '#5c6bc0', '#d4a017', '#6b8e23'];
+    const lineColor = new Map(spans.map((s: any, k: number) => [s.id, PALETTE[k % PALETTE.length]]));
+    const CARD_X = TRUNK + (colEnd.length + 1) * COL + 34;
+
+    // One card per station: a point, or the start of a line.
+    const nodes = new Map<string, HTMLElement>();
+    for (const i of items) {
+      const c = document.createElement('article'); c.className = 'card' + (i.end ? ' opens' : '');
+      c.style.setProperty('--c', color[i.lane]); c.style.left = CARD_X + 'px';
+      const media = i.group ? `<div class="strip">${i.group.map((g: any) => `<button class="yt" data-yt="${g.youtube}" title="${g.title}"><img src="${g.image}" loading="lazy"><span></span></button>`).join('')}</div>` : i.youtube ? `<button class="yt" data-yt="${i.youtube}"><img src="${i.image}" loading="lazy"><span></span></button>`
+        : i.image ? `<img class="pic" src="${i.image}" loading="lazy">` : '';
+      const link = i.links[0]?.url ?? i.url;
+      c.innerHTML = `<small><em>${laneName[i.lane]}</em> ${i.date}</small><h3>${link ? `<a href="${link}" target="_blank" rel="noopener">${i.title}</a>` : i.title}</h3>${i.body ? `<p>${i.body}</p>` : ''}${media}`;
+      cards.appendChild(c); nodes.set(i.id, c);
+    }
+    document.getElementById('chips')!.append(...lanes.map((l: any) => {
+      const b = document.createElement('button'); b.className = 'chip on'; b.style.setProperty('--c', l.color);
+      b.innerHTML = `<i></i>${l.en}`; b.onclick = () => { on.has(l.key) ? on.delete(l.key) : on.add(l.key); b.classList.toggle('on'); layout(); }; return b;
+    }));
+
+    let anchors: [number, number][] = [];
+    // Time to height: cards sit where their date says unless the one above pushes them down;
+    // between cards the map stretches, so lines and years stay true to the cards.
+    const yOf = (t: number) => {
+      if (!anchors.length) return (TOP - t) * K;
+      if (t >= anchors[0][0]) return anchors[0][1] - (t - anchors[0][0]) * K;
+      for (let k = 1; k < anchors.length; k++) { const [t1, y1] = anchors[k - 1], [t2, y2] = anchors[k];
+        if (t >= t2) return y1 + ((t1 - t) / (t1 - t2 || 1)) * (y2 - y1); }
+      const [tl, yl] = anchors[anchors.length - 1]; return yl + (tl - t) * K;
+    };
+
+    function layout() {
+      const shown = items.filter((i: any) => on.has(i.lane)).sort((a: any, b: any) => b.start - a.start);
+      for (const [id, n] of nodes) n.classList.toggle('off', !shown.some((i: any) => i.id === id));
+      anchors = []; let bottom = 120;
+      for (const i of shown) {
+        const n = nodes.get(i.id)!; const ideal = 120 + (TOP - i.start) * K;
+        const y = Math.max(ideal, bottom + 14); n.style.top = y - 12 + 'px'; bottom = y + n.offsetHeight - 12;
+        anchors.push([i.start, y]);
+      }
+      const H = bottom + 160; map.style.height = H + 'px';
+      draw(shown, H);
+    }
+
+    function el(tag: string, a: Record<string, any>, p: Element = svg) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; }
+    function draw(shown: any[], H: number) {
+      svg.innerHTML = ''; svg.setAttribute('height', String(H)); svg.setAttribute('width', String(CARD_X));
+      const birth = 2000;
+      for (let yr = Math.ceil(yOf(0) ? 2018 : 2018); yr <= Math.floor(TOP); yr++) {
+        const y = yOf(yr); el('line', { x1: 14, x2: CARD_X - 20, y1: y, y2: y, class: 'tick' });
+        const t = el('text', { x: 14, y: y - 7, class: 'tickt' }); t.textContent = `${yr}`;
+        const a = el('text', { x: 14, y: y + 15, class: 'aget' }); a.textContent = `${yr - birth}`;
+      }
+      el('line', { x1: TRUNK, x2: TRUNK, y1: yOf(TOP), y2: H - 40, class: 'trunk' });
+      const nowY = yOf(now); el('circle', { cx: TRUNK, cy: nowY, r: 5, class: 'today' });
+      const nt = el('text', { x: TRUNK - 12, y: nowY + 4, class: 'todayt', 'text-anchor': 'end' }); nt.textContent = 'today';
+      for (const s of shown.filter((i) => i.end)) {
+        const cx = TRUNK + col.get(s.id) * COL, y0 = yOf(s.start), y1 = s.ongoing ? yOf(TOP) + 6 : yOf(s.end);
+        const d = s.ongoing ? `M${TRUNK},${y0 + 26} C${TRUNK},${y0 + 8} ${cx},${y0 + 16} ${cx},${y0} L${cx},${y1}`
+          : `M${TRUNK},${y0 + 26} C${TRUNK},${y0 + 8} ${cx},${y0 + 16} ${cx},${y0} L${cx},${y1} C${cx},${y1 - 16} ${TRUNK},${y1 - 8} ${TRUNK},${y1 - 26}`;
+        const lc = lineColor.get(s.id); el('path', { d, class: 'line', stroke: lc });
+        if (s.ongoing) el('path', { d: `M${cx - 6},${y1 + 4} L${cx},${y1 - 4} L${cx + 6},${y1 + 4}`, class: 'arrow', stroke: lc });
+        el('line', { x1: cx, x2: CARD_X - 8, y1: y0, y2: y0, class: 'conn', stroke: lc });
+        el('circle', { cx, cy: y0, r: 6.5, class: 'station', stroke: lc });
+        if (!s.ongoing) el('circle', { cx, cy: y1, r: 4, class: 'station end', stroke: lc });
+        nodes.get(s.id)!.style.setProperty('--line', lc!);
+      }
+      for (const p of shown.filter((i) => !i.end)) {
+        const y = yOf(p.start);
+        el('line', { x1: TRUNK, x2: CARD_X - 8, y1: y, y2: y, class: 'conn', stroke: color[p.lane] });
+        el('circle', { cx: TRUNK, cy: y, r: p.youtube ? 6 : 5, class: 'dot', fill: color[p.lane] });
+      }
+    }
+
+    // The big year on the left follows the scroll.
+    const yearBox = document.getElementById('year')!;
+    addEventListener('scroll', () => {
+      const y = scrollY + innerHeight * 0.4 - map.offsetTop; let t = TOP;
+      for (let k = 0; k < 2000; k++) { if (yOf(t) >= y) break; t -= 0.01; }
+      const yr = Math.floor(t + 0.001); yearBox.innerHTML = `<b>${yr}</b><small>age ${yr - 2000}</small>`;
+    }, { passive: true });
+    document.addEventListener('click', (ev) => { const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('button.yt');
+      if (b && !b.querySelector('iframe')) b.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`; });
+    addEventListener('load', layout); layout();
+  </script>
+  <style is:global>
+    body { margin: 0; background: #f6f3ee; color: #1d1b19; font: 14px/1.45 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    header { max-width: 1100px; margin: 0 auto; padding: 40px 32px 0; }
+    .eyebrow { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8a847b; }
+    h1 { margin: 4px 0 18px; font: 600 34px/1.05 ui-serif, Georgia, serif; letter-spacing: -.02em; }
+    .chips { position: sticky; top: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border-radius: 999px; border: 1px solid #d9d3c9; background: #fffdf9; color: #8a847b; font: inherit; font-size: 12px; cursor: pointer; }
+    .chip i { width: 10px; height: 4px; border-radius: 2px; background: #d9d3c9; } .chip.on { color: #1d1b19; border-color: #b9b2a6; } .chip.on i { background: var(--c); }
+    .year { position: fixed; left: max(12px, calc(50vw - 690px)); top: 40vh; z-index: 2; pointer-events: none; }
+    .year b { display: block; font: 700 54px/1 ui-serif, Georgia, serif; letter-spacing: -.04em; color: #1d1b19; opacity: .12; }
+    .year small { color: #8a847b; opacity: .7; }
+    #map { position: relative; max-width: 1100px; margin: 0 auto; }
+    #lines { position: absolute; left: 0; top: 0; overflow: visible; }
+    .tick { stroke: #e2ddd4; } .tickt { font: 700 13px ui-sans-serif; fill: #1d1b19; font-variant-numeric: tabular-nums; } .aget { font-size: 11px; fill: #8a847b; }
+    .trunk { stroke: #cfc8bc; stroke-width: 3; stroke-linecap: round; }
+    .line { fill: none; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; transition: d .5s; }
+    .arrow { fill: none; stroke-width: 3; stroke-linecap: round; }
+    .conn { stroke-width: 1; stroke-dasharray: 1 3; opacity: .7; }
+    .station { fill: #fff; stroke-width: 3.5; } .station.end { stroke-width: 2.5; }
+    .dot { stroke: #f6f3ee; stroke-width: 2.5; }
+    .today { fill: #1d1b19; } .todayt { font: 600 11px ui-sans-serif; fill: #1d1b19; letter-spacing: .06em; text-transform: uppercase; }
+    .card { position: absolute; right: 32px; max-width: 520px; padding: 0 0 0 0; transition: top .5s cubic-bezier(.2,.8,.2,1), opacity .3s; }
+    .card.off { opacity: 0; pointer-events: none; }
+    .card small { color: #8a847b; font-variant-numeric: tabular-nums; } .card em { font-style: normal; font-weight: 700; color: var(--c); text-transform: uppercase; font-size: 10.5px; letter-spacing: .1em; margin-right: 6px; }
+    .card h3 { margin: 1px 0 3px; font: 600 16px/1.3 ui-serif, Georgia, serif; } .card.opens h3 { font-size: 19px; } .card.opens h3::before { content: ''; display: inline-block; width: 18px; height: 6px; border-radius: 3px; background: var(--line); margin-right: 8px; vertical-align: middle; }
+    .card .strip { max-width: 480px; }
+    .card h3 a { color: inherit; text-decoration: none; background: linear-gradient(var(--c), var(--c)) 0 100% / 0 1.5px no-repeat; transition: background-size .25s; }
+    .card h3 a:hover { background-size: 100% 1.5px; }
+    .card p { margin: 0 0 6px; color: #5d5850; font-size: 13.5px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .card .pic { width: 220px; aspect-ratio: 1200/630; object-fit: cover; border-radius: 6px; display: block; margin-top: 6px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+    .yt { position: relative; display: block; width: 240px; aspect-ratio: 16/9; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: #000; cursor: pointer; margin-top: 6px; }
+    .yt img { width: 100%; height: 100%; object-fit: cover; } .yt iframe { width: 100%; height: 100%; border: 0; }
+    .yt span { position: absolute; inset: 0; margin: auto; width: 52px; height: 36px; border-radius: 10px; background: rgba(0,0,0,.7); }
+    .yt span::after { content: ''; position: absolute; left: 21px; top: 10px; border: solid transparent; border-width: 8px 0 8px 13px; border-left-color: #fff; }
+    @media (max-width: 760px) { .year { display: none; } .card { right: 12px; } }
+    .strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 8px; }
+    .strip .yt { width: 100%; aspect-ratio: 9/16; border-radius: 8px; margin: 0; }
+    .strip .yt span { width: 34px; height: 24px; } .strip .yt span::after { left: 13px; top: 6px; border-width: 6px 0 6px 10px; }
+  </style>
+</body>
+</html>

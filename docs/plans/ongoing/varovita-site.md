@@ -110,6 +110,8 @@ section's sources are.
   go, and each year's books on one shelf. 145 agent-drafted moments from his journal and
   lists wait in `personal-data/life/moments-candidates.md`, shown locally as drafts.
 
+- 2026-12-13: four timeline designs for Work & research built as prototypes at `/lab/` (A lanes, B metro, C overview + detail, D spine 2.0), all on real data, all filterable by kind. Álvaro picks one (or a mix); the rest is deleted.
+
 ## Open questions
 
 - `[unknown: which aesthetic for the figure: photoreal, sculptural, line, something else]`
