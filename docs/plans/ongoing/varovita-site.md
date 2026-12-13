@@ -111,6 +111,7 @@ section's sources are.
   lists wait in `personal-data/life/moments-candidates.md`, shown locally as drafts.
 
 - 2026-12-13: four timeline designs for Work & research built as prototypes at `/lab/` (A lanes, B metro, C overview + detail, D spine 2.0), all on real data, all filterable by kind. Álvaro picks one (or a mix); the rest is deleted.
+- 2026-12-13: Álvaro leans to D, explored as E (spine + metro lines, an "Ends" row per ended line, each year listing its lines). Filters pick (show only what is clicked), never hide. YouTube Shorts stay off the timeline: they are clips of a talk already there.
 
 ## Open questions
 
