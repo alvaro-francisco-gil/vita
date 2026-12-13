@@ -1,0 +1,8 @@
+{
+  "_comment": "One figure from each open paper, shown on its entry with the credit its licence asks for. Only figures that are the authors' own: never one 'reproduced with permission' from someone else, nor one where a person can be recognised.",
+  "research-2024-05-can-plants-perceive-human-gestures-tracking-eurythmic-human-": { "image": "/media/figures/plants-eurythmy.jpg", "credit": { "en": "Figure 2 of the paper", "es": "Figura 2 del artículo" }, "license": "CC BY 4.0" },
+  "research-2024-09-generative-design-of-periodic-orbits-in-the-restricted-three": { "image": "/media/figures/generative-orbits.jpg", "credit": { "en": "Figure 4 of the paper", "es": "Figura 4 del artículo" }, "license": "CC BY 4.0" },
+  "research-2025-12-human-ants-are-beneficial-for-team-performance": { "image": "/media/figures/human-ants.jpg", "credit": { "en": "Figure 1 of the paper", "es": "Figura 1 del artículo" }, "license": "CC BY 4.0" },
+  "research-2026-03-behavioural-patterns-of-white-faced-capuchins-under-ecotouri": { "image": "/media/figures/capuchins.jpg", "credit": { "en": "Figure 7 of the paper, cropped", "es": "Figura 7 del artículo, recortada" }, "license": "CC BY 4.0" },
+  "research-2026-06-generation-of-periodic-orbits-in-the-restricted-three-body-p": { "image": "/media/figures/orbits-vae.jpg", "credit": { "en": "Figure 30 of the paper", "es": "Figura 30 del artículo" }, "license": "CC BY 4.0" }
+}

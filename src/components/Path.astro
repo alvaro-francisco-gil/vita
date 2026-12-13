@@ -1,0 +1,174 @@
+---
+// Work & research as a line down the middle (Álvaro, 2026-12-14). Left, chapters: studies,
+// organisations, projects. Right, moments: papers, talks, events. Each year opens with what
+// was still running from before. The filter shows one kind at a time, or all.
+import Media from './Media.astro';
+import Links from './Links.astro';
+import Icon from './Icon.astro';
+import { KINDS, kinds, length, thisYear, yearOf, years, type Chapter } from '../lib/path';
+import { BIRTH_YEAR, formatDate, formatSpan, type Lang } from '../lib/timeline';
+import { DOORS, UI, profiles } from '../lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = {
+  en: { all: 'All', chapters: 'Chapters', moments: 'Moments', age: 'age', until: 'until', from: 'from', still: 'still going', allYear: 'all year', cofounder: 'Co-founder' },
+  es: { all: 'Todo', chapters: 'Capítulos', moments: 'Momentos', age: 'edad', until: 'hasta', from: 'desde', still: 'en marcha', allYear: 'todo el año', cofounder: 'Cofundador' },
+}[lang];
+const mine = profiles.filter((p) => p.doors.includes('work'));
+const today = new Date().toISOString().slice(0, 10);
+const human = (m: number) => {
+  const y = Math.floor(m / 12), r = m % 12;
+  const ys = y && `${y} ${lang === 'es' ? (y === 1 ? 'año' : 'años') : y === 1 ? 'year' : 'years'}`;
+  const ms = r && `${r} ${lang === 'es' ? (r === 1 ? 'mes' : 'meses') : r === 1 ? 'month' : 'months'}`;
+  return [ys, ms].filter(Boolean).join(lang === 'es' ? ' y ' : ', ');
+};
+/** What a stint that began in an earlier chapter did in this year. */
+const state = (s: { date: string; end?: string; ongoing?: boolean }, year: number) =>
+  s.end && yearOf(s.end) === year ? `${t.until} ${formatDate(s.end, lang)}`
+    : yearOf(s.date) === year ? `${t.from} ${formatDate(s.date, lang)}`
+    : s.ongoing && year === thisYear ? t.still : t.allYear;
+const first = (c: { links?: { url: string }[] }) => c.links?.[0]?.url;
+const roles = (c: Chapter) => c.stints.filter((s) => s.title);
+---
+<div class="path">
+  <header>
+    <span class="eyebrow">{DOORS.work.title[lang]}</span>
+    <h1>Álvaro Francisco Gil</h1>
+    {mine.length > 0 && <p class="profiles">{mine.map((p) => <a href={p.url} rel="me noopener" target="_blank" title={p.network}><Icon kind={p.network} label={p.network} size={20} /></a>)}</p>}
+  </header>
+  <nav class="chips">
+    <button class="all" aria-pressed="true">{t.all}</button>
+    {kinds.map((k) => <button data-k={k} aria-pressed="false" style={`--c:var(--${k})`}>{KINDS[k][lang]}</button>)}
+  </nav>
+  <div class="sides"><span>{t.chapters}</span><span>{t.moments}</span></div>
+  <div class="feed">
+    <div class="line"></div>
+    {years.map((y) => (
+      <section class:list={['year', { future: y.year > thisYear }]}>
+        <h2 class="marker"><span>{y.year}<small>{t.age} {y.year - BIRTH_YEAR}</small></span></h2>
+        <div class="cols">
+          <div class="left">
+            {y.running.length > 0 && (
+              <div class="running">
+                {y.running.map((s) => (
+                  <span data-kind={s.chapter.kind} style={`--c:var(--${s.chapter.kind})`}>
+                    {s.chapter.logo ? <img class="logo xs" src={s.chapter.logo} alt={s.chapter.title[lang]} title={s.chapter.title[lang]} /> : <i></i>}
+                    {(s.title ?? s.chapter.title)[lang].split(',')[0]} <small>{state(s, y.year)}</small>
+                  </span>
+                ))}
+              </div>
+            )}
+            {y.chapters.map((c) => c.small ? (
+              <article class="small" data-kind={c.kind} style={`--c:var(--${c.kind})`}>
+                <h3>{c.title[lang]}</h3> <small>{formatSpan(c, lang)}{c.uncertain && ` ${UI.approx[lang]}`}</small>
+                {c.body && <p>{c.body[lang]}</p>}
+              </article>
+            ) : (
+              <article class="chapter" data-kind={c.kind} style={`--c:var(--${c.kind})`}>
+                <div class="head">
+                  {c.logo && <img class="logo" src={c.logo} alt="" />}
+                  <div>
+                    <small><em>{KINDS[c.kind][lang]}</em>{formatSpan(c, lang)}{c.uncertain && ` ${UI.approx[lang]}`}</small>
+                    <h3>{first(c) ? <a href={first(c)} target="_blank" rel="noopener">{c.title[lang]}</a> : c.title[lang]}</h3>
+                  </div>
+                </div>
+                {c.cofounder && <p class="role">{t.cofounder}</p>}
+                {roles(c).length > 0 && (
+                  <ul>
+                    {roles(c).map((r) => <li><b>{r.title![lang]}</b>{roles(c).length > 1 && <small>{formatSpan(r, lang)}</small>}{r.body && <p>{r.body[lang]}</p>}</li>)}
+                  </ul>
+                )}
+                {(() => { const l = length(c); return (
+                  <div class="len"><div class="track"><div style={`width:${l.share}%`}>{l.parts.map((p) => <i style={`left:${p.left}%;width:${p.width}%`}></i>)}</div></div><small>{human(l.months)}{c.ongoing && `, ${t.still}`}</small></div>
+                ); })()}
+                {c.body && <p>{c.body[lang]}</p>}
+                {c.image && <div class="media"><Media image={c.image} alt={c.title[lang]} /></div>}
+                <Links links={c.links} />
+              </article>
+            ))}
+          </div>
+          <div class="right">
+            {y.moments.map((m) => (
+              <article class="moment" data-kind={m.section} style={`--c:var(--${m.section})`}>
+                {(m.image || m.youtube) && <div class="media"><Media image={m.image} youtube={m.youtube} alt={m.title[lang]} credit={m.credit?.[lang]} /></div>}
+                <div class="head">
+                  {m.logo && <img class="logo sm" src={m.logo} alt={m.org ?? ''} title={m.org} />}
+                  <small><em>{KINDS[m.section][lang]}</em>{formatDate(m.date, lang)}{m.uncertain && ` ${UI.approx[lang]}`}{m.date > today && ` · ${UI.upcoming[lang]}`}</small>
+                </div>
+                <h3>{first(m) ? <a href={first(m)} target="_blank" rel="noopener">{m.title[lang]}</a> : m.title[lang]}</h3>
+                {m.body && <p>{m.body[lang] ?? m.body.en}</p>}
+                <Links links={m.links} />
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+</div>
+<script>
+  // One kind at a time; only All shows everything (Álvaro, 2026-12-13).
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.path .chips button');
+  const items = document.querySelectorAll<HTMLElement>('.path [data-kind]');
+  const years = document.querySelectorAll<HTMLElement>('.path .year');
+  function pick(kind: string | undefined) {
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === kind)));
+    items.forEach((i) => { i.hidden = !!kind && i.dataset.kind !== kind; });
+    years.forEach((y) => { y.hidden = !y.querySelector('[data-kind]:not([hidden])'); });
+  }
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    if (document.startViewTransition) document.startViewTransition(() => pick(b.dataset.k));
+    else pick(b.dataset.k);
+  }));
+</script>
+<style>
+  .path { --w: 460px; }
+  .path [hidden] { display: none !important; }
+  header { text-align: center; padding: 28px 0 6px; }
+  .eyebrow, .sides { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
+  h1 { margin: 6px 0 14px; font-size: 46px; }
+  .profiles { display: flex; justify-content: center; gap: 18px; margin: 0; } .profiles a { color: var(--mute); display: inline-flex; } .profiles a:hover { color: var(--ink); }
+  .chips { position: sticky; top: 0; z-index: 6; display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; padding: 12px 0; }
+  .chips button { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--rule); background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(10px); color: var(--mute); font: inherit; font-size: 13px; cursor: pointer; }
+  .chips button:not(.all)::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+  .chips button:hover { color: var(--ink); } .chips button[aria-pressed='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 12px; } .sides span:first-child { text-align: right; }
+  .feed { position: relative; }
+  .line { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: linear-gradient(var(--rule) 94%, transparent); }
+  .year { position: relative; padding-bottom: 10px; } .year.future { opacity: .75; }
+  .marker { position: sticky; top: 54px; z-index: 3; display: flex; justify-content: center; margin: 34px 0 16px; padding: 0; border: 0; pointer-events: none; }
+  .marker span { display: flex; flex-direction: column; align-items: center; padding: 8px 16px; border-radius: 16px; background: var(--paper); font: 400 32px/1 Georgia, serif; letter-spacing: -.02em; }
+  .marker small { font: 12px ui-sans-serif, system-ui, sans-serif; color: var(--mute); letter-spacing: 0; margin-top: 4px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 96px; }
+  .left, .right { display: flex; flex-direction: column; gap: 14px; } .left { align-items: flex-end; }
+  .running { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; max-width: var(--w); }
+  .running span { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px 4px 4px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c) 40%, var(--rule)); font-size: 12.5px; }
+  .running i { width: 8px; height: 8px; margin-left: 6px; border-radius: 50%; background: var(--c); }
+  small { color: var(--mute); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  em { font-style: normal; font-weight: 600; color: var(--c); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; margin-right: 8px; }
+  article { width: 100%; max-width: var(--w); border-radius: 14px; }
+  @media (prefers-reduced-motion: no-preference) {
+    article { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 50%; }
+    @keyframes rise { from { opacity: 0; transform: translateY(20px); } }
+  }
+  .chapter { padding: 16px 18px; background: color-mix(in srgb, var(--card) 70%, var(--paper)); border: 1px solid color-mix(in srgb, var(--c) 40%, var(--rule)); }
+  .moment { padding: 14px 16px; background: var(--card); border: 1px solid var(--rule); }
+  .small { padding: 0 2px 0 14px; border-left: 2px solid color-mix(in srgb, var(--c) 60%, var(--rule)); border-radius: 0; }
+  .head { display: flex; gap: 12px; align-items: center; }
+  h3 { margin: 2px 0 0; font: 400 21px/1.25 Georgia, serif; letter-spacing: -.01em; }
+  .moment h3 { margin-top: 6px; font-size: 17px; line-height: 1.3; } .small h3 { display: inline; font-size: 16px; }
+  h3 a { text-decoration: none; } h3 a:hover { color: var(--c); }
+  p { margin: 8px 0; color: var(--mute); font-size: 14px; } .small p { margin: 2px 0 0; } .role { color: var(--ink); margin-bottom: 0; }
+  ul { list-style: none; margin: 10px 0 0; padding: 0; font-size: 14.5px; } li { margin-top: 4px; } li b { font-weight: 400; margin-right: 8px; } li p { margin: 2px 0 0; }
+  .len { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; margin: 12px 0 4px; }
+  .track > div { position: relative; height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--c) 22%, transparent); } .track i { position: absolute; top: 0; bottom: 0; border-radius: 2px; background: var(--c); }
+  article :global(.links) { margin-top: 10px; }
+  .media { margin: 12px 0; } .moment .media { margin: 0 0 12px; }
+  .logo { width: 44px; height: 44px; object-fit: contain; background: #fff; border-radius: 11px; padding: 5px; flex: none; }
+  .logo.sm { width: 30px; height: 30px; border-radius: 8px; padding: 3px; } .logo.xs { width: 22px; height: 22px; border-radius: 999px; padding: 2px; }
+  @media (max-width: 760px) {
+    .line { left: 8px; } .cols { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-left: 28px; } .left { align-items: stretch; } .running { justify-content: flex-start; }
+    .sides { display: none; } .marker { justify-content: flex-start; } .marker span { padding: 8px 12px 8px 0; align-items: flex-start; } h1 { font-size: 34px; }
+    article { max-width: none; }
+  }
+</style>

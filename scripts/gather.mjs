@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { homedir } from 'node:os';
 import {
   fromProfessionalHistory, fromVaroVitaHistory, fromLifeMoments, fromProjects, fromProfiles,
-  fromLinkedInPost, fromBooks, fromCandidates, applyOverrides, applyProjectOverrides, youtubeId, slug,
+  fromLinkedInPost, fromBooks, fromCandidates, applyOverrides, applyProjectOverrides, foldByOrg, slug,
 } from './lib.mjs';
 import { download, youtubeFeed, ogImage, screenshot, siteIcon } from './media.mjs';
 
@@ -59,7 +59,7 @@ if (on('youtube')) {
 }
 
 entries = entries.filter((e) => publish.sections.includes(e.section));
-const timeline = applyOverrides(entries, overrides);
+let timeline = applyOverrides(entries, overrides);
 
 // Images: YouTube thumbnails and book covers, cached under public/media.
 for (const e of timeline) {
@@ -73,6 +73,7 @@ for (const e of timeline) {
 // Logos: each organisation named in a title (data/orgs.json), cached under public/media/logos.
 const orgs = JSON.parse(readFileSync(resolve(root, 'data/orgs.json'), 'utf8')).orgs;
 for (const o of orgs) {
+  if (!o.commons && !o.site) continue; // named, but has no logo to fetch
   const base = resolve(media, `logos/${slug(o.name)}`);
   const have = ['png', 'jpg', 'svg', 'ico', 'webp'].find((x) => existsSync(`${base}.${x}`));
   if (have) { o.logo = `/media/logos/${slug(o.name)}.${have}`; continue; }
@@ -81,16 +82,25 @@ for (const o of orgs) {
   if (url && await download(url, `${base}.${ext}`)) o.logo = `/media/logos/${slug(o.name)}.${ext}`;
   else console.warn(`no logo for ${o.name}`);
 }
-/** The logo of the organisation named first in a text. */
-function logoFor(text) {
-  const hits = orgs.filter((o) => o.logo).map((o) => ({ o, at: text.search(new RegExp(o.match)) })).filter((h) => h.at >= 0);
+/** The organisation named first in a text. */
+function orgIn(text) {
+  const hits = orgs.map((o) => ({ o, at: text.search(new RegExp(o.match)) })).filter((h) => h.at >= 0);
   return hits.sort((a, b) => a.at - b.at)[0]?.o;
 }
-for (const e of timeline) { const o = logoFor(e.title.en); if (o) { e.logo = o.logo; e.org = o.name; } }
+const projects = on('projects')
+  ? applyProjectOverrides(fromProjects(read('varo-vita', 'identity/projects.md'), 'varo-vita/identity/projects.md'), overrides) : [];
+// A venture of his own is a project with its own entry, not an employer to fold roles under.
+timeline = foldByOrg(timeline, (e) => (projects.some((p) => e.title.en.includes(p.name)) ? null : orgIn(e.title.en)));
+const figures = JSON.parse(readFileSync(resolve(root, 'data/figures.json'), 'utf8'));
+for (const e of timeline) {
+  const o = orgIn(e.title.en);
+  if (o) { e.org = o.name; if (o.logo) e.logo = o.logo; }
+  const f = figures[e.id];
+  if (f) { e.image = f.image; e.credit = { en: `${f.credit.en}, ${f.license}`, es: `${f.credit.es}, ${f.license}` }; }
+}
 write('timeline', timeline);
 
 if (on('projects')) {
-  const projects = applyProjectOverrides(fromProjects(read('varo-vita', 'identity/projects.md'), 'varo-vita/identity/projects.md'), overrides);
   for (const p of projects) {
     if (!p.url) continue;
     const file = resolve(media, `projects/${p.id}.jpg`);
@@ -100,7 +110,7 @@ if (on('projects')) {
     if (ok) p.image = `/media/projects/${p.id}.jpg`;
     else if (screenshot(p.url, png)) p.image = `/media/projects/${p.id}.png`;
   }
-  for (const p of projects) { const o = logoFor(p.name); if (o) p.logo = o.logo; }
+  for (const p of projects) { const o = orgIn(p.name); if (o?.logo) p.logo = o.logo; }
   write('projects', projects);
 }
 

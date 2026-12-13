@@ -110,10 +110,18 @@ section's sources are.
   go, and each year's books on one shelf. 145 agent-drafted moments from his journal and
   lists wait in `personal-data/life/moments-candidates.md`, shown locally as drafts.
 
-- 2026-12-13: four timeline designs for Work & research built as prototypes at `/lab/` (A lanes, B metro, C overview + detail, D spine 2.0), all on real data, all filterable by kind. Álvaro picks one (or a mix); the rest is deleted.
-- 2026-12-13: Álvaro leans to D, explored as E (spine + metro lines, an "Ends" row per ended line, each year listing its lines). Filters pick (show only what is clicked), never hide. YouTube Shorts stay off the timeline: they are clips of a talk already there.
-- 2026-12-13: Álvaro prefers D (spine) to the metro look and drops the horizontal designs. The lab now holds four vertical variants: 1 spine, 2 centre line, 3 life panel, 4 changelog. Filters pick one kind at a time; only All shows everything.
-- 2026-12-13: Álvaro now leans to the centre line (2), explored as 2b split (left: what he was; right: what he did). Posts are off. Logos for every organisation named (data/orgs.json). NorthStar shows as one span; La Anduela moves to Life. Whether roles show at all is still open.
+- 2026-12-13/14: **Work & research is a line down the middle** (Álvaro's go, 2026-12-14), chosen
+  after nine prototypes (lanes, metro, spine, changelog and others, in git history up to
+  `7d0617b`). Left, chapters: studies, organisations, projects. Right, moments: papers, talks,
+  events. Each year opens with what was still running and until when. What he decided:
+  - filters show one kind at a time, and only All shows everything;
+  - YouTube Shorts and LinkedIn posts stay off;
+  - one entry per organisation, its roles and their dates inside (`foldByOrg`);
+  - a logo for every organisation (`data/orgs.json`); large pictures only when the picture is
+    the work: talk videos, project sites, a figure from each open paper (`data/figures.json`);
+  - projects with a public address get a full card, smaller ones one line;
+  - La Anduela belongs to Life.
+- Next for the look: whether Art, Life and the mixed timeline take the same dark look.
 
 ## Open questions
 

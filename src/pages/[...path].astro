@@ -2,6 +2,7 @@
 import Layout from '../components/Layout.astro';
 import Home from '../components/Home.astro';
 import Door from '../components/Door.astro';
+import Path from '../components/Path.astro';
 import Timeline from '../components/Timeline.astro';
 import { DOORS, UI, type DoorKey } from '../lib/site';
 import type { Lang } from '../lib/timeline';
@@ -20,8 +21,9 @@ const { lang, door } = Astro.props as { lang: Lang; door: DoorKey | '' };
 const title = door ? `${DOORS[door].title[lang]} · Varo Vita` : 'Varo Vita';
 const description = door ? DOORS[door].blurb[lang] : UI.intro[lang];
 ---
-<Layout lang={lang} door={door || undefined} title={title} description={description}>
+<Layout lang={lang} door={door || undefined} title={title} description={description} night={door === 'work'}>
   {door === '' && <Home lang={lang} />}
   {door === 'timeline' && <Timeline lang={lang} />}
-  {door && door !== 'timeline' && <Door lang={lang} door={door} />}
+  {door === 'work' && <Path lang={lang} />}
+  {door && door !== 'timeline' && door !== 'work' && <Door lang={lang} door={door} />}
 </Layout>

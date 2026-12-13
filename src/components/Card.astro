@@ -1,7 +1,7 @@
 ---
 import Media from './Media.astro';
 import Links from './Links.astro';
-import { formatDate, type Entry, type Lang } from '../lib/timeline';
+import { formatSpan, type Entry, type Lang } from '../lib/timeline';
 import { UI } from '../lib/site';
 interface Props { e: Entry; lang: Lang }
 const { e, lang } = Astro.props;
@@ -9,20 +9,19 @@ const today = new Date().toISOString().slice(0, 10);
 const isBook = e.section === 'reading';
 ---
 <article class={`card s-${e.section} ${isBook ? 'book' : ''} ${e.draft ? 'draft' : ''}`}>
-  {!isBook && <Media image={e.image} youtube={e.youtube} alt={e.title[lang]} />}
+  {!isBook && <Media image={e.image} youtube={e.youtube} alt={e.title[lang]} credit={e.credit?.[lang]} />}
   <div class="row">
     {isBook && e.image && <Media image={e.image} alt={e.title[lang]} kind="cover" />}
     <div class="txt">
       <span class="when">
-        {formatDate(e.date, lang)}
-        {e.end && <> – {formatDate(e.end, lang)}</>}
-        {e.ongoing && <> – {UI.now[lang]}</>}
+        {formatSpan(e, lang)}
         {e.uncertain && ` ${UI.approx[lang]}`}
         {e.date > today && <em> {UI.upcoming[lang]}</em>}
         {e.draft && <b class="draftmark">draft · {lang === 'es' ? 'por revisar' : 'to review'}</b>}
         {e.rating && <span class="stars" aria-label={`${e.rating}/5`}>{'★'.repeat(e.rating)}{'☆'.repeat(5 - e.rating)}</span>}
       </span>
       <span class="title">{e.title[lang]}</span>
+      {e.roles && <ul class="roles">{e.roles.map((r) => <li>{r.title[lang]} <small>{formatSpan(r, lang)}</small></li>)}</ul>}
       {e.body && <p class="body">{e.body[lang] ?? e.body.en}</p>}
       <Links links={e.links} />
     </div>
@@ -39,5 +38,6 @@ const isBook = e.section === 'reading';
   .card .draftmark { font-weight: 500; color: var(--life); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
   .card .stars { color: var(--talks); letter-spacing: 1px; }
   .card .title { font-size: 17px; line-height: 1.35; }
+  .card .roles { margin: 2px 0; padding: 0; list-style: none; font-size: 14px; } .card .roles small { color: var(--mute); }
   .card .body { margin: 2px 0 4px; color: var(--mute); font-size: 14px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 </style>

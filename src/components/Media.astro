@@ -1,8 +1,8 @@
 ---
 // A YouTube thumbnail that becomes the player on click (nothing loads from YouTube before),
 // or a plain image.
-interface Props { image?: string; youtube?: string; alt: string; kind?: 'wide' | 'cover' }
-const { image, youtube, alt, kind = 'wide' } = Astro.props;
+interface Props { image?: string; youtube?: string; alt: string; kind?: 'wide' | 'cover' | 'figure'; credit?: string }
+const { image, youtube, alt, kind = 'wide', credit } = Astro.props;
 ---
 {youtube ? (
   <button class="yt" data-yt={youtube} aria-label={`Play: ${alt}`}>
@@ -10,8 +10,9 @@ const { image, youtube, alt, kind = 'wide' } = Astro.props;
     <span class="play" aria-hidden="true"></span>
   </button>
 ) : image ? (
-  <img class={`img ${kind}`} src={image} alt={alt} loading="lazy" />
+  <img class={`img ${credit ? 'figure' : kind}`} src={image} alt={alt} loading="lazy" />
 ) : null}
+{credit && <small class="credit">{credit}</small>}
 <style is:global>
   .yt { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 4px; overflow: hidden; cursor: pointer; background: #000; }
   .yt img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .92; }
@@ -20,6 +21,8 @@ const { image, youtube, alt, kind = 'wide' } = Astro.props;
   .yt .play::after { content: ''; position: absolute; left: 22px; top: 11px; border-style: solid; border-width: 9px 0 9px 15px; border-color: transparent transparent transparent #fff; }
   .yt iframe { width: 100%; height: 100%; border: 0; display: block; }
   .img.wide { width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 4px; display: block; }
+  .img.figure { width: 100%; max-height: 280px; object-fit: contain; background: #fff; padding: 8px; border-radius: 4px; display: block; }
+  .credit { display: block; margin-top: 4px; font-size: 11.5px; color: var(--mute); }
   .img.cover { width: 64px; height: 96px; object-fit: cover; border-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
 </style>
 <script>

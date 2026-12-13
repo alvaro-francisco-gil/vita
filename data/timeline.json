@@ -45,8 +45,8 @@
     },
     "source": "professional/identity/history.md",
     "end": "2024-07",
-    "logo": "/media/logos/universidad-politecnica-de-madrid.png",
-    "org": "Universidad Politécnica de Madrid"
+    "org": "Universidad Politécnica de Madrid",
+    "logo": "/media/logos/universidad-politecnica-de-madrid.png"
   },
   {
     "id": "reading-2020-02-26-aprende-a-meditar-plan-de-8-semanas-mente-y-sistema-nervioso",
@@ -296,8 +296,8 @@
     },
     "source": "professional/identity/history.md",
     "end": "2021-03",
-    "logo": "/media/logos/politechnika-krakowska.png",
-    "org": "Politechnika Krakowska"
+    "org": "Politechnika Krakowska",
+    "logo": "/media/logos/politechnika-krakowska.png"
   },
   {
     "id": "reading-2020-10-22-el-arbol-de-la-ciencia",
@@ -631,18 +631,36 @@
     }
   },
   {
-    "id": "work-2022-06-computational-analyst-universidad-politecnica-de-madrid",
+    "id": "work-universidad-politecnica-de-madrid",
     "date": "2022-06",
     "precision": "month",
     "section": "work",
     "title": {
-      "en": "Computational Analyst, Universidad Politécnica de Madrid",
-      "es": "Analista computacional, Universidad Politécnica de Madrid"
+      "en": "Universidad Politécnica de Madrid",
+      "es": "Universidad Politécnica de Madrid"
     },
     "source": "professional/identity/history.md",
-    "end": "2023-06",
-    "logo": "/media/logos/universidad-politecnica-de-madrid.png",
-    "org": "Universidad Politécnica de Madrid"
+    "roles": [
+      {
+        "title": {
+          "en": "Computational Analyst",
+          "es": "Analista computacional"
+        },
+        "date": "2022-06",
+        "end": "2023-06"
+      },
+      {
+        "title": {
+          "en": "Generative AI Engineer",
+          "es": "Ingeniero de IA generativa"
+        },
+        "date": "2024-03",
+        "end": "2025-04"
+      }
+    ],
+    "end": "2025-04",
+    "org": "Universidad Politécnica de Madrid",
+    "logo": "/media/logos/universidad-politecnica-de-madrid.png"
   },
   {
     "id": "reading-2022-06-05-los-cuatro-acuerdos-una-guia-practica-para-la-libertad-perso",
@@ -787,18 +805,28 @@
     "rating": 5
   },
   {
-    "id": "work-2023-03-machine-learning-engineer-habber-tec-espana",
+    "id": "work-habber-tec",
     "date": "2023-03",
     "precision": "month",
     "section": "work",
     "title": {
-      "en": "Machine Learning Engineer, Habber Tec España",
-      "es": "Ingeniero de Machine Learning, Habber Tec España"
+      "en": "Habber Tec",
+      "es": "Habber Tec"
     },
     "source": "professional/identity/history.md",
+    "roles": [
+      {
+        "title": {
+          "en": "Machine Learning Engineer",
+          "es": "Ingeniero de Machine Learning"
+        },
+        "date": "2023-03",
+        "end": "2023-08"
+      }
+    ],
     "end": "2023-08",
-    "logo": "/media/logos/habber-tec.png",
-    "org": "Habber Tec"
+    "org": "Habber Tec",
+    "logo": "/media/logos/habber-tec.png"
   },
   {
     "id": "reading-2023-03-24-nonzero-the-logic-of-human-destiny",
@@ -1040,36 +1068,36 @@
     },
     "source": "personal-data/life/timeline.md",
     "end": "2024-03",
-    "logo": "/media/logos/mit.png",
-    "org": "MIT"
+    "org": "MIT",
+    "logo": "/media/logos/mit.png"
   },
   {
-    "id": "research-2023-08-mit-research-fellowship-awarded-by-upm",
-    "date": "2023-08",
-    "precision": "month",
-    "section": "research",
-    "title": {
-      "en": "MIT Research Fellowship, awarded by UPM",
-      "es": "Beca de investigación en el MIT, concedida por la UPM"
-    },
-    "source": "professional/identity/history.md",
-    "end": "2024",
-    "logo": "/media/logos/mit.png",
-    "org": "MIT"
-  },
-  {
-    "id": "work-2023-08-deep-learning-researcher-massachusetts-institute-of-technolo",
+    "id": "work-mit",
     "date": "2023-08",
     "precision": "month",
     "section": "work",
     "title": {
-      "en": "Deep Learning Researcher at MIT, Cambridge MA",
-      "es": "Investigador en Deep Learning en el MIT, Cambridge (EE. UU.)"
+      "en": "MIT",
+      "es": "MIT"
     },
     "source": "professional/identity/history.md",
+    "roles": [
+      {
+        "title": {
+          "en": "Deep Learning Researcher, Cambridge MA",
+          "es": "Investigador en Deep Learning, Cambridge (EE. UU.)"
+        },
+        "date": "2023-08",
+        "end": "2024-03",
+        "body": {
+          "en": "On a research fellowship awarded by the UPM.",
+          "es": "Con una beca de investigación concedida por la UPM."
+        }
+      }
+    ],
     "end": "2024-03",
-    "logo": "/media/logos/mit.png",
-    "org": "MIT"
+    "org": "MIT",
+    "logo": "/media/logos/mit.png"
   },
   {
     "id": "reading-2023-08-02-la-huida-elige-tu-propia-aventura-17",
@@ -1256,8 +1284,8 @@
       "es": "MIT Energy & Climate Hack, Cambridge (EE. UU.)"
     },
     "source": "professional/identity/history.md",
-    "logo": "/media/logos/mit.png",
-    "org": "MIT"
+    "org": "MIT",
+    "logo": "/media/logos/mit.png"
   },
   {
     "id": "reading-2023-11-20-exhalation",
@@ -1351,8 +1379,8 @@
       "es": "Charla en RCC Harvard: respuestas eléctricas de las plantas a la euritmia"
     },
     "source": "professional/identity/history.md",
-    "logo": "/media/logos/real-colegio-complutense-at-harvard.jpg",
-    "org": "Real Colegio Complutense at Harvard"
+    "org": "Real Colegio Complutense at Harvard",
+    "logo": "/media/logos/real-colegio-complutense-at-harvard.jpg"
   },
   {
     "id": "reading-2023-12-13-thinking-in-systems-a-primer",
@@ -1406,8 +1434,8 @@
     },
     "source": "professional/identity/history.md",
     "uncertain": true,
-    "logo": "/media/logos/university-of-strathclyde.png",
-    "org": "University of Strathclyde"
+    "org": "University of Strathclyde",
+    "logo": "/media/logos/university-of-strathclyde.png"
   },
   {
     "id": "reading-2024-01-23-ancillary-justice-imperial-radch-1",
@@ -1454,20 +1482,6 @@
       "es": "Immensely inspiring. This biography has reminded me of what curiosity and observation really mean. Thank you Leonardo, your life is a testament to the symbiotic relationship between science and art."
     },
     "image": "/media/books/1501139150.jpg"
-  },
-  {
-    "id": "work-2024-03-generative-ai-engineer-universidad-politecnica-de-madrid",
-    "date": "2024-03",
-    "precision": "month",
-    "section": "work",
-    "title": {
-      "en": "Generative AI Engineer, Universidad Politécnica de Madrid",
-      "es": "Ingeniero de IA generativa, Universidad Politécnica de Madrid"
-    },
-    "source": "professional/identity/history.md",
-    "end": "2025-04",
-    "logo": "/media/logos/universidad-politecnica-de-madrid.png",
-    "org": "Universidad Politécnica de Madrid"
   },
   {
     "id": "reading-2024-03-04-el-faquir",
@@ -1556,7 +1570,12 @@
         "kind": "doi",
         "url": "https://doi.org/10.3390/biomimetics9050290"
       }
-    ]
+    ],
+    "image": "/media/figures/plants-eurythmy.jpg",
+    "credit": {
+      "en": "Figure 2 of the paper, CC BY 4.0",
+      "es": "Figura 2 del artículo, CC BY 4.0"
+    }
   },
   {
     "id": "reading-2024-05-18-viaje-al-centro-de-la-tierra",
@@ -1703,7 +1722,18 @@
       "en": "Generative Design of Periodic Orbits in the Restricted Three-Body Problem",
       "es": "Generative Design of Periodic Orbits in the Restricted Three-Body Problem"
     },
-    "source": "professional/identity/history.md"
+    "source": "professional/identity/history.md",
+    "links": [
+      {
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/2408.03691"
+      }
+    ],
+    "image": "/media/figures/generative-orbits.jpg",
+    "credit": {
+      "en": "Figure 4 of the paper, CC BY 4.0",
+      "es": "Figura 4 del artículo, CC BY 4.0"
+    }
   },
   {
     "id": "study-2024-09-master-in-language-technologies-uned",
@@ -1716,8 +1746,8 @@
     },
     "source": "professional/identity/history.md",
     "end": "2025-09",
-    "logo": "/media/logos/uned.jpg",
-    "org": "UNED"
+    "org": "UNED",
+    "logo": "/media/logos/uned.jpg"
   },
   {
     "id": "reading-2024-09-08-ficciones",
@@ -1837,8 +1867,8 @@
     ],
     "youtube": "-LzL3n28VnQ",
     "image": "/media/yt/-LzL3n28VnQ.jpg",
-    "logo": "/media/logos/universidad-complutense-de-madrid.png",
-    "org": "Universidad Complutense de Madrid"
+    "org": "Universidad Complutense de Madrid",
+    "logo": "/media/logos/universidad-complutense-de-madrid.png"
   },
   {
     "id": "reading-2024-11-28-una-trenza-de-hierba-sagrada-saber-indigena-conocimiento-cie",
@@ -1942,8 +1972,8 @@
     },
     "source": "professional/identity/history.md",
     "ongoing": true,
-    "logo": "/media/logos/ordago.png",
-    "org": "Órdago"
+    "org": "Órdago",
+    "logo": "/media/logos/ordago.png"
   },
   {
     "id": "reading-2025-04-19-harry-potter-and-the-philosopher-s-stone-harry-potter-1",
@@ -1986,7 +2016,7 @@
     }
   },
   {
-    "id": "work-2026-01-product-engineer-northstar-earth-space",
+    "id": "work-northstar-earth-space",
     "date": "2025-05",
     "precision": "month",
     "section": "work",
@@ -1995,13 +2025,27 @@
       "es": "NorthStar Earth & Space"
     },
     "source": "professional/identity/history.md",
+    "roles": [
+      {
+        "title": {
+          "en": "Chatbot Engineer, Luxembourg",
+          "es": "Ingeniero de chatbots, Luxemburgo"
+        },
+        "date": "2025-05",
+        "end": "2025-08"
+      },
+      {
+        "title": {
+          "en": "Product Engineer",
+          "es": "Ingeniero de producto"
+        },
+        "date": "2026-01",
+        "ongoing": true
+      }
+    ],
     "ongoing": true,
-    "body": {
-      "en": "Chatbot Engineer in Luxembourg from May to August 2025, then Product Engineer since January 2026.",
-      "es": "Ingeniero de chatbots en Luxemburgo de mayo a agosto de 2025, y desde enero de 2026 ingeniero de producto."
-    },
-    "logo": "/media/logos/northstar-earth-space.png",
-    "org": "NorthStar Earth & Space"
+    "org": "NorthStar Earth & Space",
+    "logo": "/media/logos/northstar-earth-space.png"
   },
   {
     "id": "reading-2025-05-18-estudio-en-escarlata",
@@ -2278,8 +2322,8 @@
       "es": "Hackathon Indesia, ETSIT-UPM, Madrid"
     },
     "source": "professional/identity/history.md",
-    "logo": "/media/logos/universidad-politecnica-de-madrid.png",
-    "org": "Universidad Politécnica de Madrid"
+    "org": "Universidad Politécnica de Madrid",
+    "logo": "/media/logos/universidad-politecnica-de-madrid.png"
   },
   {
     "id": "research-2025-12-human-ants-are-beneficial-for-team-performance",
@@ -2296,7 +2340,12 @@
         "kind": "doi",
         "url": "https://doi.org/10.1109/APSEC66846.2025.00080"
       }
-    ]
+    ],
+    "image": "/media/figures/human-ants.jpg",
+    "credit": {
+      "en": "Figure 1 of the paper, CC BY 4.0",
+      "es": "Figura 1 del artículo, CC BY 4.0"
+    }
   },
   {
     "id": "reading-2025-12-10-el-gen-egoista-las-bases-biologicas-de-nuestra-conducta",
@@ -2335,8 +2384,8 @@
     },
     "source": "professional/identity/history.md",
     "ongoing": true,
-    "logo": "/media/logos/cultuvilla.png",
-    "org": "Cultuvilla"
+    "org": "Cultuvilla",
+    "logo": "/media/logos/cultuvilla.png"
   },
   {
     "id": "reading-2026-01-07-the-paper-menagerie-and-other-stories",
@@ -2393,8 +2442,8 @@
     ],
     "youtube": "LQYATniCUeA",
     "image": "/media/yt/LQYATniCUeA.jpg",
-    "logo": "/media/logos/ateneo-de-madrid.png",
-    "org": "Ateneo de Madrid"
+    "org": "Ateneo de Madrid",
+    "logo": "/media/logos/ateneo-de-madrid.png"
   },
   {
     "id": "reading-2026-02-05-do-androids-dream-of-electric-sheep",
@@ -2427,7 +2476,12 @@
         "kind": "doi",
         "url": "https://doi.org/10.3390/d18030169"
       }
-    ]
+    ],
+    "image": "/media/figures/capuchins.jpg",
+    "credit": {
+      "en": "Figure 7 of the paper, cropped, CC BY 4.0",
+      "es": "Figura 7 del artículo, recortada, CC BY 4.0"
+    }
   },
   {
     "id": "reading-2026-03-22-historias-de-terramar",
@@ -2528,7 +2582,12 @@
         "kind": "doi",
         "url": "https://doi.org/10.1007/s10569-026-10299-x"
       }
-    ]
+    ],
+    "image": "/media/figures/orbits-vae.jpg",
+    "credit": {
+      "en": "Figure 30 of the paper, CC BY 4.0",
+      "es": "Figura 30 del artículo, CC BY 4.0"
+    }
   },
   {
     "id": "reading-2026-06-24-hooked-how-to-build-habit-forming-products",
@@ -2569,8 +2628,8 @@
     ],
     "youtube": "sv6SqNaph1k",
     "image": "/media/yt/sv6SqNaph1k.jpg",
-    "logo": "/media/logos/universidad-politecnica-de-madrid.png",
-    "org": "Universidad Politécnica de Madrid"
+    "org": "Universidad Politécnica de Madrid",
+    "logo": "/media/logos/universidad-politecnica-de-madrid.png"
   },
   {
     "id": "reading-2026-08-17-the-pragmatic-programmer-from-journeyman-to-master",
@@ -2590,16 +2649,27 @@
     "image": "/media/books/020161622X.jpg"
   },
   {
-    "id": "work-2026-09-consultant-zeitgeist-labs",
+    "id": "work-zeitgeist-labs",
     "date": "2026-09",
     "precision": "month",
     "section": "work",
     "title": {
-      "en": "Platform architecture consultant, Zeitgeist Labs",
-      "es": "Consultor de arquitectura de plataforma, Zeitgeist Labs"
+      "en": "Zeitgeist Labs",
+      "es": "Zeitgeist Labs"
     },
     "source": "professional/identity/history.md",
-    "ongoing": true
+    "roles": [
+      {
+        "title": {
+          "en": "Platform architecture consultant",
+          "es": "Consultor de arquitectura de plataforma"
+        },
+        "date": "2026-09",
+        "ongoing": true
+      }
+    ],
+    "ongoing": true,
+    "org": "Zeitgeist Labs"
   },
   {
     "id": "reading-2026-09-25-the-cold-start-problem-how-to-start-and-scale-network-effect",
@@ -2683,7 +2753,7 @@
       "es": "Charla en AIAA SciTech Forum 2027, LLMs y agentes de IA para sistemas espaciales"
     },
     "source": "professional/identity/history.md",
-    "logo": "/media/logos/aiaa.png",
-    "org": "AIAA"
+    "org": "AIAA",
+    "logo": "/media/logos/aiaa.png"
   }
 ]

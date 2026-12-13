@@ -19,7 +19,7 @@ const ageIn = (y: number) => (y < BIRTH_YEAR ? t.born : `${t.age} ${y - BIRTH_YE
 
 <div class="filters" role="group">
   <button class="chip on" data-filter="all">{t.all}</button>
-  {Object.entries(SECTIONS).map(([key, label]) => (
+  {Object.entries(SECTIONS).filter(([key]) => entries.some((e) => e.section === key)).map(([key, label]) => (
     <button class={`chip s-${key}`} data-filter={key}><i></i>{label[lang]}</button>
   ))}
 </div>

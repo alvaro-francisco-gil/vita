@@ -2,7 +2,7 @@ import projectsData from '../../data/projects.json';
 import profilesData from '../../data/profiles.json';
 import { entries, type Entry, type Lang } from './timeline';
 
-export type Project = { id: string; name: string; what: Record<Lang, string>; doors: string[]; from?: string; to?: string; ongoing?: boolean; uncertain?: boolean; url?: string; image?: string; links?: { kind: string; url: string }[] };
+export type Project = { id: string; name: string; what: Record<Lang, string>; doors: string[]; from?: string; to?: string; ongoing?: boolean; uncertain?: boolean; url?: string; image?: string; logo?: string; links?: { kind: string; url: string }[] };
 export const projects = projectsData as unknown as Project[];
 
 export const profiles = profilesData as { network: string; name: string; url: string; doors: string[] }[];

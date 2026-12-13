@@ -70,6 +70,10 @@
       "name": "Ghostaff",
       "match": "Ghostaff",
       "site": "https://ghostaff.ai/"
+    },
+    {
+      "name": "Zeitgeist Labs",
+      "match": "Zeitgeist Labs"
     }
   ]
 }

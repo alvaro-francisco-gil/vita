@@ -22,6 +22,7 @@ const BY_KIND: Record<string, { path: string; hex: string }> = {
   scholar: si.siGooglescholar,
   threads: si.siThreads,
   doi: si.siDoi,
+  arxiv: si.siArxiv,
   appstore: si.siAppstore,
   googleplay: si.siGoogleplay,
   linkedin,
@@ -37,6 +38,6 @@ export function icon(kindOrNetwork: string) {
 }
 
 export const LINK_LABEL: Record<string, string> = {
-  youtube: 'YouTube', spotify: 'Spotify', doi: 'DOI', linkedin: 'LinkedIn', github: 'GitHub',
+  youtube: 'YouTube', spotify: 'Spotify', doi: 'DOI', arxiv: 'arXiv', linkedin: 'LinkedIn', github: 'GitHub',
   appstore: 'App Store', googleplay: 'Google Play', goodreads: 'Goodreads', web: 'Web',
 };

@@ -55,6 +55,7 @@ const LINK_KINDS = [
   ['youtube', /youtube\.com|youtu\.be/],
   ['spotify', /open\.spotify\.com/],
   ['doi', /doi\.org/],
+  ['arxiv', /arxiv\.org/],
   ['linkedin', /linkedin\.com/],
   ['github', /github\.com/],
   ['appstore', /apps\.apple\.com/],
@@ -155,14 +156,44 @@ export function applyOverrides(entries, overrides) {
       if (o.body) out.body = o.body;
       else if (out.body) out.body = { en: out.body.en, es: out.body.es ?? out.body.en };
       if (o.youtube) out.youtube = o.youtube;
-      // Presentation only: a span shown from another date (two roles at one place, as one),
-      // or an entry shown under another section. The fact itself is fixed at its source.
+      // Presentation only: an entry shown from another date or under another section. The fact
+      // itself is fixed at its source.
       if (o.date) out.date = o.date;
       if (o.section) out.section = o.section;
       if (o.links) out.links = [...(out.links ?? []), ...o.links];
       return out;
     })
     .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+}
+
+/**
+ * Roles at one organisation become one entry, named for the organisation, with each role and
+ * its dates inside (Álvaro, 2026-12-14). `orgOf(entry)` returns { name, match, logo? } or
+ * nothing; entries it returns nothing for stay as they are.
+ */
+export function foldByOrg(entries, orgOf) {
+  const out = [];
+  const byOrg = new Map();
+  for (const e of entries) {
+    const org = e.section === 'work' ? orgOf(e) : null;
+    if (!org) { out.push(e); continue; }
+    const bare = (t) => t.split(', ').filter((part, i) => i === 0 || !new RegExp(org.match).test(part)).join(', ')
+      .replace(new RegExp(` (?:at|en|en el|en la) (?:${org.match})`), '');
+    const role = { title: { en: bare(e.title.en), es: bare(e.title.es ?? e.title.en) }, date: e.date };
+    for (const k of ['end', 'ongoing', 'uncertain', 'body']) if (e[k]) role[k] = e[k];
+    const have = byOrg.get(org.name);
+    if (have) { have.roles.push(role); continue; }
+    const folded = { id: `work-${slug(org.name)}`, date: e.date, precision: e.precision, section: 'work', title: { en: org.name, es: org.name }, source: e.source, roles: [role] };
+    byOrg.set(org.name, folded);
+    out.push(folded);
+  }
+  for (const f of byOrg.values()) {
+    f.roles.sort((a, b) => a.date.localeCompare(b.date));
+    f.date = f.roles[0].date;
+    if (f.roles.some((r) => r.ongoing)) f.ongoing = true;
+    else { const ends = f.roles.map((r) => r.end).filter(Boolean).sort(); if (ends.length) f.end = ends.at(-1); }
+  }
+  return out.sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
 }
 
 /** varo-vita/identity/projects.md: one row per project; only Public = yes. Undated is fine. */

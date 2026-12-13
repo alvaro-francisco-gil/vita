@@ -31,11 +31,15 @@ ahead: `docs/plans/ongoing/varovita-site.md`.
 - `scripts/gather.mjs`, `scripts/lib.mjs`: the only code that reads the private repos.
 - `data/publish.json`: which sources and sections may go public.
 - `data/overrides.json`: curated English and Spanish titles per entry id, or `hide`.
+- `data/orgs.json`: organisations, how a title names them, and where their logo comes from; roles
+  at one organisation fold into one entry. `data/figures.json`: the figure shown for each open
+  paper, with its licence credit; never one reproduced by permission, nor one showing a person.
 - `data/timeline.json`, `data/projects.json`, `data/profiles.json`, `public/media/`:
   generated and committed; **committing them publishes them**. `data/drafts.json` is
   git-ignored and only ever local.
 - `scripts/media.mjs`: public feeds and images, cached in `public/media/`.
-- `src/components/`: `Timeline` (the scrolling spine), `Door`, `Card`, `Media` (YouTube loads
+- `src/components/`: `Path` (Work & research, the centre line; its data in `src/lib/path.ts`),
+  `Timeline` (the scrolling spine), `Door`, `Card`, `Media` (YouTube loads
   only on click, from youtube-nocookie), `Icon` (Simple Icons; LinkedIn drawn locally).
 - `src/`: the Astro site. `src/lib/site.ts` defines the doors (work & research, art, life,
   projects, timeline): which sections and which projects each shows. `src/pages/[...path].astro`

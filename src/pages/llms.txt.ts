@@ -1,11 +1,11 @@
-import { entries as all, formatDate } from '../lib/timeline';
+import { entries as all, formatSpan } from '../lib/timeline';
 import { projects, profiles } from '../lib/site';
 
 const entries = all.filter((e) => !e.draft);
 
 export function GET() {
   const lines = entries.map(
-    (e) => `- ${formatDate(e.date, 'en')}${e.end ? ` – ${formatDate(e.end, 'en')}` : e.ongoing ? ' – now' : ''} [${e.section}] ${e.title.en}`,
+    (e) => `- ${formatSpan(e, 'en')} [${e.section}] ${e.title.en}${e.roles ? `: ${e.roles.map((r) => `${r.title.en} (${formatSpan(r, 'en')})`).join('; ')}` : ''}`,
   );
   const body = `# Varo Vita
 

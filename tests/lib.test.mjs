@@ -85,3 +85,20 @@ test('overrides can show an entry from another date or under another section', (
   const [e] = applyOverrides([{ id: 'a', date: '2026-01', section: 'work', title: { en: 'X' } }], { a: { date: '2025-05', section: 'life' } });
   assert.equal(e.date, '2025-05'); assert.equal(e.section, 'life');
 });
+
+import { foldByOrg } from '../scripts/lib.mjs';
+
+test('roles at one organisation fold into one entry, with the gap between them kept', () => {
+  const w = (id, en, date, rest) => ({ id, section: 'work', date, precision: 'month', title: { en, es: en }, source: 's', ...rest });
+  const out = foldByOrg([
+    w('a', 'Analyst, Acme', '2022-06', { end: '2023-06' }),
+    w('b', 'Researcher at MIT, Boston', '2023-08', { end: '2024-03' }),
+    w('c', 'Engineer, Acme', '2024-03', { ongoing: true }),
+    w('d', 'Co-founds Mine', '2025-01', { ongoing: true }),
+  ], (e) => [{ name: 'Acme', match: 'Acme' }, { name: 'MIT', match: '\\bMIT\\b' }].find((o) => new RegExp(o.match).test(e.title.en)));
+  assert.deepEqual(out.map((e) => e.title.en), ['Acme', 'MIT', 'Co-founds Mine']);
+  assert.deepEqual(out[0].roles.map((r) => [r.title.en, r.date, r.end]), [['Analyst', '2022-06', '2023-06'], ['Engineer', '2024-03', undefined]]);
+  assert.equal(out[0].ongoing, true);
+  assert.equal(out[1].roles[0].title.en, 'Researcher, Boston');
+  assert.equal(out[1].end, '2024-03');
+});

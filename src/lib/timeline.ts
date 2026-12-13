@@ -10,6 +10,9 @@ export type Entry = {
   title: Record<Lang, string>; end?: string; ongoing?: boolean; uncertain?: boolean;
   links?: { kind: string; url: string }[]; youtube?: string; image?: string;
   body?: { en: string; es?: string }; rating?: number; draft?: boolean;
+  logo?: string; org?: string; credit?: Record<Lang, string>;
+  /** Roles held at one organisation, oldest first. */
+  roles?: { title: Record<Lang, string>; date: string; end?: string; ongoing?: boolean; uncertain?: boolean; body?: Record<Lang, string> }[];
 };
 
 export const BIRTH_YEAR = 2000;
@@ -37,6 +40,11 @@ export function formatDate(date: string, lang: Lang): string {
   const [y, m, d] = date.split('-');
   if (!m) return y;
   return `${d ? Number(d) + ' ' : ''}${MONTHS[lang][Number(m) - 1]} ${y}`;
+}
+
+/** "Jun 2022 – Jun 2023", "Sep 2026 – now", or the one date. */
+export function formatSpan(e: { date: string; end?: string; ongoing?: boolean }, lang: Lang): string {
+  return formatDate(e.date, lang) + (e.end ? ` – ${formatDate(e.end, lang)}` : e.ongoing ? (lang === 'es' ? ' – hoy' : ' – now') : '');
 }
 
 export function byYear(list: Entry[]): [number, Entry[]][] {

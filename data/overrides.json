@@ -25,11 +25,16 @@
   },
   "research-2023-08-mit-research-fellowship-awarded-by-upm": {
     "en": "MIT Research Fellowship, awarded by UPM",
-    "es": "Beca de investigación en el MIT, concedida por la UPM"
+    "es": "Beca de investigación en el MIT, concedida por la UPM",
+    "hide": true
   },
   "work-2023-08-deep-learning-researcher-massachusetts-institute-of-technolo": {
     "en": "Deep Learning Researcher at MIT, Cambridge MA",
-    "es": "Investigador en Deep Learning en el MIT, Cambridge (EE. UU.)"
+    "es": "Investigador en Deep Learning en el MIT, Cambridge (EE. UU.)",
+    "body": {
+      "en": "On a research fellowship awarded by the UPM.",
+      "es": "Con una beca de investigación concedida por la UPM."
+    }
   },
   "art-2023-12-20-varo-vita-set-up-on-spotify": {
     "en": "Varo Vita begins, on Spotify",
@@ -57,8 +62,7 @@
   },
   "work-2025-05-chatbot-engineer-northstar-earth-space": {
     "en": "Chatbot Engineer, NorthStar Earth & Space, Luxembourg",
-    "es": "Ingeniero de chatbots, NorthStar Earth & Space, Luxemburgo",
-    "hide": true
+    "es": "Ingeniero de chatbots, NorthStar Earth & Space, Luxemburgo"
   },
   "work-2025-09-treasurer-s-work-asociacion-cultural-la-anduela": {
     "en": "Volunteer treasurer of the Asociación Cultural La Anduela",
@@ -70,13 +74,8 @@
     "es": "Cofunda Cultuvilla"
   },
   "work-2026-01-product-engineer-northstar-earth-space": {
-    "en": "NorthStar Earth & Space",
-    "es": "NorthStar Earth & Space",
-    "date": "2025-05",
-    "body": {
-      "en": "Chatbot Engineer in Luxembourg from May to August 2025, then Product Engineer since January 2026.",
-      "es": "Ingeniero de chatbots en Luxemburgo de mayo a agosto de 2025, y desde enero de 2026 ingeniero de producto."
-    }
+    "en": "Product Engineer, NorthStar Earth & Space",
+    "es": "Ingeniero de producto, NorthStar Earth & Space"
   },
   "talks-2026-01-26-ateneo-de-madrid-seccion-de-ciencia-y-tecnologia": {
     "en": "Round table on large language models, Ateneo de Madrid",
@@ -308,5 +307,43 @@
   },
   "events-2026-06-10-nexus-2026-luxembourg": {
     "hide": true
+  },
+  "research-2024-09-generative-design-of-periodic-orbits-in-the-restricted-three": {
+    "links": [
+      {
+        "kind": "arxiv",
+        "url": "https://arxiv.org/abs/2408.03691"
+      }
+    ]
+  },
+  "project-social-energy-lab": {
+    "es": "Software y datos de investigación para un estudio sobre la energía social"
+  },
+  "project-ghostaff": {
+    "es": "Un equipo de agentes de IA para pequeñas empresas, organizado en departamentos, que se ocupa del trabajo rutinario y solo lleva a las personas sus decisiones"
+  },
+  "project-ecomania": {
+    "es": "Una idea para una app de ecología con perfiles que se pueden compartir"
+  },
+  "project-poweranchoas": {
+    "es": "Directos en Twitch abriendo sobres de cartas Pokémon"
+  },
+  "project-lectoemocion": {
+    "es": "Juegos de lectura para niños"
+  },
+  "project-wizards-academy": {
+    "es": "Un proyecto educativo con dos amigos"
+  },
+  "project-opalo": {
+    "es": "Un pódcast planeado con un amigo"
+  },
+  "project-ecos-del-azar": {
+    "es": "Un pódcast grabado con un amigo; el primer episodio, en noviembre de 2023"
+  },
+  "project-podcar": {
+    "es": "Un pódcast con amigos"
+  },
+  "project-martir": {
+    "es": "Su alter ego para la música y los tatuajes; el EP A piece of M salió en noviembre de 2023"
   }
 }
