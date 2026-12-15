@@ -127,11 +127,31 @@ section's sources are.
   Mártir, gathered from `varo-vita`. Books appear only when finished (Álvaro). Life is next,
   once he has reviewed the draft moments.
 
+## Where to pick up (2026-12-15)
+
+Waiting on Álvaro:
+- which of the 145 draft moments (`personal-data/life/moments-candidates.md`) go public; offered
+  as cards with `/decide`. The Life door is built after that (agent's idea: light and warm, like
+  paper, beside the two dark rooms);
+- profile URLs: Varo Vita on Spotify, Instagram, Goodreads, Strava, Google Scholar, ORCID; and
+  whether TikTok and Threads go on;
+- whether the Goodreads review of *The Cold Start Problem*, which names a start-up partner, stays:
+  the consent he gave covers artistic collaborators only;
+- whether to name the friends behind Ópalo and Podcar, and who they are;
+- the tattoo inventory (`personal-data/life/tattoos.md`).
+
+For an agent:
+- deploy with `pnpm build`, never the `pnpm review` build, which holds the drafts;
+- better NorthStar logo, a Zeitgeist Labs logo; the two YouTube icons in the footer look alike;
+- the look of the Projects and Timeline doors;
+- give entries an id that does not depend on the date, so correcting a date keeps its overrides;
+- before any of his daily journal goes public, agree with him how: it names many people and
+  holds intimate details.
+
 ## Open questions
 
 - `[unknown: which aesthetic for the figure: photoreal, sculptural, line, something else]`
 - `[unknown: which personal-data sources go public first (books read, habits, music), and whether any needs a delay]`
-- `[unknown: the year his parents separated]`
 - `[unknown: hosting; Cloudflare Pages is the pick, since alvaro.md's DNS moves there anyway]`
 - `[unknown: which designer or studio, and which scanning studio]`
 - The address is varovita.art, registered at Netim on 2026-12-14, with Netim's default nameservers (it replaced varovita.md, never bought).
